@@ -111,7 +111,6 @@ export function analyzeFinance(data) {
     investAmt,
     saveAmt,
     takeaways,
-    emergencyGoal: fixedExpenses * 6,
   }
 }
 

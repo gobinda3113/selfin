@@ -160,18 +160,6 @@ html.dark {
     color: #fbbf24 !important;
   }
 
-  /* Recharts Charts Axis text and labels in dark mode */
-  html.dark .recharts-text,
-  html.dark .recharts-cartesian-axis-tick text,
-  html.dark .recharts-legend-item-text {
-    fill: #cbd5e1 !important;
-  }
-  html.dark .recharts-default-tooltip {
-    background-color: #1e293b !important;
-    border-color: #334155 !important;
-    color: #f8fafc !important;
-  }
-
   /* Inset shadows in inputs */
   html.dark [class*="shadow-[inset_0_0_0_1px_#CBD5E1]"] {
     box-shadow: inset 0 0 0 1px #334155 !important;

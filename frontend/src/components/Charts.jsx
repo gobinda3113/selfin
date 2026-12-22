@@ -104,12 +104,12 @@ export function DonutChart({
                   r={radius}
                   fill="transparent"
                   stroke={seg.color}
-                  strokeWidth={isHovered ? strokeWidth + 4 : strokeWidth}
+                  strokeWidth={strokeWidth}
                   strokeDasharray={`${Math.max(0, seg.dashLen - gap)} ${circumference}`}
                   strokeDashoffset={seg.dashOffset}
                   strokeLinecap="butt"
-                  className="transition-all duration-200 cursor-pointer"
-                  opacity={hoveredIdx !== null && !isHovered ? 0.65 : 1}
+                  className="transition-opacity duration-150 cursor-pointer"
+                  opacity={hoveredIdx !== null && !isHovered ? 0.45 : 1}
                   onMouseEnter={() => setHoveredIdx(seg.idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
                 />
@@ -144,9 +144,21 @@ export function DonutChart({
         </div>
       </div>
 
-      {hovered && (
-        <div className="mt-2 px-3 py-1 rounded-full bg-surface-container text-on-surface text-xs font-medium shadow-xs border border-outline-variant/30">
-          {hovered.name}: <span className="font-bold font-mono-finance">{formatValue(hovered.value)}</span>
+      {segments.length > 0 && (
+        <div className="h-8 mt-2 flex items-center justify-center pointer-events-none">
+          <div
+            className={`px-3 py-1 rounded-full bg-surface-container text-on-surface text-xs font-medium shadow-xs border border-outline-variant/30 whitespace-nowrap transition-opacity duration-150 ${
+              hovered ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            {hovered ? (
+              <>
+                {hovered.name}: <span className="font-bold font-mono-finance">{formatValue(hovered.value)}</span>
+              </>
+            ) : (
+              '\u00A0'
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -223,7 +235,7 @@ export function IncomeExpenseBarChart({
                   onMouseLeave={() => setHoveredKey(null)}
                 >
                   {isHovered && (
-                    <div className="absolute -top-7 whitespace-nowrap px-2 py-0.5 rounded-md bg-inverse-surface text-inverse-on-surface text-[11px] font-mono-finance font-semibold shadow-sm z-20">
+                    <div className="absolute -top-7 whitespace-nowrap px-2 py-0.5 rounded-md bg-inverse-surface text-inverse-on-surface text-[11px] font-mono-finance font-semibold shadow-sm z-20 pointer-events-none">
                       {formatValue(b.value)}
                     </div>
                   )}
