@@ -105,19 +105,8 @@ export default function Landing() {
               <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-primary-fixed/20 blur-[120px] mix-blend-multiply opacity-50"></div>
               <div className="absolute bottom-[-20%] left-[-10%] w-[800px] h-[800px] rounded-full bg-tertiary-fixed/30 blur-[150px] mix-blend-multiply opacity-40"></div>
             </div>
-            <div 
-              className="absolute top-0 right-0 w-full md:w-1/2 h-full z-0" 
-              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop')", backgroundSize: 'cover', backgroundPosition: 'center' }}
-            >
-              <div className="absolute inset-0 bg-surface-container-low/90 md:bg-transparent md:bg-gradient-to-l md:from-transparent md:via-surface-container-low/20 md:to-surface-container-low"></div>
-            </div>
-            
-            <div className="max-w-container-max mx-auto px-lg w-full relative z-10 grid grid-cols-1 md:grid-cols-12 gap-lg pt-3xl md:pt-0">
+            <div className="max-w-container-max mx-auto px-lg w-full relative z-10 grid grid-cols-1 md:grid-cols-12 gap-lg pt-2xl md:pt-0 items-center">
               <div className="md:col-span-7 flex flex-col justify-center items-start">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary-container shadow-sm mb-lg transform hover:scale-105 transition-transform duration-300">
-                  <span className="material-symbols-outlined text-[18px]">account_balance_wallet</span>
-                  <span className="font-label-md text-label-md">Nepal Edition • Bikram Sambat • Private</span>
-                </div>
                 <h1 className="text-3xl sm:text-4xl md:text-display-lg font-bold text-on-surface mb-lg max-w-2xl leading-tight">
                   Take Control of Your <br className="hidden md:block"/>
                   <span className="relative inline-block">
@@ -142,7 +131,7 @@ export default function Landing() {
                 <img
                   src={heroMascot}
                   alt="SelfFin Money Stack Mascot"
-                  className="w-56 sm:w-72 md:w-full max-w-[380px] h-auto object-contain drop-shadow-2xl select-none"
+                  className="w-full max-w-[300px] sm:max-w-[360px] md:max-w-[440px] h-auto object-contain rounded-3xl shadow-2xl border border-white/60 select-none"
                 />
               </div>
             </div>
