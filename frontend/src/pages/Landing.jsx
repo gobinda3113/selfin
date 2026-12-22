@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { usePageTitle } from '../hooks/ui'
 import { useAuth } from '../context/AuthContext'
 import logo from '../assets/logo.svg'
+import heroMascot from '../assets/hero-mascot.svg'
 
 export default function Landing() {
   usePageTitle('Welcome to SelfFin')
@@ -135,6 +136,14 @@ export default function Landing() {
                     <span className="material-symbols-outlined transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
                   </Link>
                 </div>
+              </div>
+
+              <div className="md:col-span-5 flex items-center justify-center relative pb-xl md:pb-0">
+                <img
+                  src={heroMascot}
+                  alt="SelfFin Money Stack Mascot"
+                  className="w-56 sm:w-72 md:w-full max-w-[380px] h-auto object-contain drop-shadow-2xl select-none"
+                />
               </div>
             </div>
           </section>
