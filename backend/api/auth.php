@@ -23,6 +23,9 @@ switch ($_SERVER['REQUEST_METHOD']) {
       $stmt->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
       $uid = (int)$pdo->lastInsertId();
       seed_user_data($uid);
+      if (session_status() === PHP_SESSION_ACTIVE) {
+        session_regenerate_id(true);
+      }
       $_SESSION['uid'] = $uid;
       json_out(['success' => true, 'user' => [
         'id' => $uid,
@@ -49,6 +52,9 @@ switch ($_SERVER['REQUEST_METHOD']) {
       if (!$user || !password_verify($password, $user['password_hash'])) {
         json_out(['success' => false, 'message' => 'Invalid email or password'], 401);
       }
+      if (session_status() === PHP_SESSION_ACTIVE) {
+        session_regenerate_id(true);
+      }
       $_SESSION['uid'] = (int)$user['id'];
       unset($user['password_hash']);
       $user['id'] = (int)$user['id'];
@@ -60,91 +66,80 @@ switch ($_SERVER['REQUEST_METHOD']) {
       json_out(['success' => true, 'user' => $user]);
     }
 
-    if ($action === 'save_google_client_id') {
-      $clientId = trim($b['client_id'] ?? '');
-      $envPath = __DIR__ . '/../../.env';
-      $content = is_file($envPath) ? file_get_contents($envPath) : '';
-      if (strpos($content, 'GOOGLE_CLIENT_ID=') !== false) {
-        $content = preg_replace('/^GOOGLE_CLIENT_ID=.*$/m', 'GOOGLE_CLIENT_ID=' . $clientId, $content);
-      } else {
-        $content .= "\nGOOGLE_CLIENT_ID=" . $clientId . "\n";
-      }
-      file_put_contents($envPath, trim($content) . "\n");
-      putenv("GOOGLE_CLIENT_ID=$clientId");
-      $_ENV['GOOGLE_CLIENT_ID'] = $clientId;
-      json_out(['success' => true, 'client_id' => $clientId]);
-    }
-
     if ($action === 'google_login') {
-      $credential = $b['credential'] ?? '';
-      $accessToken = $b['access_token'] ?? '';
+      $credential = trim($b['credential'] ?? '');
+      $accessToken = trim($b['access_token'] ?? '');
+      $configuredClientId = getenv('GOOGLE_CLIENT_ID') ?: (defined('GOOGLE_CLIENT_ID') ? GOOGLE_CLIENT_ID : '');
       $email = '';
       $name = '';
       $avatar = '';
 
       // 1. Verify via Google ID Token (Google Identity Services / One Tap)
-      if (!empty($credential)) {
+      if ($credential !== '') {
         $verifyUrl = 'https://oauth2.googleapis.com/tokeninfo?id_token=' . urlencode($credential);
         $ch = curl_init($verifyUrl);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_TIMEOUT, 8);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
         if ($status === 200 && !empty($raw)) {
           $tokenInfo = json_decode($raw, true);
-          if (is_array($tokenInfo) && !empty($tokenInfo['email'])) {
+          $emailVerified = ($tokenInfo['email_verified'] ?? false) === true || ($tokenInfo['email_verified'] ?? '') === 'true';
+          $audOk = $configuredClientId === '' || ($tokenInfo['aud'] ?? '') === $configuredClientId;
+          if (is_array($tokenInfo) && $emailVerified && $audOk && !empty($tokenInfo['email'])) {
             $email = strtolower(trim($tokenInfo['email']));
             $name = trim($tokenInfo['name'] ?? $tokenInfo['given_name'] ?? '');
             $avatar = trim($tokenInfo['picture'] ?? '');
-          }
-        } else {
-          // Fallback: decode JWT payload if offline or proxy
-          $parts = explode('.', $credential);
-          if (count($parts) === 3) {
-            $payload = json_decode(base64_decode(strtr($parts[1], '-_', '+/')), true);
-            if (is_array($payload) && !empty($payload['email'])) {
-              $email = strtolower(trim($payload['email']));
-              $name = trim($payload['name'] ?? '');
-              $avatar = trim($payload['picture'] ?? '');
-            }
           }
         }
       }
 
       // 2. Verify via Google OAuth2 Access Token (Google popup OAuth2 flow)
-      if (empty($email) && !empty($accessToken)) {
-        $userinfoUrl = 'https://www.googleapis.com/oauth2/v3/userinfo';
-        $ch = curl_init($userinfoUrl);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 8);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer ' . $accessToken]);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        $raw = curl_exec($ch);
-        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
+      if ($email === '' && $accessToken !== '') {
+        $tokenAudienceOk = true;
+        if ($configuredClientId !== '') {
+          $tCh = curl_init('https://oauth2.googleapis.com/tokeninfo?access_token=' . urlencode($accessToken));
+          curl_setopt($tCh, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($tCh, CURLOPT_TIMEOUT, 8);
+          curl_setopt($tCh, CURLOPT_SSL_VERIFYPEER, true);
+          curl_setopt($tCh, CURLOPT_SSL_VERIFYHOST, 2);
+          $tRaw = curl_exec($tCh);
+          $tStatus = curl_getinfo($tCh, CURLINFO_HTTP_CODE);
+          curl_close($tCh);
+          $tInfo = $tStatus === 200 ? json_decode($tRaw, true) : null;
+          $tokenAudienceOk = is_array($tInfo) && (($tInfo['aud'] ?? '') === $configuredClientId || ($tInfo['azp'] ?? '') === $configuredClientId);
+        }
 
-        if ($status === 200 && !empty($raw)) {
-          $userInfo = json_decode($raw, true);
-          if (is_array($userInfo) && !empty($userInfo['email'])) {
-            $email = strtolower(trim($userInfo['email']));
-            $name = trim($userInfo['name'] ?? '');
-            $avatar = trim($userInfo['picture'] ?? '');
+        if ($tokenAudienceOk) {
+          $userinfoUrl = 'https://www.googleapis.com/oauth2/v3/userinfo';
+          $ch = curl_init($userinfoUrl);
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($ch, CURLOPT_TIMEOUT, 8);
+          curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer ' . $accessToken]);
+          curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+          curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+          $raw = curl_exec($ch);
+          $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+          curl_close($ch);
+
+          if ($status === 200 && !empty($raw)) {
+            $userInfo = json_decode($raw, true);
+            $emailVerified = ($userInfo['email_verified'] ?? false) === true || ($userInfo['email_verified'] ?? '') === 'true';
+            if (is_array($userInfo) && $emailVerified && !empty($userInfo['email'])) {
+              $email = strtolower(trim($userInfo['email']));
+              $name = trim($userInfo['name'] ?? '');
+              $avatar = trim($userInfo['picture'] ?? '');
+            }
           }
         }
       }
 
-      // 3. Fallback for direct payload
-      if (empty($email)) {
-        $email = strtolower(trim($b['email'] ?? ''));
-        $name = trim($b['name'] ?? '');
-        $avatar = trim($b['avatar'] ?? '');
-      }
-
       if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        json_out(['success' => false, 'message' => 'Valid Google account verification is required.'], 422);
+        json_out(['success' => false, 'message' => 'Verified Google OAuth token is required.'], 401);
       }
       if ($name === '') {
         $name = explode('@', $email)[0];
@@ -203,6 +198,9 @@ switch ($_SERVER['REQUEST_METHOD']) {
         ];
       }
 
+      if (session_status() === PHP_SESSION_ACTIVE) {
+        session_regenerate_id(true);
+      }
       $_SESSION['uid'] = $uid;
       $user['id'] = $uid;
       $user['has_fixed_income'] = (int)($user['has_fixed_income'] ?? 1);

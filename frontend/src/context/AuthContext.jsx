@@ -34,12 +34,9 @@ export function AuthProvider({ children }) {
     return res.data
   }
 
-  const googleLogin = async ({ email, name, avatar, credential, access_token } = {}) => {
+  const googleLogin = async ({ credential, access_token } = {}) => {
     const res = await api.post('/auth.php?action=google_login', {
       action: 'google_login',
-      email,
-      name,
-      avatar,
       credential,
       access_token,
     })

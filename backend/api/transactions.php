@@ -4,13 +4,21 @@ $uid = require_login();
 $pdo = db();
 
 
+function csv_safe_cell($value): string {
+  $str = (string)$value;
+  if ($str !== '' && preg_match('/^[=+\-@\t\r]/', $str)) {
+    return "'" . $str;
+  }
+  return $str;
+}
+
 switch ($_SERVER['REQUEST_METHOD']) {
   case 'GET':
     if (($_GET['action'] ?? '') === 'export') {
       $where = ['t.user_id = ?'];
       $params = [$uid];
-      if (!empty($_GET['from'])) { $where[] = 't.transaction_date >= ?'; $params[] = $_GET['from']; }
-      if (!empty($_GET['to'])) { $where[] = 't.transaction_date <= ?'; $params[] = $_GET['to']; }
+      if (!empty($_GET['from']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['from'])) { $where[] = 't.transaction_date >= ?'; $params[] = $_GET['from']; }
+      if (!empty($_GET['to']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['to'])) { $where[] = 't.transaction_date <= ?'; $params[] = $_GET['to']; }
       $filterType = !empty($_GET['type']) && in_array($_GET['type'], ['income', 'expense'], true) ? $_GET['type'] : '';
       if ($filterType !== '') { $where[] = 't.type = ?'; $params[] = $filterType; }
       $filterCat = !empty($_GET['category_id']) ? (int)$_GET['category_id'] : 0;
@@ -48,11 +56,14 @@ switch ($_SERVER['REQUEST_METHOD']) {
         if ((!$from || $from <= $today) && (!$to || $to >= $currentMonthStart)) {
           $desc = !empty($salaryInfo['office_name']) ? trim($salaryInfo['office_name']) . ' Salary' : 'Monthly Salary';
           if ($filterSearch === '' || stripos($desc, $filterSearch) !== false || stripos('Salary', $filterSearch) !== false) {
-            fputcsv($out, [$currentMonthStart, 'income', 'Salary', 'Cash / Bank', $salaryInfo['salary'], $desc]);
+            fputcsv($out, [$currentMonthStart, 'income', 'Salary', 'Cash / Bank', $salaryInfo['salary'], csv_safe_cell($desc)]);
           }
         }
       }
       foreach ($stmt->fetchAll() as $row) {
+        $row['category'] = csv_safe_cell($row['category'] ?? '');
+        $row['account'] = csv_safe_cell($row['account'] ?? '');
+        $row['description'] = csv_safe_cell($row['description'] ?? '');
         fputcsv($out, $row);
       }
       fclose($out);
@@ -129,6 +140,14 @@ switch ($_SERVER['REQUEST_METHOD']) {
       $stmt->execute([$uid, $accountId, $categoryId, $type, $amount, $description, $date]);
       json_out(['success' => true, 'id' => (int)$pdo->lastInsertId()]);
     } else {
+      if ($id <= 0) {
+        json_out(['success' => false, 'message' => 'Transaction ID required'], 422);
+      }
+      $ownChk = $pdo->prepare('SELECT id FROM transactions WHERE id = ? AND user_id = ?');
+      $ownChk->execute([$id, $uid]);
+      if (!$ownChk->fetch()) {
+        json_out(['success' => false, 'message' => 'Transaction not found'], 404);
+      }
       $stmt = $pdo->prepare(
         'UPDATE transactions SET account_id = ?, category_id = ?, type = ?, amount = ?, description = ?, transaction_date = ?
          WHERE id = ? AND user_id = ?'

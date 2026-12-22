@@ -19,10 +19,13 @@ switch ($_SERVER['REQUEST_METHOD']) {
     if ($name !== '' && mb_strlen($name) < 2) {
       json_out(['success' => false, 'message' => 'Name needs at least 2 characters'], 422);
     }
-    // Validate avatar is URL, local upload path, or empty
-    $isValidAvatar = empty($avatar) || filter_var($avatar, FILTER_VALIDATE_URL) || strpos($avatar, '/uploads/') === 0;
+    // Validate avatar is safe HTTP(S) URL, local upload path, or empty
+    $avatarScheme = strtolower(parse_url($avatar, PHP_URL_SCHEME) ?? '');
+    $isHttpUrl = filter_var($avatar, FILTER_VALIDATE_URL) && in_array($avatarScheme, ['http', 'https'], true);
+    $isLocalUpload = strpos($avatar, '/uploads/') === 0 && strpos($avatar, '..') === false;
+    $isValidAvatar = empty($avatar) || $isHttpUrl || $isLocalUpload;
     if (!$isValidAvatar) {
-      json_out(['success' => false, 'message' => 'Avatar must be a valid URL or path'], 422);
+      json_out(['success' => false, 'message' => 'Avatar must be a valid HTTP(S) URL or upload path'], 422);
     }
 
     $fields = [];

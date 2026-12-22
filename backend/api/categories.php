@@ -18,8 +18,8 @@ switch ($_SERVER['REQUEST_METHOD']) {
     $name = trim($b['name'] ?? '');
     $type = ($b['type'] ?? '') === 'income' ? 'income' : 'expense';
     $color = preg_match('/^#[0-9a-fA-F]{6}$/', $b['color'] ?? '') ? $b['color'] : '#6366f1';
-    if ($name === '') {
-      json_out(['success' => false, 'message' => 'Category name required'], 422);
+    if ($name === '' || mb_strlen($name) > 100) {
+      json_out(['success' => false, 'message' => 'Valid category name (1-100 chars) required'], 422);
     }
     $stmt = $pdo->prepare('INSERT INTO categories (user_id, name, type, color) VALUES (?, ?, ?, ?)');
     $stmt->execute([$uid, $name, $type, $color]);

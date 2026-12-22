@@ -279,8 +279,27 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
             <div>
               <ToolHeader icon="beach_access" title="Retirement Corpus Simulator" subtitle="Inflation-protected nest egg forecast (6.5% inflation)" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
-                <RangeField label="Current Age" valueLabel={`${currentAge} yrs`} min={18} max={55} value={currentAge} onChange={setCurrentAge} hint="Min 18 to 55" />
-                <RangeField label="Retirement Age" valueLabel={`${retireAge} yrs`} min={50} max={70} value={retireAge} onChange={setRetireAge} hint="Target age" />
+                <RangeField
+                  label="Current Age"
+                  valueLabel={`${currentAge} yrs`}
+                  min={18}
+                  max={55}
+                  value={currentAge}
+                  onChange={(val) => {
+                    setCurrentAge(val)
+                    if (retireAge <= val) setRetireAge(Math.min(70, val + 5))
+                  }}
+                  hint="Min 18 to 55"
+                />
+                <RangeField
+                  label="Retirement Age"
+                  valueLabel={`${retireAge} yrs`}
+                  min={Math.max(50, currentAge + 1)}
+                  max={70}
+                  value={retireAge}
+                  onChange={setRetireAge}
+                  hint="Target age"
+                />
                 <RangeField label="Expected Return" valueLabel={`${expectedReturn}% p.a.`} min={8} max={16} value={expectedReturn} onChange={setExpectedReturn} hint="Mutual funds / equity" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/25 text-center">

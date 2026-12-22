@@ -167,16 +167,12 @@ export default function Login() {
   async function handleSaveClientId(e) {
     e.preventDefault()
     const trimmed = configInput.trim()
-    if (!trimmed) {
-      setGoogleError('Please enter a valid Google Client ID.')
+    if (!trimmed || !/^[a-zA-Z0-9._-]+\.apps\.googleusercontent\.com$/.test(trimmed)) {
+      setGoogleError('Please enter a valid Google OAuth Client ID ending in .apps.googleusercontent.com.')
       return
     }
     setConfigSaving(true)
     try {
-      await api.post('/auth.php?action=save_google_client_id', {
-        action: 'save_google_client_id',
-        client_id: trimmed,
-      })
       localStorage.setItem('selffin_google_client_id', trimmed)
       setGoogleClientId(trimmed)
       setConfigModalOpen(false)

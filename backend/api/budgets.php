@@ -93,8 +93,8 @@ switch ($_SERVER['REQUEST_METHOD']) {
     $period = $b['period'] ?? '';
     $notes = !empty($b['notes']) ? trim($b['notes']) : null;
 
-    if (!$categoryId || $amount < 0 || !preg_match('/^\d{4}-\d{2}$/', $period)) {
-      json_out(['success' => false, 'message' => 'Valid category, amount and period required'], 422);
+    if (!$categoryId || $amount <= 0 || !preg_match('/^\d{4}-\d{2}$/', $period)) {
+      json_out(['success' => false, 'message' => 'Valid category, positive amount and period required'], 422);
     }
     $check = $pdo->prepare('SELECT COUNT(*) FROM categories WHERE id = ? AND user_id = ?');
     $check->execute([$categoryId, $uid]);

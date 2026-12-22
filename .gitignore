@@ -11,6 +11,20 @@ build/
 .env.*
 !.env.example
 
+# AI assistant / agent & skill files
+.agents/
+.claude/
+.cursor/
+AGENTS.md
+CLAUDE.md
+**/SKILL.md
+
+# Database dumps & SQL files
+*.sql
+*.sqlite
+*.db
+*.csv
+
 # User uploads (keep .htaccess rules only)
 backend/uploads/*
 !backend/uploads/.htaccess

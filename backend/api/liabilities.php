@@ -129,6 +129,9 @@ switch ($_SERVER['REQUEST_METHOD']) {
     if ($name === '' || $total <= 0) {
       json_out(['success' => false, 'message' => 'Valid name and total amount required'], 422);
     }
+    if ($remaining > $total) {
+      $remaining = $total;
+    }
 
     $pdo->prepare(
       'UPDATE liabilities SET name = ?, total_amount = ?, remaining_amount = ?, interest_rate = ?, monthly_emi = ?
