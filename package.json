@@ -1,0 +1,9 @@
+{
+  "name": "selffin-pfms",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -C frontend dev",
+    "build": "pnpm -C frontend build",
+    "preview": "pnpm -C frontend preview"
+  }
+}

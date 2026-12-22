@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode Palette */
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-container-low: 239 244 255;
+  --color-surface-container: 229 238 255;
+  --color-surface-container-high: 220 233 255;
+  --color-surface-container-highest: 211 228 254;
+  --color-surface: 248 249 255;
+  --color-surface-bright: 248 249 255;
+  --color-surface-dim: 203 219 245;
+  --color-surface-variant: 211 228 254;
+  --color-background: 248 249 255;
+
+  --color-on-surface: 11 28 48;
+  --color-on-surface-variant: 60 74 66;
+  --color-on-background: 11 28 48;
+  --color-on-tertiary-container: 49 57 77;
+  --color-tertiary: 86 94 116;
+  --color-outline: 108 122 113;
+  --color-outline-variant: 187 202 191;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  /* Dark Mode Palette (Slate & Navy) */
+  --color-surface-container-lowest: 30 41 59;      /* #1e293b - card / popover background */
+  --color-surface-container-low: 20 31 50;         /* #141f32 - secondary container */
+  --color-surface-container: 15 23 42;            /* #0f172a - main container */
+  --color-surface-container-high: 30 41 59;       /* #1e293b */
+  --color-surface-container-highest: 51 65 85;    /* #334155 */
+  --color-surface: 15 23 42;                      /* #0f172a */
+  --color-surface-bright: 30 41 59;
+  --color-surface-dim: 15 23 42;
+  --color-surface-variant: 30 41 59;
+  --color-background: 11 17 32;                   /* #0b1120 */
+
+  /* White & High-Contrast Light Text in Dark Mode */
+  --color-on-surface: 248 250 252;                /* #f8fafc - Crisp White */
+  --color-on-surface-variant: 203 213 225;        /* #cbd5e1 - Soft White / Slate-300 */
+  --color-on-background: 248 250 252;             /* #f8fafc */
+  --color-on-tertiary-container: 241 245 249;     /* #f1f5f9 */
+  --color-tertiary: 203 213 225;                  /* #cbd5e1 */
+  --color-outline: 100 116 139;                   /* #64748b */
+  --color-outline-variant: 51 65 85;              /* #334155 */
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+    @apply bg-surface-container font-body-md text-on-surface transition-colors duration-200;
+  }
+
+  /* Global Night Mode Typography & Contrasts */
+  html.dark,
+  html.dark body {
+    background-color: #0b1120 !important;
+    color: #f8fafc !important;
+  }
+
+  /* Ensure all headings, text, paragraphs, labels, and table cells turn white/light */
+  html.dark h1,
+  html.dark h2,
+  html.dark h3,
+  html.dark h4,
+  html.dark h5,
+  html.dark h6 {
+    color: #f8fafc !important;
+  }
+
+  html.dark [class*="text-on-surface"] {
+    color: #f8fafc !important;
+  }
+
+  html.dark [class*="text-on-background"] {
+    color: #f8fafc !important;
+  }
+
+  html.dark [class*="text-on-surface-variant"] {
+    color: #cbd5e1 !important;
+  }
+
+  /* Form controls in night mode: text is white, inputs dark slate */
+  html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+  html.dark select,
+  html.dark textarea {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+
+  html.dark input::placeholder,
+  html.dark textarea::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  html.dark select option {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+  }
+
+  /* Global badge adjustments in night mode so dark text becomes bright & legible */
+  html.dark .text-emerald-800,
+  html.dark .text-emerald-900 {
+    color: #6ee7b7 !important;
+  }
+  html.dark .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.18) !important;
+    color: #6ee7b7 !important;
+  }
+
+  html.dark .text-amber-800,
+  html.dark .text-amber-900 {
+    color: #fde68a !important;
+  }
+  html.dark .bg-amber-100,
+  html.dark [class*="bg-[#fef3c7]"] {
+    background-color: rgba(245, 158, 11, 0.18) !important;
+    color: #fde68a !important;
+  }
+
+  html.dark .text-blue-800,
+  html.dark .text-blue-900 {
+    color: #93c5fd !important;
+  }
+  html.dark .bg-blue-100 {
+    background-color: rgba(59, 130, 246, 0.18) !important;
+    color: #93c5fd !important;
+  }
+
+  html.dark .text-rose-800,
+  html.dark .text-rose-900 {
+    color: #fca5a5 !important;
+  }
+  html.dark .bg-rose-100 {
+    background-color: rgba(244, 63, 94, 0.18) !important;
+    color: #fca5a5 !important;
+  }
+
+  html.dark [class*="text-[#c2410c]"] {
+    color: #fb923c !important;
+  }
+  html.dark [class*="bg-[#fff7ed]"] {
+    background-color: rgba(249, 115, 22, 0.18) !important;
+    color: #fed7aa !important;
+  }
+  html.dark [class*="border-[#ffedd5]"] {
+    border-color: rgba(249, 115, 22, 0.3) !important;
+  }
+
+  html.dark [class*="text-[#d97706]"] {
+    color: #fbbf24 !important;
+  }
+
+  /* Recharts Charts Axis text and labels in dark mode */
+  html.dark .recharts-text,
+  html.dark .recharts-cartesian-axis-tick text,
+  html.dark .recharts-legend-item-text {
+    fill: #cbd5e1 !important;
+  }
+  html.dark .recharts-default-tooltip {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+
+  /* Inset shadows in inputs */
+  html.dark [class*="shadow-[inset_0_0_0_1px_#CBD5E1]"] {
+    box-shadow: inset 0 0 0 1px #334155 !important;
+  }
+
+  /* Translucent containers and headers in dark mode */
+  html.dark header.bg-surface-container-lowest\/80,
+  html.dark header[class*="bg-surface"] {
+    background-color: rgba(30, 41, 59, 0.85) !important;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6) !important;
+  }
+
+  html.dark .border-outline-variant,
+  html.dark [class*="border-outline-variant"] {
+    border-color: rgba(51, 65, 85, 0.55) !important;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+  
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-surface rounded-sm;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+@layer components {
+  /* Retain some basic button/input classes if needed by other components temporarily */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-body-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 44px;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-on-primary hover:bg-primary/90;
+  }
+  .btn-outline {
+    @apply btn border border-outline text-on-surface-variant hover:bg-surface-container-low hover:text-primary hover:border-primary;
+  }
+  .btn-ghost {
+    @apply btn text-on-surface-variant hover:bg-surface-container-low;
+  }
+  .btn-danger-ghost {
+    @apply btn text-error hover:bg-error-container;
+  }
+  .input {
+    @apply w-full rounded-lg border border-outline bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-outline-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30;
+    min-height: 44px;
+  }
+  .label {
+    @apply block text-label-md uppercase tracking-wide text-on-surface-variant mb-1.5;
+  }
+  .table-head {
+    @apply text-label-md uppercase tracking-wide text-on-surface-variant;
+  }
+  .money {
+    @apply tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out forwards;
+}
