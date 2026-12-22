@@ -131,7 +131,7 @@ export default function Landing() {
                 <img
                   src={heroMascot}
                   alt="SelfFin Money Stack Mascot"
-                  className="w-full max-w-[300px] sm:max-w-[360px] md:max-w-[440px] h-auto object-contain rounded-3xl shadow-2xl border border-white/60 select-none"
+                  className="w-full max-w-[320px] sm:max-w-[380px] md:max-w-[460px] h-auto object-contain drop-shadow-xl select-none"
                 />
               </div>
             </div>
@@ -174,7 +174,7 @@ export default function Landing() {
                     <span className="font-label-md text-label-md text-on-surface-variant">03</span>
                   </div>
                   <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Optimize & Grow</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Save taxes with CIT/SSF deduction planning, test buys with AI advisor, and export official signed PDF statements.</p>
+                  <p className="font-body-md text-body-md text-on-surface-variant">Save taxes with Citizen Investment Trust (CIT) and Social Security Fund (SSF) deduction planning, plan debt payoffs, and export official signed PDF statements.</p>
                 </div>
               </div>
             </div>
@@ -248,15 +248,15 @@ export default function Landing() {
                       <span className="material-symbols-outlined text-primary">bar_chart</span>
                     </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Nepal Tools Suite & Reports</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain institutional-grade clarity with specialized utilities: Nepal Tax Saver (CIT/SSF), AI Purchase Advisor, debt payoff engine, and 1-click official PDF exports.</p>
+                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with specialized utilities: Nepal Tax Saver for Citizen Investment Trust (CIT) and Social Security Fund (SSF), debt payoff planning, and 1-click official PDF exports.</p>
                     <ul className="space-y-sm">
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Nepal Tax Saver (CIT, SSF & Life Insurance under Act 2058)</span>
+                        <span className="font-body-sm text-body-sm text-on-surface">Nepal Tax Saver (Citizen Investment Trust, Social Security Fund & Life Insurance under Act 2058)</span>
                       </li>
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">AI Purchase Advisor & Debt Payoff Planner</span>
+                        <span className="font-body-sm text-body-sm text-on-surface">Purchase Affordability & Debt Payoff Planner</span>
                       </li>
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
