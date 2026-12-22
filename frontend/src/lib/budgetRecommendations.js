@@ -107,7 +107,7 @@ export const CATEGORY_BENCHMARKS = [
     targetPercent: 20,
     minPercent: 15,
     maxPercent: 30,
-    tip: 'Recommended 20% minimum towards emergency fund, savings, and investments.',
+    tip: 'Recommended 20% minimum towards personal savings and reserves.',
   },
 ]
 

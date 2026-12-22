@@ -267,7 +267,7 @@ export default function Transactions() {
                 className="h-10 px-md flex items-center justify-center gap-sm bg-transparent font-label-md text-label-md text-on-surface hover:bg-surface-variant/50 transition-colors rounded disabled:opacity-50"
                 onClick={exportPdf} 
                 disabled={filtered.length === 0}
-                title="Download official PDF Statement"
+                title="Download PDF statement"
               >
                 <span className="material-symbols-outlined text-[20px] text-primary">picture_as_pdf</span>
                 EXPORT PDF

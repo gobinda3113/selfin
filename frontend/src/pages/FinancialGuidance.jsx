@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import { useAuth } from '../context/AuthContext'
 import { usePageTitle } from '../hooks/ui'
 import { api } from '../lib/api'
+import { DonutChart } from '../components/Charts'
 import GuidanceTools from '../components/GuidanceTools'
 import Liabilities from './Liabilities'
 import {
@@ -14,7 +14,7 @@ import {
 } from '../lib/guidanceHelpers'
 
 const CHART_COLORS = ['#006c49', '#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#64748b']
-const VALID_TABS = ['tax', 'chat', 'debt', 'retirement', 'insurance', 'goals']
+const VALID_TABS = ['tax', 'chat', 'debt', 'retirement']
 const EMPTY_FORM = { income: '', emi: '', rent: '', food: '', transport: '', utilities: '', other: '' }
 
 export default function FinancialGuidance() {
@@ -188,9 +188,13 @@ export default function FinancialGuidance() {
     { name: 'Transport & Utilities', value: (Number(form.transport) || 0) + (Number(form.utilities) || 0) },
     { name: 'Other Fixed', value: Number(form.other) || 0 },
     { name: 'Wants / Lifestyle', value: result.safeDiscretionaryCap },
-    { name: 'Monthly SIP / Invest', value: result.investAmt },
-    { name: 'Emergency Savings', value: result.saveAmt },
+    { name: 'Long-Term Savings', value: result.investAmt },
+    { name: 'Monthly Reserve', value: result.saveAmt },
   ].filter((item) => item.value > 0) : []
+
+  const totalSavingsPct = result?.income ? ((result.investAmt + result.saveAmt) / result.income) * 100 : 0
+  const lowSavingsAlert = Boolean(result && result.income > 0 && totalSavingsPct < 20)
+  const pieTotal = pieData.reduce((s, d) => s + d.value, 0)
 
   return (
     <div className="flex flex-col w-full px-4 sm:px-lg">
@@ -198,7 +202,7 @@ export default function FinancialGuidance() {
         <header className="bg-surface-container-lowest p-xl rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-lg">
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-label-md font-semibold">
-              <span className="material-symbols-outlined text-[16px]">smart_toy</span>
+              <span className="material-symbols-outlined text-[16px]">insights</span>
               Financial Guidance
             </span>
             <h1 className="font-headline-lg text-on-surface tracking-tight mt-1">
@@ -207,14 +211,14 @@ export default function FinancialGuidance() {
             <p className="text-body-md text-on-surface-variant max-w-2xl mt-1">
               {mainTab === 'liabilities'
                 ? 'Track loans, credit dues, remaining balances, interest rates, and monthly EMIs synced with your debt payoff planner.'
-                : 'Spending limits, investment split, CIT/SSF tax deductions, debt payoff, retirement, and goal planning for Nepal.'}
+                : 'Spending limits, savings split, Citizen Investment Trust (CIT) & Social Security Fund (SSF) tax deductions, debt payoff, and retirement planning.'}
             </p>
           </div>
           {mainTab === 'blueprint' && (
             <div className="flex flex-col gap-2 w-full sm:w-auto">
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => window.print()} className="btn-outline text-body-sm gap-2 !py-2 flex-1 justify-center">
-                  <span className="material-symbols-outlined text-[18px]">print</span> Export Report
+                  <span className="material-symbols-outlined text-[18px]">print</span> Print Report
                 </button>
                 {result && (
                   <button type="button" onClick={openSimulation} className="btn-outline text-body-sm gap-2 !py-2 flex-1 justify-center">
@@ -233,7 +237,7 @@ export default function FinancialGuidance() {
 
         <div className="flex flex-wrap items-center gap-2 border-b border-outline-variant/30 pb-2">
           {[
-            { key: 'blueprint', label: 'Blueprint & Tools', icon: 'smart_toy', params: {} },
+            { key: 'blueprint', label: 'Blueprint & Tools', icon: 'insights', params: {} },
             { key: 'liabilities', label: 'Loans & Liabilities', icon: 'credit_score', params: { tab: 'liabilities' } },
           ].map((tab) => (
             <button
@@ -290,11 +294,21 @@ export default function FinancialGuidance() {
             </div>
 
             <section className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-xl shadow-sm space-y-md">
-              <h2 className="font-headline-sm font-bold">Monthly Allocation Summary</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-headline-sm font-bold">Monthly Allocation Summary</h2>
+                {lowSavingsAlert && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-error/10 text-error border border-error/30">
+                    <span className="material-symbols-outlined text-[15px]">warning</span>
+                    {result.netLeft < 0
+                      ? 'Expenditure Alert: Expenses exceed monthly income'
+                      : `Low Savings Alert (${totalSavingsPct.toFixed(0)}% < 20% target)`}
+                  </span>
+                )}
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
                 <div className="bg-surface-container-low p-md rounded-xl"><span className="text-label-md uppercase font-bold text-on-surface-variant">1. Spend on Wants</span><p className="font-headline-md text-primary mt-1">NPR {result.safeDiscretionaryCap.toLocaleString()}</p></div>
-                <div className="bg-surface-container-low p-md rounded-xl"><span className="text-label-md uppercase font-bold text-emerald-800">2. Invest Monthly</span><p className="font-headline-md text-emerald-700 mt-1">NPR {result.investAmt.toLocaleString()}</p></div>
-                <div className="bg-surface-container-low p-md rounded-xl"><span className="text-label-md uppercase font-bold text-primary">3. Emergency Reserve</span><p className="font-headline-md text-primary mt-1">NPR {result.saveAmt.toLocaleString()}</p></div>
+                <div className="bg-surface-container-low p-md rounded-xl"><span className="text-label-md uppercase font-bold text-emerald-800 dark:text-emerald-400">2. Long-Term Savings</span><p className="font-headline-md text-emerald-700 dark:text-emerald-300 mt-1">NPR {result.investAmt.toLocaleString()}</p></div>
+                <div className="bg-surface-container-low p-md rounded-xl"><span className="text-label-md uppercase font-bold text-primary">3. Monthly Reserve</span><p className={`font-headline-md mt-1 ${lowSavingsAlert ? 'text-error' : 'text-primary'}`}>NPR {result.saveAmt.toLocaleString()}</p></div>
               </div>
               <ul className="space-y-1.5 text-body-sm">
                 {result.takeaways.map((tip, i) => <li key={i}>• {tip}</li>)}
@@ -302,31 +316,47 @@ export default function FinancialGuidance() {
             </section>
 
             <section className="bg-surface-container-lowest p-xl rounded-2xl border border-outline-variant/30 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
-              <div className="lg:col-span-6 h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie data={pieData} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={3} dataKey="value">
-                      {pieData.map((_, idx) => <Cell key={idx} fill={CHART_COLORS[idx % CHART_COLORS.length]} />)}
-                    </Pie>
-                    <Tooltip formatter={(v) => `NPR ${Number(v).toLocaleString()}`} />
-                    <Legend iconSize={10} />
-                  </PieChart>
-                </ResponsiveContainer>
+              <div className="lg:col-span-6 flex flex-col items-center justify-center gap-md w-full py-sm">
+                <DonutChart
+                  data={pieData}
+                  colors={CHART_COLORS}
+                  centerTop={`NPR ${(pieTotal / 1000).toFixed(1)}k`}
+                  centerBottom="Monthly Breakdown"
+                  emptyTitle="NPR 0.00"
+                  emptySubtitle="Enter income & expenses to view split"
+                  size={200}
+                  strokeWidth={22}
+                />
+                {pieData.length > 0 && (
+                  <div className="grid grid-cols-2 gap-x-md gap-y-xs w-full max-w-sm text-xs text-on-surface-variant">
+                    {pieData.map((entry, idx) => (
+                      <div key={entry.name} className="flex items-center gap-1.5 min-w-0">
+                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: CHART_COLORS[idx % CHART_COLORS.length] }} />
+                        <span className="truncate">{entry.name} ({pieTotal > 0 ? Math.round((entry.value / pieTotal) * 100) : 0}%)</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
               <div className="lg:col-span-6 space-y-sm text-body-sm">
                 {[
                   { label: 'Rent / Housing', amt: Number(form.rent) || 0, pct: result.rentRatio, limit: 30 },
                   { label: 'Food & Groceries', amt: Number(form.food) || 0, pct: result.income ? ((Number(form.food) || 0) / result.income) * 100 : 0, limit: 25 },
                   { label: 'EMIs & Loans', amt: Number(form.emi) || 0, pct: result.emiRatio, limit: 30 },
-                  { label: 'Wealth (SIP + Save)', amt: result.investAmt + result.saveAmt, pct: result.income ? ((result.investAmt + result.saveAmt) / result.income) * 100 : 0, limit: 20, isMin: true },
-                ].map((row) => (
-                  <div key={row.label} className="p-md rounded-xl bg-surface-container-low flex items-center justify-between">
-                    <div><b>{row.label}</b><p className="text-label-md text-on-surface-variant">NPR {row.amt.toLocaleString()} ({row.pct.toFixed(0)}%)</p></div>
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary">
-                      {row.isMin ? (row.pct >= row.limit ? 'Strong Target' : 'Low Savings') : (row.pct > row.limit ? `High (>${row.limit}%)` : `Healthy (≤${row.limit}%)`)}
-                    </span>
-                  </div>
-                ))}
+                  { label: 'Total Savings', amt: result.investAmt + result.saveAmt, pct: result.income ? ((result.investAmt + result.saveAmt) / result.income) * 100 : 0, limit: 20, isMin: true },
+                ].map((row) => {
+                  const isAlert = row.isMin ? row.pct < row.limit : row.pct > row.limit
+                  return (
+                    <div key={row.label} className={`p-md rounded-xl flex items-center justify-between ${isAlert ? 'bg-error/5 border border-error/25' : 'bg-surface-container-low'}`}>
+                      <div><b>{row.label}</b><p className="text-label-md text-on-surface-variant">NPR {row.amt.toLocaleString()} ({row.pct.toFixed(0)}%)</p></div>
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${isAlert ? 'bg-error/15 text-error border border-error/30' : 'bg-primary/10 text-primary'}`}>
+                        {row.isMin
+                          ? (row.pct >= row.limit ? 'Strong Savings' : `Low Savings (<${row.limit}%)`)
+                          : (row.pct > row.limit ? `High (>${row.limit}%)` : `Healthy (≤${row.limit}%)`)}
+                      </span>
+                    </div>
+                  )
+                })}
               </div>
             </section>
           </div>

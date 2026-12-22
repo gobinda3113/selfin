@@ -117,7 +117,7 @@ export default function Landing() {
                   </span>
                 </h1>
                 <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-xl">
-                  Track Cash, Bank & Digital Wallet flow in NPR, set smart category budgets with 80% & 100% threshold alerts, and optimize CIT/SSF tax savings.
+                  Track Cash &amp; Bank transactions in NPR, set smart category budgets with 80% &amp; 100% threshold alerts, and calculate Citizen Investment Trust (CIT) &amp; Social Security Fund (SSF) tax savings.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-md w-full sm:w-auto">
                   <Link to="/login" className="bg-primary text-on-primary px-2xl py-md rounded-xl font-headline-sm text-headline-sm shadow-md hover:shadow-xl hover:bg-on-primary-fixed-variant transition-all duration-300 flex items-center justify-center gap-2 group">
@@ -154,7 +154,7 @@ export default function Landing() {
                     <span className="font-label-md text-label-md text-on-surface-variant">01</span>
                   </div>
                   <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Record & Track Flow</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Log Cash, Bank, and Digital Wallet transactions, import bank CSV files, and use Bikram Sambat (B.S.) or A.D. dates.</p>
+                  <p className="font-body-md text-body-md text-on-surface-variant">Log Cash and Bank transactions, import bank CSV files, and use Bikram Sambat (B.S.) or A.D. dates.</p>
                 </div>
                 <div className="relative z-10 flex flex-col items-center text-center group mt-xl md:mt-0">
                   <div className="w-24 h-24 rounded-full bg-surface-container-highest shadow-sm flex items-center justify-center mb-lg group-hover:-translate-y-2 transition-transform duration-300 group-hover:shadow-md group-hover:bg-primary-container">
@@ -174,7 +174,7 @@ export default function Landing() {
                     <span className="font-label-md text-label-md text-on-surface-variant">03</span>
                   </div>
                   <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Optimize & Grow</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Save taxes with Citizen Investment Trust (CIT) and Social Security Fund (SSF) deduction planning, plan debt payoffs, and export official signed PDF statements.</p>
+                  <p className="font-body-md text-body-md text-on-surface-variant">Calculate Citizen Investment Trust (CIT) and Social Security Fund (SSF) tax deductions, plan debt payoffs, and export PDF statements.</p>
                 </div>
               </div>
             </div>
@@ -196,7 +196,7 @@ export default function Landing() {
                       <span className="material-symbols-outlined text-primary">edit_note</span>
                     </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Multi-Account & B.S. Calendar</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant relative z-20">Track Cash, Bank accounts and digital wallets with native Bikram Sambat (२०८१) and Gregorian (A.D.) date filtering.</p>
+                    <p className="font-body-md text-body-md text-on-surface-variant relative z-20">Track Cash and Bank accounts with native Bikram Sambat (२०८१) and Gregorian (A.D.) date filtering.</p>
                   </div>
                   <div className="relative md:absolute md:right-0 md:bottom-0 w-full md:w-[55%] max-w-[400px] h-auto md:translate-x-8 md:translate-y-8 bg-surface rounded-2xl md:rounded-none md:rounded-tl-2xl shadow-xl border border-outline-variant/20 p-md flex flex-col gap-sm md:group-hover:translate-x-2 md:group-hover:translate-y-2 transition-transform duration-500 z-10">
                     <div className="flex justify-between items-center border-b border-outline-variant/30 pb-sm">
@@ -213,7 +213,7 @@ export default function Landing() {
                     <div className="flex items-center justify-between p-sm bg-surface-container-lowest rounded-lg shadow-sm opacity-70">
                       <div className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-tertiary">bolt</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Electricity & Water (Wallet)</span>
+                        <span className="font-body-sm text-body-sm text-on-surface">Electricity & Water (Bank)</span>
                       </div>
                       <span className="font-mono-finance text-body-sm text-on-surface">Rs. 1,450</span>
                     </div>
@@ -248,7 +248,7 @@ export default function Landing() {
                       <span className="material-symbols-outlined text-primary">bar_chart</span>
                     </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Nepal Tools Suite & Reports</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with specialized utilities: Nepal Tax Saver for Citizen Investment Trust (CIT) and Social Security Fund (SSF), debt payoff planning, and 1-click official PDF exports.</p>
+                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with specialized utilities: Nepal Tax Saver for Citizen Investment Trust (CIT) and Social Security Fund (SSF), debt payoff planning, and 1-click PDF exports.</p>
                     <ul className="space-y-sm">
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
@@ -260,7 +260,7 @@ export default function Landing() {
                       </li>
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">1-Click Authenticated PDF & CSV statement exports</span>
+                        <span className="font-body-sm text-body-sm text-on-surface">1-Click PDF & CSV statement exports</span>
                       </li>
                     </ul>
                   </div>
@@ -301,11 +301,11 @@ export default function Landing() {
                 <div className="relative z-10 md:w-1/2">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface shadow-sm mb-md border border-outline-variant/20">
                     <span className="material-symbols-outlined text-primary text-[16px]">lock</span>
-                    <span className="font-label-md text-label-md text-on-surface-variant">Bank-Grade Security</span>
+                    <span className="font-label-md text-label-md text-on-surface-variant">Private &amp; Local-First</span>
                   </div>
                   <h2 className="font-headline-lg text-headline-lg text-on-surface mb-md">Your data is yours. Protected by design.</h2>
                   <p className="font-body-md text-body-md text-on-surface-variant mb-0">
-                    We employ uncompromising security standards. Manual and CSV-based tracking means you never share banking passwords or SMS OTPs. Protected with PHP/MySQL prepared statements, strict user tenant isolation, and encrypted sessions.
+                    Manual and CSV-based tracking means you never share banking passwords or SMS OTPs. Protected with PHP/MySQL prepared statements, strict user tenant isolation, and HTTP-only PHP session cookies.
                   </p>
                 </div>
                 <div className="relative z-10 md:w-5/12 grid grid-cols-2 gap-md w-full">

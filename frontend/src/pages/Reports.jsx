@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
 import { api } from '../lib/api'
 import { usePageTitle } from '../hooks/ui'
 import { money, moneyCompact, percent, todayISO, monthStartISO, addDays } from '../lib/format'
@@ -7,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import { usePreferences } from '../context/PreferencesContext'
 import { exportTransactionsPDF } from '../lib/pdfExport'
 import { formatDate, bsMonthStartISO, bsYearStartISO, adToBs } from '../lib/nepaliDate'
+import { DonutChart } from '../components/Charts'
 import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 
@@ -215,7 +215,7 @@ export default function Reports({ embedded = false } = {}) {
               onClick={exportPdf}
               disabled={!hasExportableData}
               className="h-10 px-md flex items-center gap-sm bg-surface-container-lowest border border-outline-variant/30 text-body-sm font-semibold rounded-xl text-on-surface hover:bg-surface-container-high transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
-              title="Download official PDF report"
+              title="Download PDF report"
             >
               <span className="material-symbols-outlined text-[18px] text-primary">picture_as_pdf</span>
               Export PDF
@@ -424,33 +424,17 @@ export default function Reports({ embedded = false } = {}) {
                   </div>
                 ) : (
                   <>
-                    <div className="flex-1 flex items-center justify-center relative min-h-[250px]">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <PieChart>
-                          <Pie
-                            data={activePie}
-                            dataKey="value"
-                            nameKey="name"
-                            innerRadius="65%"
-                            outerRadius="90%"
-                            paddingAngle={2}
-                            strokeWidth={0}
-                          >
-                            {activePie.map((c, i) => (
-                              <Cell key={c.name} fill={activeColors[i % activeColors.length]} />
-                            ))}
-                          </Pie>
-                          <Tooltip formatter={(v) => money(v)} />
-                        </PieChart>
-                      </ResponsiveContainer>
-                      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                        <span className="font-body-sm text-on-surface-variant">
-                          {isIncome ? 'Total Inflow' : 'Total Spent'}
-                        </span>
-                        <span className={`font-headline-md font-mono-finance ${isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-on-surface'}`}>
-                          {moneyCompact(activeTotal)}
-                        </span>
-                      </div>
+                    <div className="flex-1 flex items-center justify-center relative min-h-[250px] py-sm">
+                      <DonutChart
+                        data={activePie}
+                        colors={activeColors}
+                        centerTop={moneyCompact(activeTotal)}
+                        centerBottom={isIncome ? 'Total Inflow' : 'Total Spent'}
+                        emptyTitle="NPR 0.00"
+                        emptySubtitle={isIncome ? 'No income in period' : 'No spending in period'}
+                        size={212}
+                        strokeWidth={24}
+                      />
                     </div>
                     {/* Legend */}
                     <div className="grid grid-cols-2 gap-sm mt-auto">

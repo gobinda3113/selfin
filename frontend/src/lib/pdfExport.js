@@ -46,7 +46,7 @@ export function exportTransactionsPDF({
   doc.setFontSize(7.5)
   doc.setTextColor(255, 255, 255)
   doc.setFont('helvetica', 'bold')
-  doc.text('VERIFIED DOCUMENT', 196, 12, { align: 'right' })
+  doc.text('STATEMENT SUMMARY', 196, 12, { align: 'right' })
   doc.setFont('helvetica', 'normal')
   doc.setTextColor(200, 240, 220)
   doc.text(`Calendar: ${dateMode}`, 196, 17, { align: 'right' })

@@ -153,7 +153,7 @@ function BudgetCategoryCard({ item, effectiveIncome, period, onEdit, onRevert })
               {over ? 'error' : warn ? 'warning' : 'check_circle'}
             </span>
             {over
-              ? `Over by ${money(item.spent - item.activeLimit, { decimals: false })}`
+              ? `Over Limit by ${money(item.spent - item.activeLimit, { decimals: false })}`
               : `${money(item.activeLimit - item.spent, { decimals: false })} Left`}
           </div>
         </div>
@@ -666,12 +666,17 @@ export default function Budgets() {
                     </span>
                   )}
                 </div>
-                {budgets === null ? <Spinner label="" /> : (
+                {budgets === null ? <Spinner label="" /> : overCount > 0 ? (
+                  <div className="p-3 rounded-xl bg-error/10 border border-error/30 text-error text-sm font-semibold flex items-start gap-2">
+                    <span className="material-symbols-outlined text-[18px] shrink-0">error</span>
+                    <span>
+                      Expenditure Alert: {overCount} {overCount === 1 ? 'category has' : 'categories have'} exceeded the monthly budget limit.
+                    </span>
+                  </div>
+                ) : (
                   <p className="font-body-md text-on-surface-variant leading-relaxed">
                     {totalBudget === 0
                       ? `No budgets set for ${monthLabel(period)} yet.`
-                      : overCount > 0
-                      ? `${overCount} ${overCount === 1 ? 'category has' : 'categories have'} gone over budget this month.`
                       : `You have used ${percent(totalSpent, totalBudget)}% of your combined budgets this month.`}
                   </p>
                 )}

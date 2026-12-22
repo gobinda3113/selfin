@@ -4,11 +4,9 @@ import { calcNepalTax, evaluatePurchase } from '../lib/guidanceHelpers'
 
 const TOOL_TABS = [
   { id: 'tax', label: 'Nepal Tax Saver', icon: 'account_balance', desc: 'CIT / SSF / Life Ins.' },
-  { id: 'chat', label: 'AI Purchase Advisor', icon: 'smart_toy', desc: 'Can I afford this?' },
+  { id: 'chat', label: 'Purchase Affordability', icon: 'calculate', desc: 'Can I afford this?' },
   { id: 'debt', label: 'Debt Snowball / Avalanche', icon: 'credit_card', desc: 'Accelerate payoff' },
   { id: 'retirement', label: 'Retirement Planner', icon: 'beach_access', desc: 'Corpus & SIP goal' },
-  { id: 'insurance', label: 'Term vs Endowment Coach', icon: 'health_and_safety', desc: 'Avoid policy traps' },
-  { id: 'goals', label: 'Goal Timeline', icon: 'flag', desc: 'Zero EMI planning' },
 ]
 
 function ToolHeader({ icon, title, subtitle, badge }) {
@@ -55,7 +53,6 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
   const [currentAge, setCurrentAge] = useState(25)
   const [retireAge, setRetireAge] = useState(60)
   const [expectedReturn, setExpectedReturn] = useState(11)
-  const [selectedGoal, setSelectedGoal] = useState({ name: 'Workstation Laptop', target: 95000 })
 
   // Tax calculations
   const grossAnnual = (result?.income || 0) * 12
@@ -86,10 +83,6 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
   const monthlyRate = expectedReturn / 100 / 12
   const monthlySip = Math.round(retirementCorpus * (monthlyRate / (Math.pow(1 + monthlyRate, yearsToRetire * 12) - 1)))
 
-  // Goal timeline
-  const monthlySavings = Math.max(1, result?.saveAmt || 5000)
-  const monthsToGoal = Math.ceil(selectedGoal.target / monthlySavings)
-
   function onEvaluatePurchase(e) {
     e.preventDefault()
     const amt = Number(chatAmount)
@@ -106,12 +99,12 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
           </div>
           <div>
             <h3 className="font-headline-sm font-bold text-on-surface leading-tight">Tools &amp; Modules</h3>
-            <p className="text-[12px] text-on-surface-variant">6 Nepal Financial Utilities</p>
+            <p className="text-[12px] text-on-surface-variant">4 Nepal Financial Calculators</p>
           </div>
         </div>
         <div className="flex-1 p-4 md:px-6 flex items-center gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[24px]">diamond</span>
+            <span className="material-symbols-outlined text-[24px]">calculate</span>
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -119,7 +112,7 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 text-primary border border-primary/20">Nepal Edition</span>
             </div>
             <p className="text-body-sm text-on-surface-variant mt-0.5">
-              CIT/SSF tax deductions, purchase advisor, real liability payoff, retirement simulation, insurance coach, and goal planner.
+              CIT/SSF tax deductions, purchase affordability check, real liability payoff, and retirement projection.
             </p>
           </div>
         </div>
@@ -180,7 +173,7 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
 
           {activeTab === 'chat' && (
             <div>
-              <ToolHeader icon="smart_toy" title="AI Purchase Advisor" subtitle="Evaluate affordability against your surplus cash flow" />
+              <ToolHeader icon="calculate" title="Purchase Affordability Check" subtitle="Evaluate affordability against your monthly surplus" />
               <p className="text-body-sm text-on-surface-variant mb-4">
                 Monthly surplus: <b className="text-on-surface">NPR {(result?.netLeft || 0).toLocaleString()}/mo</b>. Test any upcoming purchase:
               </p>
@@ -306,54 +299,6 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
                 <div><span className="text-label-md text-on-surface-variant uppercase font-bold">Years to Grow</span><p className="font-headline-md font-bold mt-1">{yearsToRetire} Years</p></div>
                 <div><span className="text-label-md text-on-surface-variant uppercase font-bold">Target Corpus</span><p className="font-headline-md font-bold text-primary mt-1">NPR {(retirementCorpus / 10000000).toFixed(2)} Cr</p></div>
                 <div><span className="text-label-md text-primary uppercase font-bold">Monthly SIP Needed</span><p className="font-headline-md font-bold text-primary mt-1">NPR {monthlySip.toLocaleString()}/mo</p></div>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'insurance' && (
-            <div>
-              <ToolHeader icon="health_and_safety" title="Insurance & Credit Coach" subtitle="Pure Term Life vs. Endowment Policies" />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                <div className="p-4 rounded-xl bg-primary/5 border border-primary/20 space-y-1.5 text-body-sm">
-                  <div className="font-bold text-primary">Recommended: Pure Term Plan</div>
-                  <div>Target Cover (12× annual): <b>NPR {((result?.income || 60000) * 12 * 12).toLocaleString()}</b></div>
-                  <div>Annual Cost: <b>~NPR 14,000 / year</b> — invest the rest in SIPs.</div>
-                </div>
-                <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20 space-y-1.5 text-body-sm">
-                  <div className="font-bold">Avoid: Endowment Policies</div>
-                  <div>Annual Cost: <b className="text-error">~NPR 150,000+ / year</b> for the same cover.</div>
-                  <div>Return: <b>4%–5%</b> (trails 6.5% inflation, locked 20 yrs).</div>
-                </div>
-              </div>
-              <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20 text-xs space-y-1">
-                <p className="font-bold text-body-sm">Nepal CIB Rating Tips:</p>
-                <p>• Pay EMIs on time every month and keep credit card usage below 30%.</p>
-                <p>• Avoid co-signing loans without collateral guarantees.</p>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'goals' && (
-            <div>
-              <ToolHeader icon="flag" title="Goal & Purchase Timeline" subtitle="Zero loan interest planning" />
-              <div className="flex flex-wrap gap-2 mb-4">
-                {[{ name: 'Workstation Laptop', target: 95000 }, { name: 'Commuter Bike', target: 250000 }, { name: 'Vacation Trip', target: 55000 }].map((g) => (
-                  <button
-                    key={g.name}
-                    type="button"
-                    onClick={() => setSelectedGoal(g)}
-                    className={`px-3.5 py-1.5 rounded-xl text-body-sm font-semibold border ${selectedGoal.name === g.name ? 'bg-primary text-white border-primary' : 'bg-surface-container-low border-outline-variant/30'}`}
-                  >
-                    {g.name} (NPR {(g.target / 1000).toFixed(0)}k)
-                  </button>
-                ))}
-              </div>
-              <div className="p-5 rounded-2xl bg-surface-container-low border border-outline-variant/20 space-y-3">
-                <div className="flex justify-between items-baseline">
-                  <span className="font-semibold text-body-md">{selectedGoal.name}</span>
-                  <span className="font-headline-md font-bold text-primary">NPR {selectedGoal.target.toLocaleString()}</span>
-                </div>
-                <p className="text-body-sm text-on-surface-variant">Saving <b>NPR {monthlySavings.toLocaleString()}/mo</b> funds this in <b>{monthsToGoal} months</b> (100% cash, zero interest).</p>
               </div>
             </div>
           )}

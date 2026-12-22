@@ -4,7 +4,7 @@ Personal finance management system (Self Fin) for tracking accounts, income, exp
 
 ## Tech Stack
 
-- **Frontend:** React 18, React Router 6, Vite 5, Tailwind CSS 3, Axios, Recharts, jsPDF (`jspdf-autotable`), `nepali-date-converter`
+- **Frontend:** React 18, React Router 6, Vite 5, Tailwind CSS 3, Axios, jsPDF (`jspdf-autotable`), `nepali-date-converter`
 - **Backend:** PHP 8 (PDO, sessions, REST-style endpoints under `backend/api/`)
 - **Database:** MySQL (`pfms` schema in `backend/database.sql`)
 

@@ -94,7 +94,7 @@ export function analyzeFinance(data) {
     takeaways.push(`Housing takes ${rentRatio.toFixed(0)}% of income. Try to optimize utility usage to balance your housing budget.`)
   }
   if (investAmt > 0) {
-    takeaways.push(`Channel NPR ${investAmt.toLocaleString()}/mo into automated SIPs & mutual funds for compound wealth creation.`)
+    takeaways.push(`Set aside NPR ${investAmt.toLocaleString()}/mo into long-term savings and wealth building.`)
   }
 
   return {
