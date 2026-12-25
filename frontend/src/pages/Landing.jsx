@@ -362,41 +362,53 @@ export default function Landing() {
         </div>
       </main>
       
-      <footer className="w-full bg-surface-container-low py-lg border-t border-outline-variant/20">
-        <div className="max-w-container-max mx-auto px-lg">
-          <div className="pt-md border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-md text-body-sm">
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-md sm:gap-lg">
+      <footer className="w-full bg-surface-container-low border-t border-outline-variant/25">
+        <div className="max-w-container-max mx-auto px-lg pt-2xl pb-lg">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-xl pb-2xl">
+            <div className="flex flex-col gap-sm max-w-xs">
               <button
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Scroll to top"
-                className="flex items-center cursor-pointer focus:outline-none shrink-0"
+                className="flex items-center cursor-pointer focus:outline-none self-start"
               >
-                <img alt="SelfFin logo" className="h-9 w-auto object-contain" src={theme === 'dark' ? logoDark : logo} />
+                <img alt="SelfFin logo" className="h-10 w-auto object-contain" src={theme === 'dark' ? logoDark : logo} />
               </button>
-
-              <a
-                href="mailto:gobinda3113@gmail.com"
-                className="flex items-center gap-1.5 text-on-surface hover:text-primary font-medium transition-colors"
-              >
-                <span className="material-symbols-outlined text-[17px] text-primary">mail</span>
-                <span>Support: gobinda3113@gmail.com</span>
-              </a>
-
-              <a
-                href="https://github.com/gobinda3113/selfin"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-on-surface hover:text-primary font-medium transition-colors"
-              >
-                <span className="material-symbols-outlined text-[17px] text-primary">code</span>
-                <span>GitHub</span>
-              </a>
+              <p className="text-body-sm text-on-surface-variant leading-relaxed">
+                Personal finance management in NPR with native Bikram Sambat (B.S.) dates and smart monthly budgets.
+              </p>
             </div>
 
-            <p className="text-on-surface-variant md:text-right shrink-0">
-              © {new Date().getFullYear()} SelfFin. All rights reserved.
-            </p>
+            <div className="flex flex-col sm:flex-row gap-xl sm:gap-3xl">
+              <div className="flex flex-col gap-3">
+                <h4 className="font-label-md text-xs uppercase tracking-widest text-on-surface font-bold">Support</h4>
+                <ul className="space-y-2 text-body-sm text-on-surface-variant">
+                  <li>
+                    <a
+                      href="mailto:gobinda3113@gmail.com"
+                      className="hover:text-primary transition-colors"
+                    >
+                      gobinda3113@gmail.com
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/gobinda3113/selfin"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-primary transition-colors"
+                    >
+                      GitHub
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-lg border-t border-outline-variant/25 flex flex-col sm:flex-row justify-between items-center gap-sm text-xs text-on-surface-variant">
+            <span>Bikram Sambat (B.S.) • NPR Ledger</span>
+            <p className="sm:text-right">© {new Date().getFullYear()} SelfFin. All rights reserved.</p>
           </div>
         </div>
       </footer>
