@@ -1,14 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { api } from '../lib/api'
 import { todayISO } from '../lib/format'
 import { formatDate } from '../lib/nepaliDate'
-import Modal from './ui/Modal'
+import { useFocusTrap } from '../hooks/ui'
 import BsDateInput from './BsDateInput'
 import { Alert } from '../components/ui/Alert'
 import { useAuth } from '../context/AuthContext'
 
 export default function TransactionModal({ onClose, onSaved, accounts, categories }) {
   const { user } = useAuth()
+  const dialogRef = useRef(null)
+  useFocusTrap(true, dialogRef, onClose)
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [])
   const [form, setForm] = useState({
     type: 'expense',
     amount: '',
@@ -69,9 +80,41 @@ export default function TransactionModal({ onClose, onSaved, accounts, categorie
     }
   }
 
-  return (
-    <Modal open onClose={onClose} title="Add Transaction" maxWidth="max-w-xl">
-      <form onSubmit={save} noValidate className="flex flex-col gap-4">
+  return createPortal(
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-transaction-title"
+      className="fixed inset-0 z-[60] w-full min-h-[100dvh] bg-surface dark:bg-slate-950 overflow-y-auto flex flex-col animate-fade-in"
+    >
+      <header className="w-full border-b border-outline-variant/20 dark:border-slate-800 bg-surface-container-lowest/90 dark:bg-slate-900/90 backdrop-blur-md sticky top-0 z-10">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-[20px]">arrow_back</span>
+            <span>Back</span>
+          </button>
+          <h2 id="add-transaction-title" className="text-base sm:text-lg font-bold text-on-surface dark:text-slate-100">
+            Add Transaction
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Add Transaction"
+            className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-[22px]">close</span>
+          </button>
+        </div>
+      </header>
+
+      <main className="flex-1 w-full flex items-center justify-center p-4 sm:p-8">
+        <div className="w-full max-w-xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-3xl border border-outline-variant/30 dark:border-slate-700 shadow-xl p-6 sm:p-8">
+          <form onSubmit={save} noValidate className="flex flex-col gap-4">
         <div role="radiogroup" aria-label="Transaction type" className="grid grid-cols-2 gap-1 rounded-xl bg-surface-container dark:bg-slate-900/60 p-1 border border-outline-variant/20 dark:border-slate-700/60">
           {['expense', 'income'].map((t) => (
             <button
@@ -188,6 +231,9 @@ export default function TransactionModal({ onClose, onSaved, accounts, categorie
           </button>
         </div>
       </form>
-    </Modal>
+        </div>
+      </main>
+    </div>,
+    document.body
   )
 }

@@ -47,15 +47,17 @@ export default function Layout() {
     navigate('/login')
   }
 
-  const handleLogoClick = (e) => {
+  const handleNavClick = (targetPath) => (e) => {
     setNavOpen(false)
     setMenuOpen(false)
-    if (location.pathname === '/dashboard') {
+    if (location.pathname === targetPath && !location.search) {
       e.preventDefault()
-    }
-    requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' })
-    })
+    } else {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
+    }
   }
 
   if (showOnboarding) {
@@ -74,7 +76,7 @@ export default function Layout() {
         <div className="h-16 max-w-container-max mx-auto px-4 lg:px-lg flex items-center justify-between gap-4">
           <Link
             to="/dashboard"
-            onClick={handleLogoClick}
+            onClick={handleNavClick('/dashboard')}
             aria-label="Go to Dashboard top"
             className="flex items-center shrink-0 cursor-pointer focus:outline-none"
           >
@@ -86,6 +88,7 @@ export default function Layout() {
                 key={n.to}
                 to={n.to}
                 end={n.end}
+                onClick={handleNavClick(n.to)}
                 className={({ isActive }) =>
                   `h-full flex items-center whitespace-nowrap font-medium transition-all duration-300 ease-out border-b-2 ${
                     isActive
@@ -187,7 +190,7 @@ export default function Layout() {
                   key={n.to}
                   to={n.to}
                   end={n.end}
-                  onClick={()=>setNavOpen(false)}
+                  onClick={handleNavClick(n.to)}
                   className={({ isActive }) =>
                     `px-3 py-3 rounded-xl text-body-md font-medium transition-colors ${isActive ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high'}`
                   }
