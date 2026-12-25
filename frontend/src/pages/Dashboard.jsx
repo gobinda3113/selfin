@@ -10,7 +10,6 @@ import {
   SafeVaultIcon,
   IncomeCoinsIcon,
   SpentReceiptIcon,
-  LiabilityLockIcon,
   CategoryIcon,
 } from '../components/AppIcons'
 import { Spinner } from '../components/ui/Feedback'
@@ -91,8 +90,8 @@ export default function Dashboard() {
                   <span className="text-headline-sm text-on-surface-variant font-semibold">NPR</span> {data.total_balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </div>
                 <div className="flex items-center gap-xs mt-xs text-body-sm text-on-surface-variant">
-                  <span className="material-symbols-outlined text-[16px] text-primary">trending_up</span>
-                  <span>Net Worth: {money(data.net_worth ?? data.total_balance)}</span>
+                  <span className="material-symbols-outlined text-[16px] text-primary">account_balance</span>
+                  <span>Across Cash &amp; Bank accounts</span>
                 </div>
               </div>
             </div>
@@ -142,25 +141,23 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Original Guidance link kept commented for post-presentation restore (backup in /guidance-backup):
-            <Link to="/dashboard/financial-guidance?tab=liabilities" className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
-              ...
-            </Link>
-            */}
-            <div className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md">
+            <Link to="/dashboard/transactions?tab=reports" className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
               <div className="flex justify-between items-start gap-2">
-                <span className="text-body-md text-on-surface-variant font-medium">Total Liabilities</span>
-                <LiabilityLockIcon className="w-10 h-10 shrink-0 -mt-1" />
+                <span className="text-body-md text-on-surface-variant font-medium">Net Savings This Month</span>
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 -mt-1">
+                  <span className="material-symbols-outlined text-[24px]">savings</span>
+                </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight leading-tight">
-                  <span className="text-headline-sm text-on-surface-variant font-semibold">NPR</span> {(data.total_liabilities ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                <div className={`text-2xl sm:text-3xl font-bold tracking-tight leading-tight ${(data.month_income - data.month_expense) < 0 ? 'text-error' : 'text-primary'}`}>
+                  <span className="text-headline-sm text-on-surface-variant font-semibold">NPR</span> {(data.month_income - data.month_expense).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </div>
-                <div className="flex items-center gap-xs mt-xs text-body-sm text-on-surface-variant">
-                  <span>Recorded debt balance</span>
+                <div className="flex items-center gap-xs mt-xs text-body-sm text-primary font-medium">
+                  <span>View financial report</span>
+                  <span className="material-symbols-outlined text-[16px]">chevron_right</span>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
         </section>
 

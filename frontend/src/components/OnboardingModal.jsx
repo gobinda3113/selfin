@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { api } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
-import { analyzeFinance } from '../lib/guidanceHelpers'
 
 export default function OnboardingModal({ isOpen, onClose }) {
   const { user, setUser, refresh } = useAuth()
@@ -73,31 +72,6 @@ export default function OnboardingModal({ isOpen, onClose }) {
         fixed_income: parsedSalary,
         expenses,
       })
-
-      // Auto-sync Financial Guidance localStorage blueprint
-      try {
-        const effectiveIncome = parsedSalary > 0 ? parsedSalary : 0
-
-        const guidanceForm = {
-          income: String(effectiveIncome),
-          emi: String(expenses.other || 0),
-          rent: String(expenses.rent || 0),
-          food: String(expenses.food || 0),
-          transport: String(expenses.transport || 0),
-          utilities: String(expenses.utilities || 0),
-          other: '0',
-        }
-        const blueprint = {
-          form: guidanceForm,
-          result: analyzeFinance(guidanceForm),
-          capital: parsedCapital,
-          isRealData: true,
-          timestamp: new Date().toISOString(),
-        }
-        localStorage.setItem('selffin_financial_guidance', JSON.stringify(blueprint))
-      } catch (storageErr) {
-        // ignore storage errors
-      }
 
       if (res.data?.user) {
         setUser(res.data.user)
@@ -192,7 +166,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
                   <div>
                     <span className="text-sm font-bold text-on-surface dark:text-slate-100">Your Age</span>
                     <p className="text-[11px] text-on-surface-variant dark:text-slate-400">
-                      Used to calibrate retirement calculations and savings horizon.
+                      Optional profile detail for personalizing your account.
                     </p>
                   </div>
                 </div>

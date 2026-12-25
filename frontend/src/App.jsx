@@ -12,8 +12,6 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Transactions = lazy(() => import('./pages/Transactions'))
 const Budgets = lazy(() => import('./pages/Budgets'))
 const Profile = lazy(() => import('./pages/Profile'))
-// Hidden for college presentation (backup saved in /guidance-backup):
-// const Guidance = lazy(() => import('./pages/FinancialGuidance'))
 
 function Protected({ children }) {
   const { user, loading } = useAuth()
@@ -49,14 +47,8 @@ export default function App() {
                 <Route index element={<ErrorBoundary><Dashboard /></ErrorBoundary>} />
                 <Route path="transactions" element={<ErrorBoundary><Transactions /></ErrorBoundary>} />
                 <Route path="budgets" element={<ErrorBoundary><Budgets /></ErrorBoundary>} />
-                {/* Guidance & Liabilities commented out for college presentation (backup saved in /guidance-backup):
-                <Route path="liabilities" element={<Navigate to="/dashboard/financial-guidance?tab=liabilities" replace />} />
-                <Route path="financial-guidance" element={<ErrorBoundary><Guidance /></ErrorBoundary>} />
-                */}
-                <Route path="liabilities" element={<Navigate to="/dashboard" replace />} />
                 <Route path="categories" element={<Navigate to="/dashboard/budgets" replace />} />
                 <Route path="reports" element={<Navigate to="/dashboard/transactions?tab=reports" replace />} />
-                <Route path="financial-guidance" element={<Navigate to="/dashboard" replace />} />
                 <Route path="profile" element={<ErrorBoundary><Profile /></ErrorBoundary>} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />

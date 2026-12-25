@@ -127,11 +127,6 @@ export default function Landing() {
                     </svg>
                   </span>
                 </h1>
-                {/* Guidance copy preserved in comment for post-presentation restore:
-                <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-xl">
-                  Track Cash &amp; Bank transactions in NPR, set smart category budgets with 80% &amp; 100% threshold alerts, and calculate Citizen Investment Trust (CIT) &amp; Social Security Fund (SSF) tax savings.
-                </p>
-                */}
                 <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-xl">
                   Track Cash &amp; Bank transactions in NPR, set smart Bikram Sambat category budgets with 80% &amp; 100% threshold alerts, and analyze visual spending reports.
                 </p>
@@ -190,9 +185,6 @@ export default function Landing() {
                     <span className="font-label-md text-label-md text-on-surface-variant">03</span>
                   </div>
                   <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Analyze & Export</h3>
-                  {/* Original step 03 copy preserved for post-presentation restore:
-                  <p className="font-body-md text-body-md text-on-surface-variant">Calculate Citizen Investment Trust (CIT) and Social Security Fund (SSF) tax deductions, plan for retirement, and export PDF statements.</p>
-                  */}
                   <p className="font-body-md text-body-md text-on-surface-variant">Review income vs. expense breakdowns in Bikram Sambat, track category utilization, and export PDF statements.</p>
                 </div>
               </div>
@@ -266,10 +258,6 @@ export default function Landing() {
                     <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mb-md shadow-sm">
                       <span className="material-symbols-outlined text-primary">bar_chart</span>
                     </div>
-                    {/* Original Guidance/Tax Tools block preserved in comment for post-presentation restore:
-                    <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Nepal Tools Suite & Reports</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with specialized utilities: Nepal Tax Saver for Citizen Investment Trust (CIT) and Social Security Fund (SSF), retirement planning, and 1-click PDF exports.</p>
-                    */}
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Visual Analytics &amp; Reports</h3>
                     <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with category spend breakdowns, Bikram Sambat period filtering, savings rate tracking, and 1-click PDF exports.</p>
                     <ul className="space-y-sm">

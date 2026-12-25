@@ -10,8 +10,6 @@ const NAV = [
   { to: '/dashboard', label: 'Dashboard', end: true },
   { to: '/dashboard/transactions', label: 'Transactions' },
   { to: '/dashboard/budgets', label: 'Budgets' },
-  // Hidden for college presentation (backup saved in /guidance-backup):
-  // { to: '/dashboard/financial-guidance', label: 'Guidance' },
 ]
 
 export default function Layout() {
