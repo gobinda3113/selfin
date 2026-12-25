@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
-import { usePreferences } from '../context/PreferencesContext'
 import { usePageTitle } from '../hooks/ui'
 import { money, moneyCompact, todayISO } from '../lib/format'
 import { formatDate } from '../lib/nepaliDate'
@@ -17,12 +16,11 @@ import {
 import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 
-const DONUT_COLORS = ['#006c49', '#10b981', '#4edea3', '#3b82f6', '#f59e0b', '#9ba2bb']
+const DONUT_COLORS = ['#10b981', '#059669', '#4edea3', '#3b82f6', '#f59e0b', '#9ba2bb']
 
 export default function Dashboard() {
   usePageTitle('Dashboard')
   const { user } = useAuth()
-  const { dateMode } = usePreferences()
   const navigate = useNavigate()
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
@@ -77,8 +75,8 @@ export default function Dashboard() {
             <h2 className="font-headline-lg text-on-surface">Overview</h2>
             <div className="text-body-sm font-medium text-on-surface-variant flex items-center gap-1.5 bg-surface-container-lowest px-3 py-1 rounded-lg border border-outline-variant/20 shadow-xs">
               <span className="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
-              <span>{formatDate(todayISO(), dateMode)}</span>
-              <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">{dateMode}</span>
+              <span>{formatDate(todayISO())}</span>
+              <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">BS</span>
             </div>
           </div>
 
@@ -252,7 +250,6 @@ export default function Dashboard() {
             <div className="flex justify-between items-end">
               <div className="flex items-center gap-2">
                 <h2 className="font-headline-md text-on-surface">Recent Transactions</h2>
-                <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">({dateMode})</span>
               </div>
               <Link to="/dashboard/transactions" className="text-body-sm font-medium text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-xs">
                 View All <span className="material-symbols-outlined text-[16px]">chevron_right</span>
@@ -273,7 +270,7 @@ export default function Dashboard() {
                       <div className="min-w-0">
                         <div className="font-medium text-body-md text-on-surface truncate">{t.description || t.category_name || 'Transaction'}</div>
                         <div className="text-body-sm text-on-surface-variant">
-                          {t.category_name || 'Uncategorized'} • {formatDate(t.transaction_date, dateMode)}
+                          {t.category_name || 'Uncategorized'} • {formatDate(t.transaction_date)}
                         </div>
                       </div>
                     </div>
@@ -308,7 +305,7 @@ export default function Dashboard() {
                     <div key={a.name} className="flex flex-col gap-sm">
                       <div className="flex justify-between items-center gap-2">
                         <div className="flex items-center gap-xs min-w-0">
-                          <span className={`material-symbols-outlined text-[20px] ${isOver ? 'text-error' : 'text-amber-600'}`}>warning</span>
+                          <span className={`material-symbols-outlined text-[20px] ${isOver ? 'text-error' : 'text-amber-600 dark:text-amber-400'}`}>warning</span>
                           <span className="font-headline-sm text-on-surface truncate">{a.name}</span>
                         </div>
                         {isOver ? (

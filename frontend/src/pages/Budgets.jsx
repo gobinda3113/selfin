@@ -1,17 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { usePageTitle } from '../hooks/ui'
-import { usePreferences } from '../context/PreferencesContext'
 import { useAuth } from '../context/AuthContext'
 import { getBsMonthRange, shiftBsMonth } from '../lib/nepaliDate'
-import { money, monthLabel, shiftMonth, percent } from '../lib/format'
+import { money, percent, todayISO } from '../lib/format'
 import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 import { Alert } from '../components/ui/Alert'
 import Modal from '../components/ui/Modal'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
-import Categories from './Categories'
 import { CategoryIcon, Lightbulb3DIcon } from '../components/AppIcons'
 import {
   getCategoryBenchmark,
@@ -21,7 +18,7 @@ import {
 
 const PRESET_AMOUNTS = [500, 1000, 2000, 5000]
 
-function BudgetCategoryCard({ item, effectiveIncome, period, onEdit, onRevert }) {
+function BudgetCategoryCard({ item, effectiveIncome, bsMonthLabel, onEdit, onRevert }) {
   const analysis = getSpendingAnalysis(item.spent, item.activeLimit, effectiveIncome, item.category_name)
   const over = item.isOver
   const warn = !over && item.spent >= item.activeLimit * 0.8
@@ -151,7 +148,7 @@ function BudgetCategoryCard({ item, effectiveIncome, period, onEdit, onRevert })
             )}
             {item.hasCustom && (
               <span className="text-primary dark:text-emerald-400 font-semibold">
-                Applies to {monthLabel(period)} only
+                Applies to {bsMonthLabel} only
               </span>
             )}
           </div>
@@ -171,7 +168,7 @@ function BudgetLimitModal({
   categories,
   budgetList,
   effectiveIncome,
-  period,
+  bsMonthLabel,
   formError,
   onCategorySelect,
   onLimitTypeChange,
@@ -264,7 +261,7 @@ function BudgetLimitModal({
                   {form.limitType === 'custom' && form.amount ? money(parseFloat(form.amount) || 0) : 'Set Custom'}
                 </div>
               </div>
-              <p className="text-[11px] text-on-surface-variant dark:text-slate-400 mt-2">Fixed ceiling for {monthLabel(period)}.</p>
+              <p className="text-[11px] text-on-surface-variant dark:text-slate-400 mt-2">Fixed ceiling for {bsMonthLabel}.</p>
             </button>
           </div>
         </div>
@@ -275,7 +272,7 @@ function BudgetLimitModal({
               Monthly Spending Limit
             </label>
             <span className="text-[11px] font-medium text-on-surface-variant dark:text-slate-400">
-              {form.limitType === 'suggested' ? 'Locked to formula' : `For ${monthLabel(period)} only`}
+              {form.limitType === 'suggested' ? 'Locked to formula' : `For ${bsMonthLabel} only`}
             </span>
           </div>
           <div className="relative flex items-center">
@@ -346,14 +343,12 @@ function BudgetLimitModal({
 }
 
 export default function Budgets() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const activeTab = searchParams.get('tab') === 'categories' ? 'categories' : 'budgets'
-  usePageTitle(activeTab === 'categories' ? 'Manage Categories' : 'Budgets')
-  const { dateMode } = usePreferences()
+  usePageTitle('Budgets')
   const { user } = useAuth()
 
-  const [period, setPeriod] = useState(() => new Date().toISOString().slice(0, 7))
-  const bsRange = useMemo(() => getBsMonthRange(`${period}-15`), [period])
+  const [anchorDate, setAnchorDate] = useState(() => shiftBsMonth(todayISO(), 0))
+  const bsRange = useMemo(() => getBsMonthRange(anchorDate), [anchorDate])
+  const period = `${bsRange.bsYear}-${String(bsRange.bsMonth).padStart(2, '0')}`
   const [budgets, setBudgets] = useState(null)
   const [categories, setCategories] = useState([])
   const [monthlyIncome, setMonthlyIncome] = useState(0)
@@ -376,7 +371,7 @@ export default function Budgets() {
 
   const load = useCallback(() => {
     setBudgets(null)
-    const rangeParams = (dateMode === 'BS' && bsRange)
+    const rangeParams = bsRange
       ? `&start_date=${bsRange.startDate}&end_date=${bsRange.endDate}`
       : ''
     api.get(`/budgets.php?period=${period}${rangeParams}`)
@@ -386,7 +381,7 @@ export default function Budgets() {
         setMonthlyIncome(inc)
       })
       .catch((err) => setError(err.message))
-  }, [period, dateMode, bsRange, user?.fixed_income])
+  }, [period, bsRange, user?.fixed_income])
 
   useEffect(load, [load])
   useEffect(() => { reloadCategories() }, [reloadCategories])
@@ -414,11 +409,7 @@ export default function Budgets() {
   })
 
   const changeMonth = (delta) => {
-    if (dateMode === 'BS') {
-      setPeriod(shiftBsMonth(`${period}-15`, delta).slice(0, 7))
-    } else {
-      setPeriod((p) => shiftMonth(p, delta))
-    }
+    setAnchorDate((d) => shiftBsMonth(d, delta))
   }
 
   const openModal = (item = null) => {
@@ -528,31 +519,9 @@ export default function Budgets() {
   return (
     <div className="flex flex-col w-full px-4 sm:px-lg">
       <div className="max-w-container-max mx-auto w-full pt-lg md:pt-xl flex flex-col gap-lg pb-3xl">
-        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-surface-container-lowest dark:bg-slate-800/90 border border-outline-variant/30 dark:border-slate-700 shadow-xs w-fit">
-          {[
-            { key: 'budgets', label: 'Monthly Budgets', icon: 'account_balance_wallet', params: {} },
-            { key: 'categories', label: 'Manage Categories', icon: 'category', params: { tab: 'categories' } },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setSearchParams(tab.params)}
-              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-body-sm font-semibold transition-all cursor-pointer ${
-                activeTab === tab.key ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:bg-surface-container dark:hover:bg-slate-700/60'
-              }`}
-            >
-              <span className="material-symbols-outlined text-[17px]">{tab.icon}</span>
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
         {error && <Alert tone="danger" title="Something went wrong">{error}</Alert>}
 
-        {activeTab === 'categories' ? (
-          <Categories embedded={true} onCategoryChange={() => { reloadCategories(); load() }} />
-        ) : (
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start flex flex-col gap-md">
               <div className="bg-gradient-to-br from-[#059669] via-[#047857] to-[#065f46] text-white rounded-2xl p-6 shadow-lg flex flex-col gap-5">
                 <div className="flex flex-col gap-1">
@@ -613,7 +582,7 @@ export default function Budgets() {
                 ) : (
                   <p className="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
                     {totalBudget === 0
-                      ? `No budgets set for ${monthLabel(period)} yet.`
+                      ? `No budgets set for ${bsRange.monthName} ${bsRange.bsYear} yet.`
                       : `You have used ${percent(totalSpent, totalBudget)}% of your combined budgets this month.`}
                   </p>
                 )}
@@ -626,15 +595,10 @@ export default function Budgets() {
                 <div className="flex items-center gap-2 px-2">
                   <span className="material-symbols-outlined text-primary text-[19px]">calendar_month</span>
                   <span className="font-semibold text-sm text-on-surface text-center" aria-live="polite">
-                    {dateMode === 'BS' && bsRange ? (
-                      <span className="flex flex-col items-center leading-tight">
-                        <span className="font-bold text-primary">{bsRange.monthName} {bsRange.bsYear}</span>
-                        <span className="text-[10px] font-normal text-on-surface-variant">({bsRange.startDate} ~ {bsRange.endDate})</span>
-                      </span>
-                    ) : monthLabel(period)}
+                    <span className="font-bold text-primary">{bsRange.monthName} {bsRange.bsYear}</span>
                   </span>
                 </div>
-                <button aria-label="Next month" disabled={period >= new Date().toISOString().slice(0, 7)} onClick={() => changeMonth(1)} className="p-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-slate-700 text-on-surface-variant flex items-center disabled:opacity-40 cursor-pointer">
+                <button aria-label="Next month" disabled={bsRange.endDate >= todayISO()} onClick={() => changeMonth(1)} className="p-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-slate-700 text-on-surface-variant flex items-center disabled:opacity-40 cursor-pointer">
                   <span className="material-symbols-outlined text-[19px]">chevron_right</span>
                 </button>
               </div>
@@ -683,7 +647,7 @@ export default function Budgets() {
                       key={b.category_id}
                       item={b}
                       effectiveIncome={effectiveIncome}
-                      period={period}
+                      bsMonthLabel={`${bsRange.monthName} ${bsRange.bsYear}`}
                       onEdit={openModal}
                       onRevert={setRevertingBudget}
                     />
@@ -692,7 +656,6 @@ export default function Budgets() {
               )}
             </div>
           </section>
-        )}
       </div>
 
       <BudgetLimitModal
@@ -705,7 +668,7 @@ export default function Budgets() {
         categories={categories}
         budgetList={budgetList}
         effectiveIncome={effectiveIncome}
-        period={period}
+        bsMonthLabel={`${bsRange.monthName} ${bsRange.bsYear}`}
         formError={formError}
         onCategorySelect={handleCategorySelect}
         onLimitTypeChange={handleLimitTypeChange}

@@ -1,6 +1,7 @@
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 import { formatADtoBS } from './nepaliDate'
+import { todayISO } from './format'
 import { LOGO_WHITE_PNG, LOGO_COLOR_PNG } from '../assets/logoBase64'
 
 export function exportTransactionsPDF({
@@ -10,7 +11,6 @@ export function exportTransactionsPDF({
   summary = null,
   userName = 'User',
   officeName = '',
-  dateMode = 'AD',
 }) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
 
@@ -49,7 +49,7 @@ export function exportTransactionsPDF({
   doc.text('STATEMENT SUMMARY', 196, 12, { align: 'right' })
   doc.setFont('helvetica', 'normal')
   doc.setTextColor(200, 240, 220)
-  doc.text(`Calendar: ${dateMode}`, 196, 17, { align: 'right' })
+  doc.text('Calendar: BS (Bikram Sambat)', 196, 17, { align: 'right' })
 
   // Document Title & Metadata
   doc.setTextColor(...darkTextColor)
@@ -64,7 +64,7 @@ export function exportTransactionsPDF({
   if (period) {
     doc.text(`Statement Period: ${period}`, 14, 47)
   }
-  doc.text(`Generated: ${new Date().toLocaleString()}`, 14, period ? 52 : 47)
+  doc.text(`Generated: ${formatADtoBS(todayISO())} (BS)`, 14, period ? 52 : 47)
 
   // Official color web logo mark on right side of header
   try {
@@ -114,7 +114,7 @@ export function exportTransactionsPDF({
   // Transactions Table
   const tableData = transactions.map((t, idx) => [
     idx + 1,
-    dateMode === 'BS' ? formatADtoBS(t.transaction_date) : t.transaction_date,
+    formatADtoBS(t.transaction_date),
     t.type === 'income' ? '+ Income' : '− Expense',
     t.category_name || 'Uncategorized',
     t.account_name || 'Cash',
@@ -174,7 +174,7 @@ export function exportTransactionsPDF({
         doc.setTextColor(255, 255, 255)
         doc.setFont('helvetica', 'normal')
         doc.text('SelfFin — Personal Wealth Management Architecture', 24, 5.5)
-        doc.text(`Calendar: ${dateMode}`, 196, 5.5, { align: 'right' })
+        doc.text('Calendar: BS', 196, 5.5, { align: 'right' })
       }
 
       // Footer page number & branding

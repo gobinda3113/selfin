@@ -2,15 +2,23 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../hooks/ui'
 import { useAuth } from '../context/AuthContext'
+import { usePreferences } from '../context/PreferencesContext'
 import logo from '../assets/logo.svg'
+import logoDark from '../assets/logo-dark.svg'
 import heroMascot from '../assets/hero-mascot.svg'
 
 export default function Landing() {
   usePageTitle('Welcome to SelfFin')
   const { user } = useAuth()
+  const { theme } = usePreferences()
   const avatarUrl = user?.avatar || user?.google_avatar
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+
+  const scrollToTop = () => {
+    setMobileMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id)
@@ -31,11 +39,15 @@ export default function Landing() {
       `}</style>
       <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
         <div className="h-20 max-w-container-max mx-auto px-lg flex items-center justify-between">
-          <div className="flex items-center gap-sm">
-            <img alt="SelfFin logo" className="h-14 w-auto object-contain" src={logo} />
-          </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            className="flex items-center gap-sm cursor-pointer focus:outline-none"
+          >
+            <img alt="SelfFin logo" className="h-14 w-auto object-contain" src={theme === 'dark' ? logoDark : logo} />
+          </button>
           <nav className="hidden md:flex items-center gap-xl">
-            <Link to="/" className="text-body-md text-primary font-semibold">Home</Link>
             <button type="button" onClick={() => scrollToSection('how-it-works')} className="text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">How It Works</button>
             <button type="button" onClick={() => scrollToSection('features')} className="text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Features</button>
           </nav>
@@ -81,9 +93,8 @@ export default function Landing() {
         {mobileMenuOpen && (
           <div className="md:hidden bg-surface border-t border-outline-variant/20 shadow-lg">
             <nav className="flex flex-col px-lg py-md gap-3">
-              <Link to="/" onClick={()=>setMobileMenuOpen(false)} className="py-2 font-medium text-primary">Home</Link>
-              <button type="button" onClick={()=>{setMobileMenuOpen(false); scrollToSection('how-it-works')}} className="py-2 text-left text-on-surface-variant">How It Works</button>
-              <button type="button" onClick={()=>{setMobileMenuOpen(false); scrollToSection('features')}} className="py-2 text-left text-on-surface-variant">Features</button>
+              <button type="button" onClick={()=>{setMobileMenuOpen(false); scrollToSection('how-it-works')}} className="py-2 text-left text-on-surface-variant hover:text-primary cursor-pointer">How It Works</button>
+              <button type="button" onClick={()=>{setMobileMenuOpen(false); scrollToSection('features')}} className="py-2 text-left text-on-surface-variant hover:text-primary cursor-pointer">Features</button>
               {user ? (
                 <>
                   <Link to="/dashboard" onClick={()=>setMobileMenuOpen(false)} className="mt-2 w-full text-center px-lg py-sm bg-primary text-on-primary rounded-xl">Back to Dashboard</Link>
@@ -102,8 +113,8 @@ export default function Landing() {
           {/* Hero Section */}
           <section className="relative w-full min-h-[90vh] flex items-center bg-surface-container-low overflow-hidden">
             <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-primary-fixed/20 blur-[120px] mix-blend-multiply opacity-50"></div>
-              <div className="absolute bottom-[-20%] left-[-10%] w-[800px] h-[800px] rounded-full bg-tertiary-fixed/30 blur-[150px] mix-blend-multiply opacity-40"></div>
+              <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-primary-fixed/20 blur-[120px] mix-blend-multiply dark:mix-blend-screen opacity-50 dark:opacity-20"></div>
+              <div className="absolute bottom-[-20%] left-[-10%] w-[800px] h-[800px] rounded-full bg-tertiary-fixed/30 blur-[150px] mix-blend-multiply dark:mix-blend-screen opacity-40 dark:opacity-15"></div>
             </div>
             <div className="max-w-container-max mx-auto px-lg w-full relative z-10 grid grid-cols-1 md:grid-cols-12 gap-lg pt-2xl md:pt-0 items-center">
               <div className="md:col-span-7 flex flex-col justify-center items-start">
@@ -154,7 +165,7 @@ export default function Landing() {
                     <span className="font-label-md text-label-md text-on-surface-variant">01</span>
                   </div>
                   <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Record & Track Flow</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Log Cash and Bank transactions, import bank CSV files, and use Bikram Sambat (B.S.) or A.D. dates.</p>
+                  <p className="font-body-md text-body-md text-on-surface-variant">Log Cash and Bank transactions, import bank CSV files, and track every date in native Bikram Sambat (B.S.).</p>
                 </div>
                 <div className="relative z-10 flex flex-col items-center text-center group mt-xl md:mt-0">
                   <div className="w-24 h-24 rounded-full bg-surface-container-highest shadow-sm flex items-center justify-center mb-lg group-hover:-translate-y-2 transition-transform duration-300 group-hover:shadow-md group-hover:bg-primary-container">
@@ -196,7 +207,7 @@ export default function Landing() {
                       <span className="material-symbols-outlined text-primary">edit_note</span>
                     </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Multi-Account & B.S. Calendar</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant relative z-20">Track Cash and Bank accounts with native Bikram Sambat (२०८१) and Gregorian (A.D.) date filtering.</p>
+                    <p className="font-body-md text-body-md text-on-surface-variant relative z-20">Track Cash and Bank accounts seamlessly with native Bikram Sambat (B.S.) calendar filtering.</p>
                   </div>
                   <div className="relative md:absolute md:right-0 md:bottom-0 w-full md:w-[55%] max-w-[400px] h-auto md:translate-x-8 md:translate-y-8 bg-surface rounded-2xl md:rounded-none md:rounded-tl-2xl shadow-xl border border-outline-variant/20 p-md flex flex-col gap-sm md:group-hover:translate-x-2 md:group-hover:translate-y-2 transition-transform duration-500 z-10">
                     <div className="flex justify-between items-center border-b border-outline-variant/30 pb-sm">
@@ -220,13 +231,13 @@ export default function Landing() {
                   </div>
                 </div>
                 
-                <div className="md:col-span-4 bg-inverse-surface text-inverse-on-surface shadow-sm hover:shadow-lg transition-shadow duration-300 rounded-2xl p-xl flex flex-col relative overflow-hidden group">
+                <div className="md:col-span-4 bg-inverse-surface text-inverse-on-surface dark:border dark:border-slate-700/80 shadow-sm hover:shadow-lg transition-shadow duration-300 rounded-2xl p-xl flex flex-col relative overflow-hidden group">
                   <div className="relative z-10">
                     <div className="w-12 h-12 rounded-xl bg-inverse-primary/20 flex items-center justify-center mb-md">
                       <span className="material-symbols-outlined text-inverse-primary">donut_large</span>
                     </div>
                     <h3 className="font-headline-md text-headline-md text-inverse-on-surface mb-sm">80% & 100% Budget Alerts</h3>
-                    <p className="font-body-md text-body-md text-surface-variant">Recommended benchmarks auto-scale with your income. Receive proactive warnings at 80% before you breach your monthly limit.</p>
+                    <p className="font-body-md text-body-md text-slate-300">Recommended benchmarks auto-scale with your income. Receive proactive warnings at 80% before you breach your monthly limit.</p>
                   </div>
                   <div className="mt-auto pt-xl relative z-10 flex justify-center">
                     <div className="relative w-32 h-32">
@@ -236,7 +247,7 @@ export default function Landing() {
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="font-headline-sm text-headline-sm text-error">80%</span>
-                        <span className="font-label-md text-label-md text-surface-variant uppercase text-[10px]">Warning</span>
+                        <span className="font-label-md text-label-md text-slate-300 uppercase text-[10px]">Warning</span>
                       </div>
                     </div>
                   </div>
@@ -282,8 +293,8 @@ export default function Landing() {
                         <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-error text-on-error font-label-md text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Rs.21k</div>
                       </div>
                     </div>
-                    <div className="absolute bottom-4 left-lg right-lg flex justify-between px-2 font-label-md text-label-md text-surface-variant text-[10px]">
-                      <span>Jan</span><span>Feb</span><span className="text-primary font-bold">Mar</span><span>Apr</span><span>May</span>
+                    <div className="absolute bottom-4 left-lg right-lg flex justify-between px-2 font-label-md text-label-md text-on-surface-variant text-[10px]">
+                      <span>Bai</span><span>Jet</span><span className="text-primary font-bold">Asar</span><span>Shr</span><span>Bha</span>
                     </div>
                   </div>
                 </div>
@@ -295,7 +306,7 @@ export default function Landing() {
           <section id="security" className="py-2xl bg-surface border-t border-outline-variant/10">
             <div className="max-w-container-max mx-auto px-lg">
               <div className="bg-surface-container rounded-3xl p-xl md:p-3xl flex flex-col md:flex-row items-center justify-between gap-xl relative overflow-hidden">
-                <svg className="absolute right-0 top-0 h-full w-1/2 text-surface-variant opacity-20" preserveAspectRatio="none" viewBox="0 0 100 100">
+                <svg className="absolute right-0 top-0 h-full w-1/2 text-on-surface-variant opacity-20" preserveAspectRatio="none" viewBox="0 0 100 100">
                   <path d="M0,100 C20,50 80,50 100,0 L100,100 Z" fill="currentColor"></path>
                 </svg>
                 <div className="relative z-10 md:w-1/2">
@@ -335,17 +346,17 @@ export default function Landing() {
           </section>
 
           {/* CTA Section */}
-          <section id="cta" className="py-3xl bg-inverse-surface text-inverse-on-surface relative overflow-hidden">
+          <section id="cta" className="py-3xl bg-inverse-surface text-inverse-on-surface dark:border-t dark:border-slate-800 relative overflow-hidden">
             <div className="absolute inset-0 z-0 opacity-10" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAeWX0CkO32XZyrMJ9qhc7_xbadJxH6OP3tDN-2a2r6ebcLn7HV4dsOPEGaD2kqjjm0FpvFaY23xY0euMNGc6ZhE2NdKz8Qsg_RZiSk2U-ErrfZByPVNIsdEZ-GbsNGzHF1bWIWL4hiLlqxpsDZUwL1GmrYoxMJp2XRLR3zKEZf-ua1BnyrJquFlWGrAiZIbDg1II6QzmDp-ZcfmI4pOWaWtZTdlX3psasTQW9FsaGvsmDVGyeSedcmGA')", backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
             <div className="max-w-4xl mx-auto px-lg relative z-10 text-center">
               <h2 className="text-2xl sm:text-4xl md:text-display-lg font-bold text-inverse-on-surface mb-md">Ready for Financial Clarity?</h2>
-              <p className="font-body-lg text-body-lg text-surface-variant mb-xl max-w-2xl mx-auto">
+              <p className="font-body-lg text-body-lg text-slate-300 mb-xl max-w-2xl mx-auto">
                 Join individuals and families across Nepal who use SelfFin to track cash flow, stay on budget, save taxes, and build wealth.
               </p>
               <Link to="/login" className="inline-block bg-primary text-on-primary px-3xl py-lg rounded-xl font-headline-sm text-headline-sm shadow-xl hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 transform hover:-translate-y-1">
                 Create Your Free Account
               </Link>
-              <p className="font-label-md text-label-md text-surface-variant mt-md uppercase tracking-wider">No bank credentials required • Free core features</p>
+              <p className="font-label-md text-label-md text-slate-300 mt-md uppercase tracking-wider">No bank credentials required • Free core features</p>
             </div>
           </section>
         </div>

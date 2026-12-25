@@ -15,7 +15,7 @@ const NAV = [
 
 export default function Layout() {
   const { user, logout } = useAuth()
-  const { theme, toggleTheme, dateMode, toggleDateMode } = usePreferences()
+  const { theme, toggleTheme } = usePreferences()
   const navigate = useNavigate()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -48,6 +48,15 @@ export default function Layout() {
     navigate('/login')
   }
 
+  if (showOnboarding) {
+    return (
+      <OnboardingModal
+        isOpen={true}
+        onClose={() => setOnboardingDismissed(true)}
+      />
+    )
+  }
+
   return (
     <div className="flex flex-col min-h-screen">
       <style>{`@keyframes slideFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}} .page-enter{animation:slideFadeIn 0.32s cubic-bezier(0.16,1,0.3,1)}`}</style>
@@ -75,18 +84,6 @@ export default function Layout() {
             ))}
           </nav>
           <div className="flex items-center gap-sm md:gap-md shrink-0">
-            {/* Nepali Date BS / AD Toggle */}
-            <button
-              type="button"
-              onClick={toggleDateMode}
-              className="px-2.5 py-1 rounded-lg text-xs font-bold border border-outline-variant/40 hover:bg-surface-container-high transition-all flex items-center gap-1.5 text-on-surface cursor-pointer shadow-xs"
-              title={`Switch calendar (Current: ${dateMode === 'BS' ? 'Bikram Sambat (BS)' : 'Gregorian (AD)'})`}
-              aria-label={`Switch calendar mode, current is ${dateMode}`}
-            >
-              <span className="material-symbols-outlined text-[15px] text-primary">calendar_month</span>
-              <span className="text-primary font-bold">{dateMode}</span>
-            </button>
-
             {/* Dark / Light Mode Toggle */}
             <button
               type="button"

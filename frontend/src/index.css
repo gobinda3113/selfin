@@ -22,6 +22,15 @@
   --color-tertiary: 86 94 116;
   --color-outline: 108 122 113;
   --color-outline-variant: 187 202 191;
+
+  --color-primary: 0 108 73;
+  --color-on-primary: 255 255 255;
+  --color-secondary: 185 5 56;
+  --color-error: 186 26 26;
+  --color-error-container: 255 218 214;
+  --color-on-error-container: 147 0 10;
+  --color-inverse-surface: 33 49 69;
+  --color-inverse-on-surface: 234 241 255;
 }
 
 html.dark {
@@ -47,6 +56,15 @@ html.dark {
   --color-tertiary: 203 213 225;                  /* #cbd5e1 */
   --color-outline: 100 116 139;                   /* #64748b */
   --color-outline-variant: 51 65 85;              /* #334155 */
+
+  --color-primary: 52 211 153;                    /* #34d399 - Bright Emerald for dark surfaces */
+  --color-on-primary: 255 255 255;
+  --color-secondary: 251 113 133;                 /* #fb7185 - Bright Rose */
+  --color-error: 248 113 113;                     /* #f87171 - Crisp Red-400 */
+  --color-error-container: 127 29 29;             /* #7f1d1d */
+  --color-on-error-container: 254 202 202;        /* #fecaca */
+  --color-inverse-surface: 30 41 59;              /* #1e293b */
+  --color-inverse-on-surface: 248 250 252;        /* #f8fafc */
 }
 
 @layer base {
@@ -66,26 +84,14 @@ html.dark {
     color: #f8fafc !important;
   }
 
-  /* Ensure all headings, text, paragraphs, labels, and table cells turn white/light */
+  /* Ensure default headings turn white/light in dark mode without blocking utility color overrides */
   html.dark h1,
   html.dark h2,
   html.dark h3,
   html.dark h4,
   html.dark h5,
   html.dark h6 {
-    color: #f8fafc !important;
-  }
-
-  html.dark [class*="text-on-surface"] {
-    color: #f8fafc !important;
-  }
-
-  html.dark [class*="text-on-background"] {
-    color: #f8fafc !important;
-  }
-
-  html.dark [class*="text-on-surface-variant"] {
-    color: #cbd5e1 !important;
+    color: #f8fafc;
   }
 
   /* Form controls in night mode: text is white, inputs dark slate */
@@ -263,4 +269,40 @@ html.dark {
 
 .animate-fade-in {
   animation: fadeIn 0.15s ease-out forwards;
+}
+
+/* Solid CTA & destructive fills in dark mode keep high-contrast white labels */
+html.dark .bg-primary,
+html.dark .btn-primary {
+  background-color: #059669;
+  color: #ffffff;
+}
+html.dark .bg-primary:hover,
+html.dark .btn-primary:hover,
+html.dark .hover\:bg-primary\/90:hover {
+  background-color: #047857;
+}
+html.dark .hover\:bg-primary:hover {
+  background-color: #059669;
+  color: #ffffff;
+}
+html.dark .hover\:bg-primary-fixed-dim:hover {
+  background-color: #4edea3;
+  color: #002113;
+}
+html.dark .hover\:bg-primary-container:hover {
+  background-color: #10b981;
+  color: #00422b;
+}
+html.dark .bg-error {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+html.dark .bg-error:hover,
+html.dark .hover\:bg-error\/90:hover {
+  background-color: #b91c1c;
+}
+html.dark .bg-secondary {
+  background-color: #e11d48;
+  color: #ffffff;
 }

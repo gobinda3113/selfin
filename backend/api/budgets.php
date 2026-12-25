@@ -3,6 +3,7 @@ require_once __DIR__ . '/../config/bootstrap.php';
 $uid = require_login();
 $pdo = db();
 ensure_user_schema_migrations($pdo);
+ensure_default_categories($pdo, $uid);
 
 switch ($_SERVER['REQUEST_METHOD']) {
   case 'GET':

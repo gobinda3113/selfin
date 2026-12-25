@@ -484,7 +484,7 @@ export default function Profile() {
                             <img
                               src={av.url}
                               alt={av.label}
-                              className="w-12 h-12 rounded-full bg-white object-cover border"
+                              className="w-12 h-12 rounded-full bg-surface-container-lowest dark:bg-slate-800 object-cover border border-outline-variant/40"
                               loading="lazy"
                             />
                             <span className="text-[11px] font-medium text-on-surface truncate max-w-[56px]">

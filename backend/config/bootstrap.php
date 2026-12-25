@@ -94,6 +94,53 @@ if (!function_exists('ensure_user_schema_migrations')) {
   }
 }
 
+if (!function_exists('get_builtin_categories')) {
+  function get_builtin_categories(): array {
+    return [
+      ['Food & Dining', 'expense', '#ef4444'],
+      ['Groceries', 'expense', '#f97316'],
+      ['Transport', 'expense', '#eab308'],
+      ['Shopping', 'expense', '#ec4899'],
+      ['Bills & Utilities', 'expense', '#06b6d4'],
+      ['Entertainment', 'expense', '#8b5cf6'],
+      ['Health', 'expense', '#10b981'],
+      ['Education', 'expense', '#3b82f6'],
+      ['Rent', 'expense', '#64748b'],
+      ['Debt & EMI', 'expense', '#dc2626'],
+      ['Personal Care', 'expense', '#f472b6'],
+      ['Gifts & Charity', 'expense', '#f59e0b'],
+      ['Savings & Investments', 'expense', '#059669'],
+      ['Other', 'expense', '#94a3b8'],
+      ['Salary', 'income', '#22c55e'],
+      ['Freelance', 'income', '#14b8a6'],
+      ['Business', 'income', '#a855f7'],
+      ['Investments', 'income', '#0ea5e9'],
+      ['Bonus & Gifts', 'income', '#f59e0b'],
+      ['Other Income', 'income', '#84cc16'],
+    ];
+  }
+}
+
+if (!function_exists('ensure_default_categories')) {
+  function ensure_default_categories(PDO $pdo, int $userId): void {
+    $stmt = $pdo->prepare('SELECT LOWER(name) AS lname, type FROM categories WHERE user_id = ?');
+    $stmt->execute([$userId]);
+    $existing = [];
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+      $existing[$row['lname'] . '|' . $row['type']] = true;
+    }
+
+    $ins = $pdo->prepare('INSERT INTO categories (user_id, name, type, color) VALUES (?, ?, ?, ?)');
+    foreach (get_builtin_categories() as [$name, $type, $color]) {
+      $key = strtolower($name) . '|' . $type;
+      if (!isset($existing[$key])) {
+        $ins->execute([$userId, $name, $type, $color]);
+        $existing[$key] = true;
+      }
+    }
+  }
+}
+
 if (!function_exists('seed_user_data')) {
   function seed_user_data(int $userId): void {
     $pdo = db();
@@ -101,21 +148,7 @@ if (!function_exists('seed_user_data')) {
     $stmt->execute([$userId, 'Cash Wallet', 'cash', 0]);
     $stmt->execute([$userId, 'Bank Account', 'bank', 0]);
 
-    $expense = [
-      ['Food & Dining', '#ef4444'], ['Groceries', '#f97316'], ['Transport', '#eab308'],
-      ['Shopping', '#ec4899'], ['Bills & Utilities', '#06b6d4'], ['Entertainment', '#8b5cf6'],
-      ['Health', '#10b981'], ['Education', '#3b82f6'], ['Rent', '#64748b'], ['Other', '#94a3b8'],
-    ];
-    $income = [
-      ['Salary', '#22c55e'], ['Freelance', '#14b8a6'], ['Business', '#a855f7'], ['Other Income', '#84cc16'],
-    ];
-    $stmt = $pdo->prepare('INSERT INTO categories (user_id, name, type, color) VALUES (?, ?, ?, ?)');
-    foreach ($expense as [$name, $color]) {
-      $stmt->execute([$userId, $name, 'expense', $color]);
-    }
-    foreach ($income as [$name, $color]) {
-      $stmt->execute([$userId, $name, 'income', $color]);
-    }
+    ensure_default_categories($pdo, $userId);
   }
 }
 

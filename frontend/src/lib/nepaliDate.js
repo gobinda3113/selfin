@@ -55,22 +55,17 @@ export function adToBs(adDateStr) {
   }
 }
 
+export const BS_MIN_YEAR = 2000
+export const BS_MAX_YEAR = 2090
+
 /**
- * Formats an AD date string into either AD or BS based on preference
+ * Formats an AD date string into Bikram Sambat (BS)
  */
-export function formatDate(adDateStr, mode = 'AD', locale = 'en') {
+export function formatDate(adDateStr, _mode = 'BS', locale = 'en') {
   if (!adDateStr) return '—'
-  if (mode === 'BS') {
-    const bs = adToBs(adDateStr)
-    if (!bs) return adDateStr
-    return locale === 'np' ? bs.nepaliStr : bs.formatted
-  }
-  const [y, m, d] = adDateStr.slice(0, 10).split('-').map(Number)
-  const dt = new Date(y, m - 1, d)
-  if (!isNaN(dt.getTime())) {
-    return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
-  }
-  return adDateStr.slice(0, 10)
+  const bs = adToBs(adDateStr)
+  if (!bs) return adDateStr
+  return locale === 'np' ? bs.nepaliStr : bs.formatted
 }
 
 /**
@@ -78,6 +73,56 @@ export function formatDate(adDateStr, mode = 'AD', locale = 'en') {
  */
 export function formatADtoBS(adDateStr, locale = 'en') {
   return formatDate(adDateStr, 'BS', locale)
+}
+
+/**
+ * Returns total days in a given Bikram Sambat month (1-indexed bsMonth)
+ */
+export function getBsDaysInMonth(bsYear, bsMonth) {
+  try {
+    const start = new NepaliDate(bsYear, bsMonth - 1, 1).toJsDate()
+    const nextY = bsMonth === 12 ? bsYear + 1 : bsYear
+    const nextM = bsMonth === 12 ? 0 : bsMonth
+    const next = new NepaliDate(nextY, nextM, 1).toJsDate()
+    const diff = Math.round((next.getTime() - start.getTime()) / 86400000)
+    return diff >= 28 && diff <= 32 ? diff : 30
+  } catch {
+    return 30
+  }
+}
+
+/**
+ * Converts Bikram Sambat (year, 1-indexed month, day) to AD ISO string (YYYY-MM-DD)
+ */
+export function bsToAdISO(bsYear, bsMonth, bsDay) {
+  try {
+    const maxDay = getBsDaysInMonth(bsYear, bsMonth)
+    const clampedDay = Math.max(1, Math.min(Number(bsDay) || 1, maxDay))
+    const nd = new NepaliDate(bsYear, bsMonth - 1, clampedDay)
+    return toLocalISO(nd.toJsDate())
+  } catch {
+    return todayISO()
+  }
+}
+
+/**
+ * Calendar metadata for a Bikram Sambat month
+ */
+export function getBsMonthCalendar(bsYear, bsMonth) {
+  const daysCount = getBsDaysInMonth(bsYear, bsMonth)
+  let startWeekday = 0
+  try {
+    startWeekday = new NepaliDate(bsYear, bsMonth - 1, 1).toJsDate().getDay()
+  } catch {
+    startWeekday = 0
+  }
+  return {
+    bsYear,
+    bsMonth,
+    monthName: BS_MONTHS_EN[bsMonth - 1] || '',
+    startWeekday,
+    daysCount,
+  }
 }
 
 /**
@@ -128,12 +173,14 @@ export function getBsMonthRange(adDateStr = '') {
       monthNameNp: 'बैशाख',
       startDate: `${y}-${m}-01`,
       endDate: `${y}-${m}-28`,
-      formattedRange: `${y}-${m}`,
+      formattedRange: 'Baisakh 2083',
     }
   }
   try {
     const startBs = new NepaliDate(bs.year, bs.month - 1, 1)
-    const nextBs = new NepaliDate(bs.year, bs.month, 1)
+    const nextY = bs.month === 12 ? bs.year + 1 : bs.year
+    const nextM = bs.month === 12 ? 0 : bs.month
+    const nextBs = new NepaliDate(nextY, nextM, 1)
     const endJsDate = new Date(nextBs.toJsDate().getTime() - 86400000)
     const startDate = toLocalISO(startBs.toJsDate())
     const endDate = toLocalISO(endJsDate)
@@ -145,7 +192,7 @@ export function getBsMonthRange(adDateStr = '') {
       monthNameNp: bs.monthNameNp,
       startDate,
       endDate,
-      formattedRange: `${bs.monthName} ${bs.year} (${startDate} to ${endDate})`,
+      formattedRange: `${bs.monthName} ${bs.year}`,
     }
   } catch {
     return {
@@ -169,7 +216,10 @@ export function shiftBsMonth(adDateStr = '', step = 1) {
     const [y, m, d] = base.slice(0, 10).split('-').map(Number)
     const jsDate = new Date(y, m - 1, d)
     const bs = new NepaliDate(jsDate)
-    const target = new NepaliDate(bs.getYear(), bs.getMonth() + step, 15)
+    const totalMonths = bs.getYear() * 12 + bs.getMonth() + step
+    const targetYear = Math.floor(totalMonths / 12)
+    const targetMonth = ((totalMonths % 12) + 12) % 12
+    const target = new NepaliDate(targetYear, targetMonth, 15)
     return toLocalISO(target.toJsDate())
   } catch {
     return base

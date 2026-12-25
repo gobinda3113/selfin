@@ -1,21 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api } from '../lib/api'
 import { usePageTitle } from '../hooks/ui'
-import { money, moneyCompact, percent, todayISO, monthStartISO, addDays } from '../lib/format'
+import { money, moneyCompact, percent, todayISO, addDays } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
-import { usePreferences } from '../context/PreferencesContext'
 import { exportTransactionsPDF } from '../lib/pdfExport'
 import { formatDate, bsMonthStartISO, bsYearStartISO, adToBs } from '../lib/nepaliDate'
 import { DonutChart } from '../components/Charts'
+import BsDateInput from '../components/BsDateInput'
 import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 
-const EXPENSE_COLORS = ['#b90538', '#e11d48', '#f43f5e', '#fb7185', '#fda4af', '#fecdd3']
-const INCOME_COLORS = ['#006c49', '#059669', '#10b981', '#34d399', '#0d9488', '#14b8a6']
-
-function yearStartISO() {
-  return `${new Date().getFullYear()}-01-01`
-}
+const EXPENSE_COLORS = ['#f43f5e', '#e11d48', '#fb7185', '#f97316', '#f59e0b', '#a855f7']
+const INCOME_COLORS = ['#10b981', '#059669', '#34d399', '#0d9488', '#14b8a6', '#22c55e']
 
 function getCategoryIcon(name, isIncome) {
   if (isIncome) {
@@ -33,9 +29,8 @@ function getCategoryIcon(name, isIncome) {
 export default function Reports({ embedded = false } = {}) {
   usePageTitle(embedded ? undefined : 'Reports')
   const { user } = useAuth()
-  const { dateMode } = usePreferences()
   const [range, setRange] = useState(() => ({
-    from: dateMode === 'BS' ? bsMonthStartISO() : monthStartISO(),
+    from: bsMonthStartISO(),
     to: todayISO(),
   }))
   const [preset, setPreset] = useState('month')
@@ -61,7 +56,7 @@ export default function Reports({ embedded = false } = {}) {
     // Current month auto-salary calculation:
     // Only apply if the selected date range includes the current month!
     const currentYm = todayISO().slice(0, 7)
-    const curMonthStart = dateMode === 'BS' ? bsMonthStartISO() : monthStartISO()
+    const curMonthStart = bsMonthStartISO()
     const isCurrentMonthIncluded = range.from <= todayISO() && range.to >= curMonthStart
     const hasManualSalaryThisMonth = income.some(
       (t) => t.transaction_date?.startsWith(currentYm) && /salary/i.test(`${t.description || ''} ${t.category_name || ''}`)
@@ -116,32 +111,20 @@ export default function Reports({ embedded = false } = {}) {
       expenseCount: expenses.length,
       autoSalary,
     }
-  }, [txns, user?.fixed_income, user?.has_fixed_income, user?.office_name, range, dateMode])
+  }, [txns, user?.fixed_income, user?.has_fixed_income, user?.office_name, range])
 
-  const applyPreset = (key, currentMode = dateMode) => {
+  const applyPreset = (key) => {
     setPreset(key)
     const today = todayISO()
     if (key === 'month') {
-      const from = currentMode === 'BS' ? bsMonthStartISO(today) : monthStartISO()
-      setRange({ from, to: today })
+      setRange({ from: bsMonthStartISO(today), to: today })
     }
     else if (key === '30d') setRange({ from: addDays(today, -29), to: today })
     else if (key === 'ytd') {
-      const from = currentMode === 'BS' ? bsYearStartISO(today) : yearStartISO()
-      setRange({ from, to: today })
+      setRange({ from: bsYearStartISO(today), to: today })
     }
     else if (key === 'custom') setRange((r) => ({ ...r }))
   }
-
-  useEffect(() => {
-    if (preset === 'month') {
-      const today = todayISO()
-      setRange({ from: dateMode === 'BS' ? bsMonthStartISO(today) : monthStartISO(), to: today })
-    } else if (preset === 'ytd') {
-      const today = todayISO()
-      setRange({ from: dateMode === 'BS' ? bsYearStartISO(today) : yearStartISO(), to: today })
-    }
-  }, [dateMode])
 
   const exportCsv = () => {
     window.open(`/api/transactions.php?action=export&from=${range.from}&to=${range.to}`, '_blank')
@@ -149,9 +132,9 @@ export default function Reports({ embedded = false } = {}) {
 
   const bsCurrent = adToBs(todayISO())
   const presets = [
-    { key: 'month', label: dateMode === 'BS' ? `This Month (${bsCurrent?.monthName || 'BS'})` : 'This Month' },
+    { key: 'month', label: `This Month (${bsCurrent?.monthName || 'BS'})` },
     { key: '30d', label: 'Last 30 Days' },
-    { key: 'ytd', label: dateMode === 'BS' ? `This Year (${bsCurrent?.year || 'BS'})` : 'YTD' },
+    { key: 'ytd', label: `This Year (${bsCurrent?.year || 'BS'})` },
     { key: 'custom', label: 'Custom' },
   ]
 
@@ -172,12 +155,11 @@ export default function Reports({ embedded = false } = {}) {
     }
     exportTransactionsPDF({
       title: 'Financial Analysis & Spend Report',
-      period: `${formatDate(range.from, dateMode)} to ${formatDate(range.to, dateMode)} (${preset.toUpperCase()})`,
+      period: `${formatDate(range.from)} to ${formatDate(range.to)} (${preset.toUpperCase()})`,
       transactions: exportList,
       summary: { income: stats.totalIncome, expense: stats.totalExpense },
       userName: user?.name || user?.email || 'SelfFin Account Holder',
       officeName: user?.office_name || '',
-      dateMode,
     })
   }
 
@@ -203,9 +185,9 @@ export default function Reports({ embedded = false } = {}) {
                 <span className="material-symbols-outlined text-[16px] text-primary">date_range</span>
                 Active Period:
                 <strong className="text-on-surface font-semibold">
-                  {formatDate(range.from, dateMode)} – {formatDate(range.to, dateMode)}
+                  {formatDate(range.from)} – {formatDate(range.to)}
                 </strong>
-                <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">({dateMode})</span>
+                <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">(BS)</span>
               </span>
             </div>
           </div>
@@ -241,23 +223,26 @@ export default function Reports({ embedded = false } = {}) {
 
         {preset === 'custom' && (
           <div className="bg-surface-container rounded-xl p-lg shadow-sm flex flex-wrap items-end gap-4">
-            <div>
-              <div className="flex justify-between items-center mb-xs">
-                <label htmlFor="r-from" className="block font-label-md text-on-surface-variant">From</label>
-                {dateMode === 'BS' && range.from && (
-                  <span className="text-[11px] font-bold text-primary ml-3">{formatDate(range.from, 'BS')}</span>
-                )}
-              </div>
-              <input id="r-from" type="date" className="h-10 px-md bg-surface rounded shadow-[inset_0_0_0_1px_#CBD5E1]" value={range.from} onChange={(e) => setRange((r) => ({ ...r, from: e.target.value }))} />
+            <div className="min-w-[200px]">
+              <label htmlFor="r-from" className="block font-label-md text-on-surface-variant mb-xs">From (BS)</label>
+              <BsDateInput
+                id="r-from"
+                value={range.from}
+                max={range.to || todayISO()}
+                onChange={(val) => setRange((r) => ({ ...r, from: val }))}
+                className="h-10"
+              />
             </div>
-            <div>
-              <div className="flex justify-between items-center mb-xs">
-                <label htmlFor="r-to" className="block font-label-md text-on-surface-variant">To</label>
-                {dateMode === 'BS' && range.to && (
-                  <span className="text-[11px] font-bold text-primary ml-3">{formatDate(range.to, 'BS')}</span>
-                )}
-              </div>
-              <input id="r-to" type="date" className="h-10 px-md bg-surface rounded shadow-[inset_0_0_0_1px_#CBD5E1]" min={range.from} value={range.to} onChange={(e) => setRange((r) => ({ ...r, to: e.target.value }))} />
+            <div className="min-w-[200px]">
+              <label htmlFor="r-to" className="block font-label-md text-on-surface-variant mb-xs">To (BS)</label>
+              <BsDateInput
+                id="r-to"
+                value={range.to}
+                min={range.from}
+                max={todayISO()}
+                onChange={(val) => setRange((r) => ({ ...r, to: val }))}
+                className="h-10"
+              />
             </div>
           </div>
         )}
@@ -328,7 +313,7 @@ export default function Reports({ embedded = false } = {}) {
                       </span>
                     )}
                   </div>
-                  <span className="material-symbols-outlined text-secondary-container bg-secondary-container/10 p-1.5 rounded-full">arrow_downward</span>
+                  <span className="material-symbols-outlined text-rose-600 dark:text-rose-400 bg-rose-500/10 p-1.5 rounded-full">arrow_downward</span>
                 </div>
                 <div className="flex flex-col gap-xs z-10">
                   <span className="font-headline-lg font-mono-finance text-on-surface">{money(stats.totalExpense)}</span>
@@ -402,7 +387,7 @@ export default function Reports({ embedded = false } = {}) {
               <div className="lg:col-span-5 bg-surface-container-lowest rounded-xl p-lg shadow-sm flex flex-col gap-lg h-full min-h-[400px]">
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-xs">
-                    <span className={`material-symbols-outlined text-[20px] ${isIncome ? 'text-emerald-600' : 'text-primary'}`}>
+                    <span className={`material-symbols-outlined text-[20px] ${isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-primary'}`}>
                       {isIncome ? 'pie_chart' : 'donut_small'}
                     </span>
                     <h2 className="font-headline-sm text-on-surface m-0">

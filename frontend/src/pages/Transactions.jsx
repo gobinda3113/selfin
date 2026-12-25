@@ -2,9 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { usePageTitle } from '../hooks/ui'
-import { money, dateShort, monthStartISO, todayISO, addDays } from '../lib/format'
+import { money, todayISO, addDays } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
-import { usePreferences } from '../context/PreferencesContext'
 import { exportTransactionsPDF } from '../lib/pdfExport'
 import { formatDate, bsMonthStartISO, adToBs } from '../lib/nepaliDate'
 import { SkeletonRows } from '../components/ui/Feedback'
@@ -12,6 +11,7 @@ import { EmptyState } from '../components/ui/EmptyState'
 import { Alert } from '../components/ui/Alert'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import TransactionModal from '../components/TransactionModal'
+import BsDateInput from '../components/BsDateInput'
 import Reports from './Reports'
 
 const PAGE_SIZES = [10, 50, 100, 250, 500]
@@ -28,7 +28,6 @@ export default function Transactions() {
   const activeTab = searchParams.get('tab') === 'reports' ? 'reports' : 'ledger'
   usePageTitle(activeTab === 'reports' ? 'Transactions & Reports' : 'Transactions')
   const { user } = useAuth()
-  const { dateMode } = usePreferences()
   const location = useLocation()
   const [txns, setTxns] = useState(null)
   const [accounts, setAccounts] = useState([])
@@ -36,7 +35,7 @@ export default function Transactions() {
   const [activePreset, setActivePreset] = useState('month')
   const [searchText, setSearchText] = useState('')
   const [filters, setFilters] = useState(() => ({
-    from: dateMode === 'BS' ? bsMonthStartISO() : monthStartISO(),
+    from: bsMonthStartISO(),
     to: todayISO(),
     type: '',
     category_id: '',
@@ -126,19 +125,10 @@ export default function Transactions() {
     else if (preset === '7d') setFilters((f)=>({ ...f, from: addDays(today, -6), to: today }))
     else if (preset === '30d') setFilters((f)=>({ ...f, from: addDays(today, -29), to: today }))
     else if (preset === 'month') {
-      const from = dateMode === 'BS' ? bsMonthStartISO(today) : monthStartISO()
-      setFilters((f)=>({ ...f, from, to: today }))
+      setFilters((f)=>({ ...f, from: bsMonthStartISO(today), to: today }))
     }
     else if (preset === 'all') setFilters((f)=>({ ...f, from: '', to: '' }))
   }
-
-  useEffect(() => {
-    if (activePreset === 'month') {
-      const today = todayISO()
-      const from = dateMode === 'BS' ? bsMonthStartISO(today) : monthStartISO()
-      setFilters((f) => ({ ...f, from, to: today }))
-    }
-  }, [dateMode])
 
   const exportCsv = () => {
     const params = new URLSearchParams({ action: 'export' })
@@ -152,12 +142,11 @@ export default function Transactions() {
     const exp = filtered.filter((t) => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0)
     exportTransactionsPDF({
       title: 'Transactions Activity Statement',
-      period: filters.from && filters.to ? `${formatDate(filters.from, dateMode)} to ${formatDate(filters.to, dateMode)}` : 'All Recorded Activity',
+      period: filters.from && filters.to ? `${formatDate(filters.from)} to ${formatDate(filters.to)}` : 'All Recorded Activity',
       transactions: filtered,
       summary: { income: inc, expense: exp },
       userName: user?.name || user?.email || 'SelfFin Account Holder',
       officeName: user?.office_name || '',
-      dateMode,
     })
   }
 
@@ -311,15 +300,15 @@ export default function Transactions() {
         {importMsg && <div className="mb-lg"><Alert tone="success" title="Import done">{importMsg}</Alert></div>}
 
         {showImportDate && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-            <div className="bg-surface-container-lowest rounded-2xl p-xl shadow-2xl w-full max-w-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+            <div className="bg-surface-container-lowest dark:bg-[#1e293b] border border-outline-variant/30 dark:border-slate-700 rounded-2xl p-xl shadow-2xl w-full max-w-sm">
               <h3 className="font-headline-sm text-on-surface mb-sm">Import CSV</h3>
-              <p className="text-body-sm text-on-surface-variant mb-md">Custom date for rows without a date (leave as today if you have dates):</p>
-              <input type="date" value={importDate} onChange={(e)=>setImportDate(e.target.value)} className="w-full h-10 px-md bg-surface border border-outline-variant rounded-xl mb-md" />
+              <p className="text-body-sm text-on-surface-variant mb-md">Fallback BS date for rows without a date:</p>
+              <BsDateInput value={importDate} max={todayISO()} onChange={setImportDate} className="w-full h-10 mb-md" />
               <p className="text-body-sm text-on-surface-variant mb-lg">File: <span className="font-medium text-on-surface">{pendingFile?.name}</span> — will use this date only where CSV date is empty.</p>
               <div className="flex gap-md justify-end">
-                <button onClick={()=>{setShowImportDate(false); setPendingFile(null)}} disabled={importing} className="px-lg py-sm rounded-xl border border-outline text-on-surface disabled:opacity-50">Cancel</button>
-                <button onClick={doImport} disabled={importing} className="px-lg py-sm rounded-xl bg-primary text-on-primary disabled:opacity-50">{importing ? 'Importing…' : 'Import'}</button>
+                <button onClick={()=>{setShowImportDate(false); setPendingFile(null)}} disabled={importing} className="px-lg py-sm rounded-xl border border-outline text-on-surface disabled:opacity-50 cursor-pointer">Cancel</button>
+                <button onClick={doImport} disabled={importing} className="px-lg py-sm rounded-xl bg-primary text-on-primary disabled:opacity-50 cursor-pointer">{importing ? 'Importing…' : 'Import'}</button>
               </div>
             </div>
           </div>
@@ -332,7 +321,7 @@ export default function Transactions() {
             { k: 'today', l: 'Today' },
             { k: '7d', l: 'Last 7 days' },
             { k: '30d', l: 'Last 30 days' },
-            { k: 'month', l: dateMode === 'BS' ? `This Month (${adToBs(todayISO())?.monthName || 'BS'})` : 'This Month' },
+            { k: 'month', l: `This Month (${adToBs(todayISO())?.monthName || 'BS'})` },
             { k: 'all', l: 'All time' },
           ].map((p) => {
             const isActive = activePreset === p.k
@@ -367,43 +356,34 @@ export default function Transactions() {
               />
             </div>
           </div>
-          <div className="w-full lg:w-44">
-            <div className="flex justify-between items-center mb-xs">
-              <label className="block font-label-md text-on-surface-variant">From Date</label>
-              {dateMode === 'BS' && filters.from && (
-                <span className="text-[11px] font-bold text-primary truncate max-w-[140px]" title={formatDate(filters.from, 'BS')}>
-                  {formatDate(filters.from, 'BS')}
-                </span>
-              )}
-            </div>
-            <div className="relative">
-              <span className="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">calendar_today</span>
-              <input 
-                type="date" 
-                className="w-full h-10 pl-2xl pr-md bg-surface text-on-surface font-body-md rounded focus:outline-none focus:ring-1 focus:ring-primary shadow-[inset_0_0_0_1px_#CBD5E1] transition-shadow"
-                value={filters.from} 
-                onChange={setF('from')}
-              />
-            </div>
+          <div className="w-full lg:w-48">
+            <label className="block font-label-md text-on-surface-variant mb-xs">From Date (BS)</label>
+            <BsDateInput
+              value={filters.from}
+              max={filters.to || todayISO()}
+              allowEmpty
+              placeholder="From BS date"
+              onChange={(val) => {
+                setActivePreset(null)
+                setFilters((f) => ({ ...f, from: val }))
+              }}
+              className="h-10"
+            />
           </div>
-          <div className="w-full lg:w-44">
-            <div className="flex justify-between items-center mb-xs">
-              <label className="block font-label-md text-on-surface-variant">To Date</label>
-              {dateMode === 'BS' && filters.to && (
-                <span className="text-[11px] font-bold text-primary truncate max-w-[140px]" title={formatDate(filters.to, 'BS')}>
-                  {formatDate(filters.to, 'BS')}
-                </span>
-              )}
-            </div>
-            <div className="relative">
-              <span className="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">calendar_today</span>
-              <input 
-                type="date" 
-                className="w-full h-10 pl-2xl pr-md bg-surface text-on-surface font-body-md rounded focus:outline-none focus:ring-1 focus:ring-primary shadow-[inset_0_0_0_1px_#CBD5E1] transition-shadow"
-                value={filters.to} 
-                onChange={setF('to')}
-              />
-            </div>
+          <div className="w-full lg:w-48">
+            <label className="block font-label-md text-on-surface-variant mb-xs">To Date (BS)</label>
+            <BsDateInput
+              value={filters.to}
+              min={filters.from}
+              max={todayISO()}
+              allowEmpty
+              placeholder="To BS date"
+              onChange={(val) => {
+                setActivePreset(null)
+                setFilters((f) => ({ ...f, to: val }))
+              }}
+              className="h-10"
+            />
           </div>
           <div className="w-full lg:w-36">
             <label className="block font-label-md text-on-surface-variant mb-xs">Type</label>
@@ -459,7 +439,7 @@ export default function Transactions() {
                   <thead>
                     <tr className="bg-surface border-b border-surface-variant/50">
                       <th className="py-md px-lg font-label-md text-on-surface-variant font-semibold">
-                        DATE <span className="text-primary font-bold">({dateMode})</span>
+                        DATE <span className="text-primary font-bold">(BS)</span>
                       </th>
                       <th className="py-md px-lg font-label-md text-on-surface-variant font-semibold">DESCRIPTION</th>
                       <th className="py-md px-lg font-label-md text-on-surface-variant font-semibold">CATEGORY</th>
@@ -470,9 +450,9 @@ export default function Transactions() {
                   </thead>
                   <tbody className="font-body-sm text-on-surface bg-surface">
                     {visible.map((t, index) => (
-                       <tr key={t.id} className={`${index % 2 !== 0 ? 'bg-surface/50' : ''} border-b border-surface-variant/30 hover:bg-surface-container-low transition-colors group`}>
+                       <tr key={t.id} className={`${index % 2 !== 0 ? 'bg-surface/50' : ''} border-b border-outline-variant/25 hover:bg-surface-container-low transition-colors group`}>
                         <td className="py-sm px-lg whitespace-nowrap text-on-surface-variant font-medium">
-                          {formatDate(t.transaction_date, dateMode)}
+                          {formatDate(t.transaction_date)}
                         </td>
                         <td className="py-sm px-lg">
                           <div className="font-medium text-on-surface max-w-[200px] truncate">{t.description || 'Transaction'}</div>
@@ -603,7 +583,7 @@ export default function Transactions() {
                 <span>•</span>
                 <span>{deletingTxn.account_name || 'Account'}</span>
                 <span>•</span>
-                <span>{formatDate(deletingTxn.transaction_date, dateMode)}</span>
+                <span>{formatDate(deletingTxn.transaction_date)}</span>
               </div>
             </div>
             <span

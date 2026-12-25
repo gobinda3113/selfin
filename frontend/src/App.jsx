@@ -49,7 +49,7 @@ export default function App() {
                 <Route path="transactions" element={<ErrorBoundary><Transactions /></ErrorBoundary>} />
                 <Route path="budgets" element={<ErrorBoundary><Budgets /></ErrorBoundary>} />
                 <Route path="liabilities" element={<Navigate to="/dashboard/financial-guidance?tab=liabilities" replace />} />
-                <Route path="categories" element={<Navigate to="/dashboard/budgets?tab=categories" replace />} />
+                <Route path="categories" element={<Navigate to="/dashboard/budgets" replace />} />
                 <Route path="reports" element={<Navigate to="/dashboard/transactions?tab=reports" replace />} />
                 <Route path="financial-guidance" element={<ErrorBoundary><Guidance /></ErrorBoundary>} />
                 <Route path="profile" element={<ErrorBoundary><Profile /></ErrorBoundary>} />

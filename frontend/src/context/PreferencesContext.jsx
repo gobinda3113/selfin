@@ -3,8 +3,6 @@ import { createContext, useContext, useEffect, useState } from 'react'
 const PreferencesContext = createContext({
   theme: 'light',
   toggleTheme: () => {},
-  dateMode: 'AD',
-  toggleDateMode: () => {},
 })
 
 export function PreferencesProvider({ children }) {
@@ -12,9 +10,9 @@ export function PreferencesProvider({ children }) {
     return localStorage.getItem('selffin_theme') || 'light'
   })
 
-  const [dateMode, setDateMode] = useState(() => {
-    return localStorage.getItem('selffin_date_mode') || 'AD'
-  })
+  useEffect(() => {
+    localStorage.removeItem('selffin_date_mode')
+  }, [])
 
   useEffect(() => {
     localStorage.setItem('selffin_theme', theme)
@@ -25,20 +23,12 @@ export function PreferencesProvider({ children }) {
     }
   }, [theme])
 
-  useEffect(() => {
-    localStorage.setItem('selffin_date_mode', dateMode)
-  }, [dateMode])
-
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }
 
-  const toggleDateMode = () => {
-    setDateMode((prev) => (prev === 'BS' ? 'AD' : 'BS'))
-  }
-
   return (
-    <PreferencesContext.Provider value={{ theme, toggleTheme, dateMode, toggleDateMode }}>
+    <PreferencesContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </PreferencesContext.Provider>
   )

@@ -266,7 +266,7 @@ export default function FinancialGuidance() {
               </div>
               <div className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm">
                 <span className="text-body-sm text-on-surface-variant">Surplus Cash Flow</span>
-                <div className={`font-headline-lg mt-md ${result.netLeft >= 0 ? 'text-emerald-700' : 'text-error'}`}>NPR {result.netLeft.toLocaleString()}</div>
+                <div className={`font-headline-lg mt-md ${result.netLeft >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-error'}`}>NPR {result.netLeft.toLocaleString()}</div>
               </div>
               <div className={`p-lg rounded-xl border shadow-sm ${result.healthColor}`}>
                 <div className="flex justify-between"><span className="text-body-sm font-semibold">Health Score</span><b>{result.healthScore}/100</b></div>
@@ -355,7 +355,7 @@ export default function FinancialGuidance() {
         {open && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
             <div className="bg-surface-container-lowest rounded-3xl p-xl shadow-2xl w-full max-w-md border border-outline-variant/30 flex flex-col gap-lg">
-              {isSimulatingMode && <div className="px-3 py-1.5 bg-amber-500/15 rounded-xl text-amber-800 text-label-md font-semibold">Simulation Mode (Temporary)</div>}
+              {isSimulatingMode && <div className="px-3 py-1.5 bg-amber-500/15 rounded-xl text-amber-800 dark:text-amber-300 text-label-md font-semibold">Simulation Mode (Temporary)</div>}
               <div className="flex justify-between text-label-md font-semibold">
                 <span>Step {step + 1} of {GUIDANCE_STEPS.length}</span>
                 <span className="text-primary">{Math.round(((step + 1) / GUIDANCE_STEPS.length) * 100)}%</span>

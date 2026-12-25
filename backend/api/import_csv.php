@@ -29,6 +29,7 @@ if ($customDefaultDate !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $customDefa
 }
 
 // Load accounts and categories for mapping
+ensure_default_categories($pdo, $uid);
 $stmt = $pdo->prepare('SELECT id, name FROM accounts WHERE user_id = ?');
 $stmt->execute([$uid]);
 $accMap = [];
@@ -172,22 +173,19 @@ foreach ($rows as $idx => $row) {
     }
   }
 
-  // Category mapping
+  // Category mapping (restricted to built-in categories only)
   $categoryId = null;
   if ($catRaw !== '' && $catRaw !== '-' && strtolower($catRaw) !== 'uncategorized') {
     $key = strtolower($catRaw) . '|' . $type;
+    $fallbackKey = ($type === 'income' ? 'other income' : 'other') . '|' . $type;
     if (isset($catMap[$key])) {
       $categoryId = $catMap[$key];
     } else if (isset($catMap[strtolower($catRaw)])) {
       $categoryId = $catMap[strtolower($catRaw)];
-    } else {
-      // create category
-      $stmt = $pdo->prepare('INSERT INTO categories (user_id, name, type, color) VALUES (?,?,?,?)');
-      $color = $type === 'income' ? '#22c55e' : '#6366f1';
-      $stmt->execute([$uid, $catRaw, $type, $color]);
-      $categoryId = (int)$pdo->lastInsertId();
-      $catMap[$key] = $categoryId;
-      $catMap[strtolower($catRaw)] = $categoryId;
+    } else if (isset($catMap[$fallbackKey])) {
+      $categoryId = $catMap[$fallbackKey];
+    } else if (isset($catMap['other|expense'])) {
+      $categoryId = $catMap['other|expense'];
     }
   }
 

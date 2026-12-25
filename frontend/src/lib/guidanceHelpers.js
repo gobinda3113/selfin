@@ -62,7 +62,7 @@ export function analyzeFinance(data) {
   if (fixedRatio > 70) {
     healthScore = 58
     healthStatus = 'Heavy Fixed Overhead'
-    healthColor = 'text-amber-700 bg-amber-50 border-amber-200'
+    healthColor = 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border-amber-200 dark:border-amber-500/30'
   }
   if (emiRatio > 40 || netLeft < 0) {
     healthScore = Math.max(20, 40 - (netLeft < 0 ? 20 : 0))

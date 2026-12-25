@@ -3,13 +3,12 @@ import { api } from '../lib/api'
 import { todayISO } from '../lib/format'
 import { formatDate } from '../lib/nepaliDate'
 import Modal from './ui/Modal'
+import BsDateInput from './BsDateInput'
 import { Alert } from '../components/ui/Alert'
 import { useAuth } from '../context/AuthContext'
-import { usePreferences } from '../context/PreferencesContext'
 
 export default function TransactionModal({ onClose, onSaved, accounts, categories }) {
   const { user } = useAuth()
-  const { dateMode } = usePreferences()
   const [form, setForm] = useState({
     type: 'expense',
     amount: '',
@@ -136,14 +135,20 @@ export default function TransactionModal({ onClose, onSaved, accounts, categorie
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label htmlFor="t-date" className="label !mb-0">Date</label>
+              <label htmlFor="t-date" className="label !mb-0">Date (BS)</label>
               {form.transaction_date && (
                 <span className="text-xs font-semibold text-primary">
-                  {formatDate(form.transaction_date, dateMode)} ({dateMode})
+                  {formatDate(form.transaction_date)}
                 </span>
               )}
             </div>
-            <input id="t-date" type="date" className="input" value={form.transaction_date} max={todayISO()} onChange={set('transaction_date')} />
+            <BsDateInput
+              id="t-date"
+              className="input flex"
+              value={form.transaction_date}
+              max={todayISO()}
+              onChange={(val) => setForm((f) => ({ ...f, transaction_date: val }))}
+            />
           </div>
           <div>
             <label htmlFor="t-account" className="label">Account</label>

@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { usePreferences } from '../context/PreferencesContext'
 import { Alert } from '../components/ui/Alert'
 import Modal from '../components/ui/Modal'
 import { api } from '../lib/api'
 import logo from '../assets/logo.svg'
+import logoDark from '../assets/logo-dark.svg'
 
 export default function Login() {
   const { login, register, googleLogin } = useAuth()
+  const { theme } = usePreferences()
   const navigate = useNavigate()
   const [mode, setMode] = useState('login')
   const [form, setForm] = useState({ name: '', email: '', password: '' })
@@ -253,13 +256,13 @@ export default function Login() {
       </header>
 
       <main id="main-content" className="flex flex-1 items-center justify-center p-md lg:p-gutter pb-xl bg-surface">
-        <div className="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-lg p-xl relative overflow-hidden flex flex-col gap-lg">
+        <div className="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-lg dark:border dark:border-slate-700/80 p-xl relative overflow-hidden flex flex-col gap-lg">
           <div className="absolute -top-xl -right-xl w-3xl h-3xl bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
           <div className="absolute -bottom-xl -left-xl w-3xl h-3xl bg-inverse-primary/10 rounded-full blur-3xl pointer-events-none"></div>
           
           <div className="flex flex-col items-center gap-sm mt-md relative z-10">
             {isLogin ? (
-              <img alt="Self Fin Logo" className="w-20 h-20 object-contain mb-sm drop-shadow-sm" src={logo} />
+              <img alt="Self Fin Logo" className="w-20 h-20 object-contain mb-sm drop-shadow-sm" src={theme === 'dark' ? logoDark : logo} />
             ) : (
               <div className="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center mb-sm shadow-md">
                 <span className="material-symbols-outlined text-on-primary-container text-headline-lg">account_balance_wallet</span>
@@ -397,7 +400,7 @@ export default function Login() {
               {isLogin ? "Don't have an account? " : 'Already have an account? '}
               <button
                 type="button"
-                className="font-headline-sm text-[16px] text-primary hover:text-on-primary-container hover:underline transition-colors ml-xs cursor-pointer"
+                className="font-headline-sm text-[16px] text-primary hover:opacity-80 hover:underline transition-colors ml-xs cursor-pointer"
                 onClick={() => {
                   setMode(isLogin ? 'register' : 'login')
                   setError('')
@@ -434,7 +437,7 @@ export default function Login() {
                   href="https://console.cloud.google.com/apis/credentials"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary underline font-medium hover:text-on-primary-container inline-flex items-center gap-0.5"
+                  className="text-primary underline font-medium hover:opacity-80 inline-flex items-center gap-0.5"
                 >
                   Google Cloud Console Credentials
                   <span className="material-symbols-outlined text-[14px]">open_in_new</span>

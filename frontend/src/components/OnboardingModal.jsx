@@ -115,21 +115,21 @@ export default function OnboardingModal({ isOpen, onClose }) {
   const firstName = user?.name ? user.name.trim().split(/\s+/)[0] : 'there'
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-[fadeIn_0.2s_ease]">
-      <div className="w-full max-w-lg bg-surface-container-lowest dark:bg-[#1e293b] rounded-3xl border border-outline-variant/30 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-        {/* Modal Header */}
-        <div className="p-6 border-b border-outline-variant/20 dark:border-slate-700/60 flex items-center justify-between bg-surface-container-low/40 dark:bg-slate-800/40">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">
+    <div className="min-h-screen w-full bg-surface dark:bg-slate-950 flex flex-col animate-[fadeIn_0.2s_ease]">
+      {/* Minimal Setup Top Bar (no site navigation) */}
+      <div className="w-full border-b border-outline-variant/20 dark:border-slate-800 bg-surface-container-lowest/80 dark:bg-slate-900/80 backdrop-blur-md">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-sm shrink-0">
               {step}/3
             </div>
-            <div>
-              <h2 className="text-lg font-bold text-on-surface dark:text-slate-100">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold text-on-surface dark:text-slate-100 truncate">
                 {step === 1 && 'Welcome & Current Capital'}
                 {step === 2 && 'Monthly Income Setup'}
                 {step === 3 && 'Living Expenses & Review'}
               </h2>
-              <p className="text-[12px] text-on-surface-variant dark:text-slate-400">
+              <p className="text-xs text-on-surface-variant dark:text-slate-400 truncate">
                 Personalize your financial tracking in under a minute
               </p>
             </div>
@@ -138,14 +138,30 @@ export default function OnboardingModal({ isOpen, onClose }) {
             type="button"
             onClick={handleSkip}
             disabled={submitting}
-            className="text-xs text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-slate-200 transition-colors underline py-1 px-2"
+            className="text-xs font-medium text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-slate-200 transition-colors underline py-1.5 px-2.5 shrink-0 cursor-pointer"
           >
             Skip for now
           </button>
         </div>
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-2">
+          <div className="grid grid-cols-3 gap-1.5">
+            {[1, 2, 3].map((s) => (
+              <div
+                key={s}
+                className={`h-1 rounded-full transition-colors ${
+                  s <= step ? 'bg-primary' : 'bg-outline-variant/30 dark:bg-slate-700'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
 
-        {/* Modal Body / Steps */}
-        <div className="p-6 sm:p-8 overflow-y-auto flex-1 flex flex-col gap-6">
+      {/* Full-Screen Centered Setup Container */}
+      <main className="flex-1 w-full flex items-center justify-center p-4 sm:p-8">
+        <div className="w-full max-w-2xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-3xl border border-outline-variant/30 dark:border-slate-700 shadow-xl overflow-hidden flex flex-col">
+          {/* Setup Body / Steps */}
+          <div className="p-6 sm:p-8 flex-1 flex flex-col gap-6">
           {error && (
             <div className="p-3.5 rounded-xl bg-error/10 border border-error/20 text-error text-body-sm flex items-center gap-2">
               <span className="material-symbols-outlined text-[18px]">error</span>
@@ -500,52 +516,53 @@ export default function OnboardingModal({ isOpen, onClose }) {
           )}
         </div>
 
-        {/* Modal Footer / Navigation Buttons */}
-        <div className="p-6 border-t border-outline-variant/20 dark:border-slate-700/60 flex items-center justify-between bg-surface-container-low/40 dark:bg-slate-800/40">
-          {step > 1 ? (
-            <button
-              type="button"
-              onClick={() => setStep((s) => s - 1)}
-              disabled={submitting}
-              className="px-4 py-2 rounded-xl border border-outline-variant/40 dark:border-slate-700 bg-surface dark:bg-slate-800 text-on-surface dark:text-slate-200 text-label-md font-semibold hover:bg-surface-container transition-all"
-            >
-              Back
-            </button>
-          ) : (
-            <div />
-          )}
+          {/* Setup Footer / Navigation Buttons */}
+          <div className="px-6 py-4 sm:px-8 sm:py-5 border-t border-outline-variant/20 dark:border-slate-700/60 flex items-center justify-between bg-surface-container-low/40 dark:bg-slate-800/40">
+            {step > 1 ? (
+              <button
+                type="button"
+                onClick={() => setStep((s) => s - 1)}
+                disabled={submitting}
+                className="px-4 py-2 rounded-xl border border-outline-variant/40 dark:border-slate-700 bg-surface dark:bg-slate-800 text-on-surface dark:text-slate-200 text-label-md font-semibold hover:bg-surface-container transition-all cursor-pointer"
+              >
+                Back
+              </button>
+            ) : (
+              <div />
+            )}
 
-          {step < 3 ? (
-            <button
-              type="button"
-              onClick={() => setStep((s) => s + 1)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-on-primary text-label-md font-semibold hover:shadow-md hover:bg-primary/90 transition-all shadow-sm"
-            >
-              <span>Continue</span>
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleFinish}
-              disabled={submitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-on-primary text-label-md font-semibold hover:shadow-md hover:bg-primary/90 transition-all shadow-sm disabled:opacity-50"
-            >
-              {submitting ? (
-                <>
-                  <span className="material-symbols-outlined text-[18px] animate-spin">sync</span>
-                  <span>Saving Setup...</span>
-                </>
-              ) : (
-                <>
-                  <span className="material-symbols-outlined text-[18px]">check_circle</span>
-                  <span>Complete Setup</span>
-                </>
-              )}
-            </button>
-          )}
+            {step < 3 ? (
+              <button
+                type="button"
+                onClick={() => setStep((s) => s + 1)}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-on-primary text-label-md font-semibold hover:shadow-md hover:bg-primary/90 transition-all shadow-sm cursor-pointer"
+              >
+                <span>Continue</span>
+                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleFinish}
+                disabled={submitting}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-on-primary text-label-md font-semibold hover:shadow-md hover:bg-primary/90 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+              >
+                {submitting ? (
+                  <>
+                    <span className="material-symbols-outlined text-[18px] animate-spin">sync</span>
+                    <span>Saving Setup...</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                    <span>Complete Setup</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   )
 }
