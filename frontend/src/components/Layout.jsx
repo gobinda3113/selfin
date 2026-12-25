@@ -190,13 +190,6 @@ export default function Layout() {
         </div>
       </main>
 
-      <footer className="w-full bg-surface-container-low mt-auto py-xl border-t border-outline-variant/30">
-        <div className="max-w-container-max mx-auto px-lg flex flex-col md:flex-row justify-between items-center gap-md text-label-md text-on-surface-variant">
-          <div className="flex items-center gap-xs font-headline-sm text-on-surface">Self Fin</div>
-          <p>© {new Date().getFullYear()} Self Fin. All rights reserved.</p>
-        </div>
-      </footer>
-
       {showOnboarding && (
         <OnboardingModal
           isOpen={showOnboarding}
