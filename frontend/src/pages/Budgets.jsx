@@ -12,39 +12,14 @@ import { Alert } from '../components/ui/Alert'
 import Modal from '../components/ui/Modal'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import Categories from './Categories'
+import { CategoryIcon, Lightbulb3DIcon } from '../components/AppIcons'
 import {
   getCategoryBenchmark,
   calculateSuggestedBudget,
   getSpendingAnalysis,
 } from '../lib/budgetRecommendations'
 
-const GUIDELINES = [
-  ['Rent & Housing', '25%'],
-  ['Food & Dining', '15%'],
-  ['Transportation', '10%'],
-  ['Utilities & Bills', '8%'],
-  ['Education', '10%'],
-  ['Healthcare', '5%'],
-  ['Shopping', '8%'],
-  ['Entertainment', '5%'],
-]
-
 const PRESET_AMOUNTS = [500, 1000, 2000, 5000]
-
-function getCategoryIcon(name = '') {
-  const n = String(name).toLowerCase()
-  if (n.includes('rent') || n.includes('hous') || n.includes('room')) return 'home'
-  if (n.includes('transport') || n.includes('car') || n.includes('travel') || n.includes('fuel') || n.includes('bus')) return 'directions_car'
-  if (n.includes('food') || n.includes('din') || n.includes('restaur')) return 'restaurant'
-  if (n.includes('grocer')) return 'shopping_cart'
-  if (n.includes('entertain') || n.includes('mov') || n.includes('game') || n.includes('hobby')) return 'movie'
-  if (n.includes('shop') || n.includes('cloth')) return 'shopping_bag'
-  if (n.includes('bill') || n.includes('utilit') || n.includes('electric') || n.includes('wifi') || n.includes('water')) return 'receipt_long'
-  if (n.includes('health') || n.includes('medic') || n.includes('doctor')) return 'medical_services'
-  if (n.includes('educat') || n.includes('tuition') || n.includes('school') || n.includes('college')) return 'school'
-  if (n.includes('saving') || n.includes('invest')) return 'savings'
-  return 'category'
-}
 
 function BudgetCategoryCard({ item, effectiveIncome, period, onEdit, onRevert }) {
   const analysis = getSpendingAnalysis(item.spent, item.activeLimit, effectiveIncome, item.category_name)
@@ -53,24 +28,21 @@ function BudgetCategoryCard({ item, effectiveIncome, period, onEdit, onRevert })
   const pct = item.activeLimit > 0 ? Math.min((item.spent / item.activeLimit) * 100, 100) : 0
 
   let barColor = 'bg-primary dark:bg-emerald-500'
-  let iconStyle = 'bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400'
   if (over) {
     barColor = 'bg-error dark:bg-red-500'
-    iconStyle = 'bg-error/15 text-error dark:bg-red-950/40 dark:text-red-400'
   } else if (warn) {
     barColor = 'bg-amber-500'
-    iconStyle = 'bg-amber-500/15 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400'
   }
 
   return (
-    <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-5 border border-outline-variant/30 dark:border-slate-700/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col gap-4 group">
+    <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-5 border border-outline-variant/30 dark:border-slate-700/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col gap-3.5 group">
       <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${barColor}`} />
 
       {/* Top row: icon, title badges, and action buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-          <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 shadow-xs ${iconStyle}`}>
-            <span className="material-symbols-outlined text-[24px]">{getCategoryIcon(item.category_name)}</span>
+          <div className="w-11 h-11 rounded-2xl bg-surface-container-low/70 dark:bg-slate-800/70 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+            <CategoryIcon name={item.category_name} className="w-9 h-9" />
           </div>
           <div className="flex flex-col min-w-0">
             <div className="flex items-center flex-wrap gap-2">
@@ -78,19 +50,19 @@ function BudgetCategoryCard({ item, effectiveIncome, period, onEdit, onRevert })
                 {item.category_name}
               </h4>
               <span
-                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-surface-container-high dark:bg-slate-800 text-on-surface-variant dark:text-slate-300 border border-outline-variant/20 dark:border-slate-700 shrink-0"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-500/15 shrink-0"
                 title={item.benchmark.tip}
               >
                 <span className="material-symbols-outlined text-[13px]">adjust</span>
                 Target: {item.targetPercent}% of income
               </span>
               {item.hasCustom ? (
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary dark:bg-emerald-500/20 dark:text-emerald-300 border border-primary/20 shrink-0">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary dark:bg-emerald-500/20 dark:text-emerald-300 border border-primary/20 shrink-0">
                   <span className="material-symbols-outlined text-[13px]">tune</span>
                   Custom Limit
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-surface-container dark:bg-slate-800/80 text-on-surface-variant dark:text-slate-400 shrink-0">
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-500/15 shrink-0">
                   <span className="material-symbols-outlined text-[13px]">auto_mode</span>
                   Auto ({item.targetPercent}%)
                 </span>
@@ -117,20 +89,15 @@ function BudgetCategoryCard({ item, effectiveIncome, period, onEdit, onRevert })
           <button
             type="button"
             onClick={() => onEdit(item)}
-            className={`inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors cursor-pointer border ${
-              item.hasCustom
-                ? 'bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 hover:bg-primary/20 border-primary/20'
-                : 'bg-surface-container-high dark:bg-slate-800 text-on-surface dark:text-slate-200 hover:bg-primary/10 hover:text-primary border-outline-variant/30 dark:border-slate-700'
-            }`}
+            className="inline-flex items-center gap-1 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer bg-surface-container-lowest dark:bg-slate-800 text-on-surface dark:text-slate-100 hover:border-primary hover:text-primary border border-outline-variant/40 dark:border-slate-600 shadow-xs"
           >
-            <span className="material-symbols-outlined text-[15px]">tune</span>
             <span>{item.hasCustom ? 'Edit Limit' : 'Customize'}</span>
           </button>
         </div>
       </div>
 
       {/* Spending amounts and status badge */}
-      <div className="flex flex-col gap-2 pt-1">
+      <div className="flex flex-col gap-2 pt-0.5">
         <div className="flex flex-wrap justify-between items-baseline gap-2">
           <div className="flex items-baseline gap-2 flex-wrap">
             <span className="text-xs font-medium uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Spent:</span>
@@ -142,16 +109,18 @@ function BudgetCategoryCard({ item, effectiveIncome, period, onEdit, onRevert })
             </span>
           </div>
 
-          <div className={`px-2.5 py-1 rounded-xl text-xs flex items-center gap-1 ${
+          <div className={`px-2.5 py-1 rounded-full text-xs flex items-center gap-1 ${
             over
               ? 'font-bold bg-error/10 text-error dark:bg-red-950/40 dark:text-red-400'
               : warn
-              ? 'font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300'
-              : 'font-semibold bg-surface-container-high dark:bg-slate-800 text-on-surface-variant dark:text-slate-300'
+              ? 'font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300'
+              : 'font-semibold bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
           }`}>
-            <span className={`material-symbols-outlined text-[14px] ${!over && !warn ? 'text-primary dark:text-emerald-400' : ''}`}>
-              {over ? 'error' : warn ? 'warning' : 'check_circle'}
-            </span>
+            {(over || warn) && (
+              <span className="material-symbols-outlined text-[14px]">
+                {over ? 'error' : 'warning'}
+              </span>
+            )}
             {over
               ? `Over Limit by ${money(item.spent - item.activeLimit, { decimals: false })}`
               : `${money(item.activeLimit - item.spent, { decimals: false })} Left`}
@@ -242,8 +211,8 @@ function BudgetLimitModal({
 
         {form.category_id && (
           <div className="p-3.5 rounded-2xl bg-surface-container-low/80 dark:bg-slate-800/80 border border-outline-variant/30 dark:border-slate-700 flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[26px]">{getCategoryIcon(activeCatName)}</span>
+            <div className="w-12 h-12 rounded-2xl bg-surface-container-lowest dark:bg-slate-900/60 flex items-center justify-center shrink-0 shadow-xs">
+              <CategoryIcon name={activeCatName} className="w-10 h-10" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
@@ -558,40 +527,8 @@ export default function Budgets() {
 
   return (
     <div className="flex flex-col w-full px-4 sm:px-lg">
-      <div className="max-w-container-max mx-auto w-full pt-xl md:pt-2xl flex flex-col gap-2xl pb-3xl">
-        <header className="flex flex-col md:flex-row md:items-end justify-between gap-xl">
-          <div className="flex flex-col gap-sm">
-            <h1 className="font-display-lg text-on-background">{activeTab === 'categories' ? 'Budgets & Categories' : 'Budgets'}</h1>
-            <p className="font-body-lg text-on-surface-variant max-w-2xl">
-              {activeTab === 'categories'
-                ? 'Manage your income and expense categories, customize tags, and align them with your budget limits.'
-                : 'Set limits, track your spending, and maintain financial discipline across all your categories.'}
-            </p>
-          </div>
-          {activeTab === 'budgets' && (
-            <div className="flex items-center gap-md bg-surface-container-low rounded-xl p-xs shadow-sm">
-              <button aria-label="Previous month" onClick={() => changeMonth(-1)} className="p-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant flex items-center cursor-pointer">
-                <span className="material-symbols-outlined text-[20px]">chevron_left</span>
-              </button>
-              <div className="flex items-center gap-sm px-md">
-                <span className="material-symbols-outlined text-primary text-[20px]">calendar_month</span>
-                <span className="font-headline-sm text-on-surface min-w-[150px] text-center" aria-live="polite">
-                  {dateMode === 'BS' && bsRange ? (
-                    <span className="flex flex-col items-center leading-tight">
-                      <span className="font-bold text-primary">{bsRange.monthName} {bsRange.bsYear}</span>
-                      <span className="text-[10px] font-normal text-on-surface-variant">({bsRange.startDate} ~ {bsRange.endDate})</span>
-                    </span>
-                  ) : monthLabel(period)}
-                </span>
-              </div>
-              <button aria-label="Next month" disabled={period >= new Date().toISOString().slice(0, 7)} onClick={() => changeMonth(1)} className="p-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant flex items-center disabled:opacity-50 cursor-pointer">
-                <span className="material-symbols-outlined text-[20px]">chevron_right</span>
-              </button>
-            </div>
-          )}
-        </header>
-
-        <div className="flex flex-wrap items-center gap-2 border-b border-outline-variant/30 pb-2">
+      <div className="max-w-container-max mx-auto w-full pt-lg md:pt-xl flex flex-col gap-lg pb-3xl">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-surface-container-lowest dark:bg-slate-800/90 border border-outline-variant/30 dark:border-slate-700 shadow-xs w-fit">
           {[
             { key: 'budgets', label: 'Monthly Budgets', icon: 'account_balance_wallet', params: {} },
             { key: 'categories', label: 'Manage Categories', icon: 'category', params: { tab: 'categories' } },
@@ -600,11 +537,11 @@ export default function Budgets() {
               key={tab.key}
               type="button"
               onClick={() => setSearchParams(tab.params)}
-              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-md py-2 rounded-xl text-xs sm:text-body-sm font-semibold transition-all ${
-                activeTab === tab.key ? 'bg-primary text-on-primary shadow-sm' : 'text-on-surface-variant hover:bg-surface-container'
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-body-sm font-semibold transition-all cursor-pointer ${
+                activeTab === tab.key ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:bg-surface-container dark:hover:bg-slate-700/60'
               }`}
             >
-              <span className="material-symbols-outlined text-[18px]">{tab.icon}</span>
+              <span className="material-symbols-outlined text-[17px]">{tab.icon}</span>
               {tab.label}
             </button>
           ))}
@@ -613,22 +550,22 @@ export default function Budgets() {
         {error && <Alert tone="danger" title="Something went wrong">{error}</Alert>}
 
         {activeTab === 'categories' ? (
-          <Categories embedded={true} onCategoryChange={reloadCategories} />
+          <Categories embedded={true} onCategoryChange={() => { reloadCategories(); load() }} />
         ) : (
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl">
-            <div className="lg:col-span-4 flex flex-col gap-xl">
-              <div className="bg-primary text-on-primary rounded-2xl p-lg shadow-xl flex flex-col gap-xl">
-                <div className="flex flex-col gap-xs">
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-headline-sm opacity-90">Total Monthly Budget</h2>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start flex flex-col gap-md">
+              <div className="bg-gradient-to-br from-[#059669] via-[#047857] to-[#065f46] text-white rounded-2xl p-6 shadow-lg flex flex-col gap-5">
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-sm font-semibold text-white/95">Total Monthly Budget</h2>
                     {effectiveIncome > 0 && (
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/20 text-white">
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-xs">
                         {((totalBudget / effectiveIncome) * 100).toFixed(0)}% of Income
                       </span>
                     )}
                   </div>
-                  <div className="flex items-baseline gap-xs">
-                    <span className="font-body-md opacity-80">NPR</span>
+                  <div className="flex items-baseline gap-1.5 mt-1">
+                    <span className="text-sm font-medium text-white/80">NPR</span>
                     <span className="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight">{totalBudget.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
                   </div>
                   {effectiveIncome > 0 && (
@@ -637,61 +574,68 @@ export default function Budgets() {
                     </p>
                   )}
                 </div>
-                <div className="flex flex-col gap-md">
-                  <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+                <div className="flex flex-col gap-4">
+                  <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
                     <div className="h-full bg-white rounded-full transition-all duration-700" style={{ width: `${Math.min(totalBudget > 0 ? (totalSpent / totalBudget) * 100 : 0, 100)}%` }} />
                   </div>
-                  <div className="flex justify-between items-end">
-                    <div className="flex flex-col">
-                      <span className="font-label-md uppercase tracking-wider opacity-80">Total Spent</span>
-                      <span className="font-headline-md font-mono-finance">{money(totalSpent)}</span>
+                  <div className="grid grid-cols-2 divide-x divide-white/20">
+                    <div className="flex flex-col pr-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Total Spent</span>
+                      <span className="text-base sm:text-lg font-bold font-mono-finance mt-0.5">{money(totalSpent)}</span>
                     </div>
-                    <div className="flex flex-col text-right">
-                      <span className="font-label-md uppercase tracking-wider opacity-80">{totalSpent > totalBudget ? 'Overspent' : 'Remaining'}</span>
-                      <span className="font-headline-md font-mono-finance">{money(Math.abs(totalBudget - totalSpent))}</span>
+                    <div className="flex flex-col text-right pl-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-white/75">{totalSpent > totalBudget ? 'Overspent' : 'Remaining'}</span>
+                      <span className="text-base sm:text-lg font-bold font-mono-finance mt-0.5">{money(Math.abs(totalBudget - totalSpent))}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-surface-container-lowest rounded-2xl p-lg shadow-md flex flex-col gap-md">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-sm text-primary">
-                    <span className="material-symbols-outlined text-[24px]">lightbulb</span>
-                    <h3 className="font-headline-sm text-on-surface">Budget Insight</h3>
+              <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-5 border border-outline-variant/30 dark:border-slate-700/80 shadow-sm flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Lightbulb3DIcon className="w-6 h-6 shrink-0" />
+                    <h3 className="font-bold text-base text-on-surface dark:text-slate-100">Budget Insight</h3>
                   </div>
                   {effectiveIncome > 0 && (
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-500/15">
                       Income: {money(effectiveIncome, { decimals: false })}
                     </span>
                   )}
                 </div>
                 {budgets === null ? <Spinner label="" /> : overCount > 0 ? (
-                  <div className="p-3 rounded-xl bg-error/10 border border-error/30 text-error text-sm font-semibold flex items-start gap-2">
+                  <div className="p-3 rounded-xl bg-error/10 border border-error/30 text-error text-xs font-semibold flex items-start gap-2">
                     <span className="material-symbols-outlined text-[18px] shrink-0">error</span>
                     <span>
                       Expenditure Alert: {overCount} {overCount === 1 ? 'category has' : 'categories have'} exceeded the monthly budget limit.
                     </span>
                   </div>
                 ) : (
-                  <p className="font-body-md text-on-surface-variant leading-relaxed">
+                  <p className="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
                     {totalBudget === 0
                       ? `No budgets set for ${monthLabel(period)} yet.`
                       : `You have used ${percent(totalSpent, totalBudget)}% of your combined budgets this month.`}
                   </p>
                 )}
-                <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-1.5 text-xs text-on-surface-variant">
-                  <span className="font-semibold text-on-surface flex items-center gap-1 text-[12px]">
-                    <span className="material-symbols-outlined text-[15px] text-primary">pie_chart</span>
-                    Recommended Spending Guidelines:
+              </div>
+
+              <div className="w-full flex items-center justify-between gap-2 bg-surface-container-lowest dark:bg-[#1e293b] border border-outline-variant/30 dark:border-slate-700/80 rounded-2xl px-2.5 py-2 shadow-sm">
+                <button aria-label="Previous month" onClick={() => changeMonth(-1)} className="p-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-slate-700 text-on-surface-variant flex items-center cursor-pointer">
+                  <span className="material-symbols-outlined text-[19px]">chevron_left</span>
+                </button>
+                <div className="flex items-center gap-2 px-2">
+                  <span className="material-symbols-outlined text-primary text-[19px]">calendar_month</span>
+                  <span className="font-semibold text-sm text-on-surface text-center" aria-live="polite">
+                    {dateMode === 'BS' && bsRange ? (
+                      <span className="flex flex-col items-center leading-tight">
+                        <span className="font-bold text-primary">{bsRange.monthName} {bsRange.bsYear}</span>
+                        <span className="text-[10px] font-normal text-on-surface-variant">({bsRange.startDate} ~ {bsRange.endDate})</span>
+                      </span>
+                    ) : monthLabel(period)}
                   </span>
-                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px]">
-                    {GUIDELINES.map(([name, pct]) => <span key={name}>• {name}: <strong>{pct}</strong></span>)}
-                  </div>
                 </div>
-                <button onClick={() => openModal()} className="bg-primary text-on-primary font-headline-sm py-2.5 px-lg rounded-xl shadow-md hover:bg-primary/90 flex items-center justify-center gap-sm cursor-pointer">
-                  <span className="material-symbols-outlined text-[22px]">tune</span>
-                  Customize Budget Limits
+                <button aria-label="Next month" disabled={period >= new Date().toISOString().slice(0, 7)} onClick={() => changeMonth(1)} className="p-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-slate-700 text-on-surface-variant flex items-center disabled:opacity-40 cursor-pointer">
+                  <span className="material-symbols-outlined text-[19px]">chevron_right</span>
                 </button>
               </div>
             </div>
@@ -704,16 +648,16 @@ export default function Budgets() {
                     Suggested limits auto-calculate from your income. You can customize any category.
                   </p>
                 </div>
-                <div className="flex items-center gap-1 p-1 rounded-2xl bg-surface-container-low dark:bg-slate-800/80 border border-outline-variant/30 overflow-x-auto shrink-0">
+                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-container-lowest dark:bg-slate-800/90 border border-outline-variant/30 dark:border-slate-700 shadow-xs overflow-x-auto shrink-0">
                   {filterButtons.map((btn) => (
                     <button
                       key={btn.key}
                       type="button"
                       onClick={() => setFilterMode(btn.key)}
-                      className={`text-xs font-semibold px-3 py-1.5 rounded-xl transition-all shrink-0 cursor-pointer ${
+                      className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all shrink-0 cursor-pointer ${
                         filterMode === btn.key
-                          ? (btn.danger ? 'bg-error text-white' : 'bg-primary text-white')
-                          : (btn.danger ? 'text-error hover:bg-error/10' : 'text-on-surface-variant hover:text-on-surface')
+                          ? (btn.danger ? 'bg-error text-white shadow-xs' : 'bg-primary text-white shadow-xs')
+                          : (btn.danger ? 'text-error hover:bg-error/10' : 'text-on-surface-variant hover:text-on-surface dark:hover:text-white')
                       }`}
                     >
                       {btn.label}

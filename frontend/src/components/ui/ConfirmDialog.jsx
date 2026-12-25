@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useFocusTrap } from '../../hooks/ui'
+import { TrashBin3DIcon, WarningBadge3DIcon } from '../AppIcons'
 
 export default function ConfirmDialog({
   open,
@@ -48,15 +49,17 @@ export default function ConfirmDialog({
       >
         <div className="flex items-start gap-4 mb-4">
           <div
-            className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm ${
+            className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xs ${
               isDanger
-                ? 'bg-error/15 text-error dark:bg-red-500/20 dark:text-red-400'
-                : 'bg-amber-500/15 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400'
+                ? 'bg-rose-50 dark:bg-rose-500/15'
+                : 'bg-amber-50 dark:bg-amber-500/15'
             }`}
           >
-            <span className="material-symbols-outlined text-[26px]">
-              {isDanger ? 'delete_forever' : 'warning'}
-            </span>
+            {isDanger ? (
+              <TrashBin3DIcon className="w-9 h-9" />
+            ) : (
+              <WarningBadge3DIcon className="w-9 h-9" />
+            )}
           </div>
 
           <div className="flex-1 min-w-0 pt-0.5">

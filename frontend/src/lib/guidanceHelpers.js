@@ -114,49 +114,6 @@ export function analyzeFinance(data) {
   }
 }
 
-export function evaluatePurchase(amt, itemTitle, result) {
-  const surplus = result?.netLeft || 0
-  const wantsCap = result?.safeDiscretionaryCap || 0
-  const savingsPool = result?.saveAmt || 5000
-
-  if (surplus < 0) {
-    return {
-      verdict: 'Not Recommended',
-      badgeColor: 'text-error bg-error-container/40',
-      explanation: `You currently have a monthly deficit of NPR ${Math.abs(surplus).toLocaleString()}. Buying ${itemTitle} for NPR ${amt.toLocaleString()} now will add debt.`,
-      itemTitle,
-      amt,
-    }
-  }
-  if (amt <= wantsCap * 0.7) {
-    return {
-      verdict: 'Safe to Buy (100% Cash)',
-      badgeColor: 'text-emerald-700 bg-emerald-100',
-      explanation: `NPR ${amt.toLocaleString()} fits within your monthly wants limit of NPR ${wantsCap.toLocaleString()}. Pay in cash and avoid EMIs.`,
-      itemTitle,
-      amt,
-    }
-  }
-  if (amt <= wantsCap * 2 && wantsCap > 0) {
-    const waitMonths = Math.ceil(amt / wantsCap)
-    return {
-      verdict: `Save First (Wait ${waitMonths} Months)`,
-      badgeColor: 'text-amber-800 bg-amber-100',
-      explanation: `NPR ${amt.toLocaleString()} exceeds one month of wants budget. Save NPR ${wantsCap.toLocaleString()}/mo and buy it in ${waitMonths} months.`,
-      itemTitle,
-      amt,
-    }
-  }
-  const monthsNeeded = Math.ceil(amt / Math.max(1, savingsPool))
-  return {
-    verdict: 'High Impact (Plan Carefully)',
-    badgeColor: 'text-blue-800 bg-blue-100',
-    explanation: `NPR ${amt.toLocaleString()} is a major purchase. Saving NPR ${savingsPool.toLocaleString()}/mo funds it in ${monthsNeeded} months without taking a loan.`,
-    itemTitle,
-    amt,
-  }
-}
-
 // Match an expense transaction into one of the 6 guidance categories
 export function matchGuidanceBucket(categoryName = '', description = '') {
   const text = `${categoryName} ${description}`.toLowerCase()

@@ -5,21 +5,7 @@ import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 import { Alert } from '../components/ui/Alert'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
-
-const ICONS = {
-  'Food & Dining': 'restaurant',
-  Groceries: 'shopping_cart',
-  Transport: 'directions_car',
-  Shopping: 'shopping_bag',
-  'Bills & Utilities': 'receipt_long',
-  Entertainment: 'movie',
-  Health: 'health_and_safety',
-  Education: 'school',
-  Rent: 'home',
-  Salary: 'payments',
-  Freelance: 'laptop_mac',
-  Business: 'storefront',
-}
+import { CategoryIcon } from '../components/AppIcons'
 
 export default function Categories({ embedded = false, onCategoryChange } = {}) {
   usePageTitle(embedded ? undefined : 'Categories')
@@ -164,10 +150,14 @@ export default function Categories({ embedded = false, onCategoryChange } = {}) 
                             <div className="flex items-center gap-md min-w-0 flex-1">
                               <span
                                 aria-hidden="true"
-                                className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full text-[20px] transition-transform group-hover:scale-110"
-                                style={{ background: c.color + '26', color: c.color }}
+                                className="relative w-10 h-10 shrink-0 flex items-center justify-center rounded-xl transition-transform group-hover:scale-105"
+                                style={{ background: c.color + '1a', boxShadow: `inset 0 0 0 1px ${c.color}38` }}
                               >
-                                <span className="material-symbols-outlined">{ICONS[c.name] || 'label'}</span>
+                                <CategoryIcon name={c.name} type={c.type} className="w-8 h-8 shrink-0" />
+                                <span
+                                  className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-surface-container-lowest dark:ring-slate-900"
+                                  style={{ background: c.color }}
+                                />
                               </span>
                               <span className="font-body-md font-medium text-on-surface truncate min-w-0">{c.name}</span>
                             </div>
@@ -203,10 +193,14 @@ export default function Categories({ embedded = false, onCategoryChange } = {}) 
           {deletingCat && (
             <div className="flex items-center gap-3">
               <span
-                className="w-10 h-10 flex items-center justify-center rounded-full text-[20px] shrink-0"
-                style={{ background: deletingCat.color + '26', color: deletingCat.color }}
+                className="relative w-10 h-10 flex items-center justify-center rounded-xl shrink-0"
+                style={{ background: deletingCat.color + '1a', boxShadow: `inset 0 0 0 1px ${deletingCat.color}38` }}
               >
-                <span className="material-symbols-outlined">{ICONS[deletingCat.name] || 'label'}</span>
+                <CategoryIcon name={deletingCat.name} type={deletingCat.type} className="w-8 h-8 shrink-0" />
+                <span
+                  className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-surface-container-lowest dark:ring-slate-900"
+                  style={{ background: deletingCat.color }}
+                />
               </span>
               <div>
                 <p className="font-semibold text-on-surface dark:text-slate-100">{deletingCat.name}</p>

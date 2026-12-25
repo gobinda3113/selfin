@@ -7,6 +7,13 @@ import { usePageTitle } from '../hooks/ui'
 import { money, moneyCompact, todayISO } from '../lib/format'
 import { formatDate } from '../lib/nepaliDate'
 import { DonutChart, IncomeExpenseBarChart } from '../components/Charts'
+import {
+  SafeVaultIcon,
+  IncomeCoinsIcon,
+  SpentReceiptIcon,
+  LiabilityLockIcon,
+  CategoryIcon,
+} from '../components/AppIcons'
 import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 
@@ -77,9 +84,9 @@ export default function Dashboard() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
             <div className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start gap-2">
                 <span className="text-body-md text-on-surface-variant font-medium">Total Balance</span>
-                <span className="material-symbols-outlined text-[20px] text-primary bg-primary/10 p-2 rounded-lg">account_balance_wallet</span>
+                <SafeVaultIcon className="w-10 h-10 shrink-0 -mt-1" />
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight leading-tight">
@@ -93,9 +100,9 @@ export default function Dashboard() {
             </div>
 
             <div className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start gap-2">
                 <span className="text-body-md text-on-surface-variant font-medium">Income This Month</span>
-                <span className="material-symbols-outlined text-[20px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 p-2 rounded-lg">arrow_downward</span>
+                <IncomeCoinsIcon className="w-10 h-10 shrink-0 -mt-1" />
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight leading-tight">
@@ -120,9 +127,9 @@ export default function Dashboard() {
             </div>
 
             <div className={`bg-surface-container-lowest p-lg rounded-xl border shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5 ${isOverIncome ? 'border-error/40' : 'border-outline-variant/20'}`}>
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start gap-2">
                 <span className="text-body-md text-on-surface-variant font-medium">Spent This Month</span>
-                <span className="material-symbols-outlined text-[20px] text-error bg-error/10 p-2 rounded-lg">arrow_upward</span>
+                <SpentReceiptIcon className="w-10 h-10 shrink-0 -mt-1" />
               </div>
               <div>
                 <div className={`text-2xl sm:text-3xl font-bold tracking-tight leading-tight ${isOverIncome ? 'text-error' : 'text-on-surface'}`}>
@@ -138,9 +145,9 @@ export default function Dashboard() {
             </div>
 
             <Link to="/dashboard/financial-guidance?tab=liabilities" className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start gap-2">
                 <span className="text-body-md text-on-surface-variant font-medium">Total Liabilities</span>
-                <span className="material-symbols-outlined text-[20px] text-amber-600 bg-amber-500/10 p-2 rounded-lg">credit_score</span>
+                <LiabilityLockIcon className="w-10 h-10 shrink-0 -mt-1" />
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight leading-tight">
@@ -221,7 +228,9 @@ export default function Dashboard() {
               className="bg-primary text-on-primary p-xl rounded-xl shadow-md relative overflow-hidden group cursor-pointer flex flex-col justify-center min-h-[240px] lg:min-h-[300px] hover:shadow-lg transition-all"
             >
               <div className="relative z-10 flex flex-col gap-md">
-                <span className="material-symbols-outlined text-[28px] bg-white/20 w-12 h-12 flex items-center justify-center rounded-full backdrop-blur-sm">add_circle</span>
+                <div className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[26px]">add_circle</span>
+                </div>
                 <div>
                   <h3 className="font-headline-sm font-bold mb-xs">Add New Transaction</h3>
                   <p className="text-body-sm text-white/85 leading-relaxed">
@@ -258,8 +267,8 @@ export default function Dashboard() {
                 data.recent.map((t, i) => (
                   <div key={t.id} className={`flex items-center justify-between p-md hover:bg-surface-container-low transition-colors group ${i !== data.recent.length - 1 ? 'border-b border-surface-container' : ''}`}>
                     <div className="flex items-center gap-md min-w-0">
-                      <div className={`w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0 transition-colors ${t.type === 'income' ? 'group-hover:bg-primary/10 group-hover:text-primary' : 'group-hover:bg-error/10 group-hover:text-error'}`}>
-                        <span className="material-symbols-outlined">{t.type === 'income' ? 'payments' : 'shopping_cart'}</span>
+                      <div className="w-10 h-10 rounded-xl bg-surface-container-low dark:bg-slate-800/70 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                        <CategoryIcon name={t.category_name || (t.type === 'income' ? 'Salary' : 'Other')} type={t.type} className="w-8 h-8 shrink-0" />
                       </div>
                       <div className="min-w-0">
                         <div className="font-medium text-body-md text-on-surface truncate">{t.description || t.category_name || 'Transaction'}</div>

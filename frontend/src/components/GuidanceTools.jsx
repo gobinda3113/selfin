@@ -1,11 +1,8 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { calcNepalTax, evaluatePurchase } from '../lib/guidanceHelpers'
+import { calcNepalTax } from '../lib/guidanceHelpers'
 
 const TOOL_TABS = [
   { id: 'tax', label: 'Nepal Tax Saver', icon: 'account_balance', desc: 'CIT / SSF / Life Ins.' },
-  { id: 'chat', label: 'Purchase Affordability', icon: 'calculate', desc: 'Can I afford this?' },
-  { id: 'debt', label: 'Debt Snowball / Avalanche', icon: 'credit_card', desc: 'Accelerate payoff' },
   { id: 'retirement', label: 'Retirement Planner', icon: 'beach_access', desc: 'Corpus & SIP goal' },
 ]
 
@@ -43,13 +40,9 @@ function RangeField({ label, hint, valueLabel, min, max, step = 1, value, onChan
   )
 }
 
-export default function GuidanceTools({ activeTab, setActiveTab, result, user, debts, onOpenLiabilities }) {
+export default function GuidanceTools({ activeTab, setActiveTab, result, user }) {
   const [citDeposit, setCitDeposit] = useState(150000)
   const [lifeInsurance, setLifeInsurance] = useState(35000)
-  const [chatQuestion, setChatQuestion] = useState('')
-  const [chatAmount, setChatAmount] = useState('')
-  const [chatAnswer, setChatAnswer] = useState(null)
-  const [debtStrategy, setDebtStrategy] = useState('avalanche')
   const [currentAge, setCurrentAge] = useState(25)
   const [retireAge, setRetireAge] = useState(60)
   const [expectedReturn, setExpectedReturn] = useState(11)
@@ -63,18 +56,6 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
   const taxAfter = calcNepalTax(grossAnnual - (actualCit + actualIns))
   const taxSaved = Math.max(0, taxBefore - taxAfter)
 
-  // Debt calculations (real MySQL liabilities)
-  const sortedDebts = [...debts].sort((a, b) => {
-    if (debtStrategy === 'avalanche') return (Number(b.interest_rate) || 0) - (Number(a.interest_rate) || 0)
-    return (Number(a.remaining_amount) || 0) - (Number(b.remaining_amount) || 0)
-  })
-  const totalDebt = sortedDebts.reduce((sum, d) => sum + (Number(d.remaining_amount) || 0), 0)
-  const totalMinEmi = sortedDebts.reduce((sum, d) => sum + (Number(d.monthly_emi) || 0), 0)
-  const extraCash = Math.max(0, Math.round((result?.saveAmt || 5000) * 0.5))
-  const monthsToPayoff = totalDebt > 0 && totalMinEmi + extraCash > 0 ? Math.max(1, Math.ceil(totalDebt / (totalMinEmi + extraCash))) : 0
-  const weightedRate = totalDebt > 0 ? sortedDebts.reduce((s, d) => s + Number(d.remaining_amount) * (Number(d.interest_rate) / 100), 0) / totalDebt : 0
-  const interestSaved = totalDebt > 0 && totalMinEmi > 0 && extraCash > 0 ? Math.max(0, Math.round(totalDebt * weightedRate * (monthsToPayoff / 12) * 0.35)) : 0
-
   // Retirement calculations (6.5% inflation, 4% withdrawal rule)
   const yearsToRetire = Math.max(1, retireAge - currentAge)
   const baseLivingCost = result?.fixedExpenses > 0 ? result.fixedExpenses : 40000
@@ -82,13 +63,6 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
   const retirementCorpus = Math.round((futureMonthlyExpense * 12) / 0.04)
   const monthlyRate = expectedReturn / 100 / 12
   const monthlySip = Math.round(retirementCorpus * (monthlyRate / (Math.pow(1 + monthlyRate, yearsToRetire * 12) - 1)))
-
-  function onEvaluatePurchase(e) {
-    e.preventDefault()
-    const amt = Number(chatAmount)
-    if (!amt || amt <= 0) return
-    setChatAnswer(evaluatePurchase(amt, chatQuestion.trim() || 'This purchase', result))
-  }
 
   return (
     <section className="mt-md border border-outline-variant/30 rounded-2xl overflow-hidden shadow-sm bg-surface-container-lowest flex flex-col">
@@ -99,7 +73,7 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
           </div>
           <div>
             <h3 className="font-headline-sm font-bold text-on-surface leading-tight">Tools &amp; Modules</h3>
-            <p className="text-[12px] text-on-surface-variant">4 Nepal Financial Calculators</p>
+            <p className="text-[12px] text-on-surface-variant">2 Nepal Financial Calculators</p>
           </div>
         </div>
         <div className="flex-1 p-4 md:px-6 flex items-center gap-3.5">
@@ -112,13 +86,13 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 text-primary border border-primary/20">Nepal Edition</span>
             </div>
             <p className="text-body-sm text-on-surface-variant mt-0.5">
-              CIT/SSF tax deductions, purchase affordability check, real liability payoff, and retirement projection.
+              CIT / SSF tax deductions and inflation-protected retirement projection.
             </p>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row flex-1 min-h-[460px]">
+      <div className="flex flex-col md:flex-row flex-1 min-h-[340px]">
         <div className="w-full md:w-80 shrink-0 bg-surface-container-low/40 p-3 md:border-r border-outline-variant/30 border-b md:border-b-0 grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-col gap-1.5">
           {TOOL_TABS.map((tab) => {
             const active = activeTab === tab.id
@@ -167,103 +141,6 @@ export default function GuidanceTools({ activeTab, setActiveTab, result, user, d
               <div className="mt-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/20 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 <div><b>CIT (Citizen Investment Trust)</b>: Retirement &amp; unit savings fund qualifying for tax deduction.</div>
                 <div><b>SSF (Social Security Fund)</b>: State pension, medical &amp; social protection fund qualifying for tax deduction.</div>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'chat' && (
-            <div>
-              <ToolHeader icon="calculate" title="Purchase Affordability Check" subtitle="Evaluate affordability against your monthly surplus" />
-              <p className="text-body-sm text-on-surface-variant mb-4">
-                Monthly surplus: <b className="text-on-surface">NPR {(result?.netLeft || 0).toLocaleString()}/mo</b>. Test any upcoming purchase:
-              </p>
-              <form onSubmit={onEvaluatePurchase} className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                <div className="md:col-span-6">
-                  <label className="text-label-md uppercase font-semibold text-on-surface-variant mb-1 block">Item / Plan Name</label>
-                  <input type="text" placeholder="e.g. Laptop, Pokhara Trip" value={chatQuestion} onChange={(e) => setChatQuestion(e.target.value)} className="w-full h-11 px-3.5 bg-surface border border-outline-variant/40 rounded-xl text-body-sm" />
-                </div>
-                <div className="md:col-span-4">
-                  <label className="text-label-md uppercase font-semibold text-on-surface-variant mb-1 block">Price (NPR)</label>
-                  <input type="number" placeholder="e.g. 85000" value={chatAmount} onChange={(e) => setChatAmount(e.target.value)} className="w-full h-11 px-3.5 bg-surface border border-outline-variant/40 rounded-xl text-body-sm" />
-                </div>
-                <button type="submit" className="md:col-span-2 btn-primary h-11 text-body-sm font-semibold">Analyze</button>
-              </form>
-              <div className="flex flex-wrap items-center gap-2 mt-3">
-                {[{ title: 'Commuter Bike', cost: 85000 }, { title: 'Gaming Laptop', cost: 110000 }, { title: 'Pokhara Tour', cost: 25000 }].map((p) => (
-                  <button key={p.title} type="button" onClick={() => { setChatQuestion(p.title); setChatAmount(String(p.cost)) }} className="px-3 py-1 bg-surface-container-low border border-outline-variant/25 rounded-lg text-xs font-medium hover:bg-surface-container">
-                    {p.title} (NPR {p.cost.toLocaleString()})
-                  </button>
-                ))}
-              </div>
-              {chatAnswer && (
-                <div className="mt-4 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/25">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-headline-sm font-bold">{chatAnswer.itemTitle}</span>
-                    <span className={`px-3 py-0.5 rounded-full text-xs font-bold ${chatAnswer.badgeColor}`}>{chatAnswer.verdict}</span>
-                  </div>
-                  <p className="text-body-sm text-on-surface">{chatAnswer.explanation}</p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {activeTab === 'debt' && (
-            <div>
-              <ToolHeader icon="credit_card" title="Debt Payoff Engine" subtitle="Snowball vs. Avalanche strategy from your saved liabilities" />
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-1 bg-surface-container-low p-1 rounded-xl border border-outline-variant/20">
-                  <button type="button" onClick={() => setDebtStrategy('avalanche')} className={`px-3 py-1 rounded-lg text-xs font-bold ${debtStrategy === 'avalanche' ? 'bg-primary text-white' : 'text-on-surface-variant'}`}>
-                    Avalanche (Highest %)
-                  </button>
-                  <button type="button" onClick={() => setDebtStrategy('snowball')} className={`px-3 py-1 rounded-lg text-xs font-bold ${debtStrategy === 'snowball' ? 'bg-primary text-white' : 'text-on-surface-variant'}`}>
-                    Snowball (Smallest Balance)
-                  </button>
-                </div>
-                {onOpenLiabilities ? (
-                  <button type="button" onClick={onOpenLiabilities} className="text-xs font-semibold text-primary hover:underline cursor-pointer">
-                    Manage Liabilities →
-                  </button>
-                ) : (
-                  <Link to="/dashboard/financial-guidance?tab=liabilities" className="text-xs font-semibold text-primary hover:underline">
-                    Manage Liabilities →
-                  </Link>
-                )}
-              </div>
-
-              {sortedDebts.length === 0 ? (
-                <div className="p-6 rounded-2xl bg-surface-container-low border border-dashed border-outline-variant/40 text-center space-y-2 mb-4">
-                  <p className="font-semibold">No active liabilities saved yet</p>
-                  {onOpenLiabilities ? (
-                    <button type="button" onClick={onOpenLiabilities} className="inline-block px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold cursor-pointer">
-                      Add Loans in Liabilities →
-                    </button>
-                  ) : (
-                    <Link to="/dashboard/financial-guidance?tab=liabilities" className="inline-block px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold">
-                      Add Loans in Liabilities →
-                    </Link>
-                  )}
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-                  {sortedDebts.map((d, idx) => (
-                    <div key={d.id} className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20">
-                      <div className="flex justify-between items-baseline mb-1">
-                        <span className="font-semibold text-body-md">#{idx + 1} {d.name}</span>
-                        <span className="font-headline-sm font-bold text-primary">NPR {Number(d.remaining_amount).toLocaleString()}</span>
-                      </div>
-                      <div className="flex justify-between text-body-sm text-on-surface-variant">
-                        <span>Interest: <b>{d.interest_rate}% p.a.</b></span>
-                        <span>Min EMI: <b>NPR {Number(d.monthly_emi).toLocaleString()}</b></span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/25 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                <div><span className="text-label-md text-on-surface-variant uppercase font-bold">Total Remaining</span><p className="font-headline-md font-bold mt-1">NPR {totalDebt.toLocaleString()}</p></div>
-                <div><span className="text-label-md text-on-surface-variant uppercase font-bold">Debt Free In</span><p className="font-headline-md font-bold text-primary mt-1">{monthsToPayoff > 0 ? `${monthsToPayoff} Months` : 'Debt Free'}</p></div>
-                <div><span className="text-label-md text-primary uppercase font-bold">Est. Interest Saved</span><p className="font-headline-md font-bold text-primary mt-1">~NPR {interestSaved.toLocaleString()}</p></div>
               </div>
             </div>
           )}

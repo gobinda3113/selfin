@@ -14,7 +14,7 @@ import {
 } from '../lib/guidanceHelpers'
 
 const CHART_COLORS = ['#006c49', '#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#64748b']
-const VALID_TABS = ['tax', 'chat', 'debt', 'retirement']
+const VALID_TABS = ['tax', 'retirement']
 const EMPTY_FORM = { income: '', emi: '', rent: '', food: '', transport: '', utilities: '', other: '' }
 
 export default function FinancialGuidance() {
@@ -37,30 +37,11 @@ export default function FinancialGuidance() {
   const mainTab = urlTab === 'liabilities' ? 'liabilities' : 'blueprint'
   usePageTitle(mainTab === 'liabilities' ? 'Guidance & Liabilities' : 'Financial Guidance')
   const [activeTab, setActiveTab] = useState(VALID_TABS.includes(urlTab) ? urlTab : 'tax')
-  const [debts, setDebts] = useState([])
 
   useEffect(() => {
     const tab = searchParams.get('tab')
     if (tab && VALID_TABS.includes(tab)) setActiveTab(tab)
   }, [searchParams])
-
-  // Load real liabilities for Debt Payoff tab
-  useEffect(() => {
-    let ignore = false
-    function loadDebts() {
-      api.get('/liabilities.php')
-        .then((res) => {
-          if (!ignore) setDebts((res.data?.liabilities || []).filter((d) => Number(d.remaining_amount) > 0))
-        })
-        .catch(() => {})
-    }
-    loadDebts()
-    window.addEventListener('selffin:refresh_data', loadDebts)
-    return () => {
-      ignore = true
-      window.removeEventListener('selffin:refresh_data', loadDebts)
-    }
-  }, [])
 
   // Load saved guidance or profile income
   useEffect(() => {
@@ -210,8 +191,8 @@ export default function FinancialGuidance() {
             </h1>
             <p className="text-body-md text-on-surface-variant max-w-2xl mt-1">
               {mainTab === 'liabilities'
-                ? 'Track loans, credit dues, remaining balances, interest rates, and monthly EMIs synced with your debt payoff planner.'
-                : 'Spending limits, savings split, Citizen Investment Trust (CIT) & Social Security Fund (SSF) tax deductions, debt payoff, and retirement planning.'}
+                ? 'Track loans, credit dues, remaining balances, interest rates, and monthly EMIs.'
+                : 'Spending limits, savings split, Citizen Investment Trust (CIT) & Social Security Fund (SSF) tax deductions, and retirement planning.'}
             </p>
           </div>
           {mainTab === 'blueprint' && (
@@ -367,8 +348,6 @@ export default function FinancialGuidance() {
           setActiveTab={setActiveTab}
           result={result}
           user={user}
-          debts={debts}
-          onOpenLiabilities={() => setSearchParams({ tab: 'liabilities' })}
         />
           </>
         )}

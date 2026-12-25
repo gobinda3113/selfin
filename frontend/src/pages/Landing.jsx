@@ -174,7 +174,7 @@ export default function Landing() {
                     <span className="font-label-md text-label-md text-on-surface-variant">03</span>
                   </div>
                   <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Optimize & Grow</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Calculate Citizen Investment Trust (CIT) and Social Security Fund (SSF) tax deductions, plan debt payoffs, and export PDF statements.</p>
+                  <p className="font-body-md text-body-md text-on-surface-variant">Calculate Citizen Investment Trust (CIT) and Social Security Fund (SSF) tax deductions, plan for retirement, and export PDF statements.</p>
                 </div>
               </div>
             </div>
@@ -248,7 +248,7 @@ export default function Landing() {
                       <span className="material-symbols-outlined text-primary">bar_chart</span>
                     </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Nepal Tools Suite & Reports</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with specialized utilities: Nepal Tax Saver for Citizen Investment Trust (CIT) and Social Security Fund (SSF), debt payoff planning, and 1-click PDF exports.</p>
+                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with specialized utilities: Nepal Tax Saver for Citizen Investment Trust (CIT) and Social Security Fund (SSF), retirement planning, and 1-click PDF exports.</p>
                     <ul className="space-y-sm">
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
@@ -256,7 +256,7 @@ export default function Landing() {
                       </li>
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Purchase Affordability & Debt Payoff Planner</span>
+                        <span className="font-body-sm text-body-sm text-on-surface">Retirement Corpus &amp; SIP Planner (plus Loans &amp; Liabilities tracker)</span>
                       </li>
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>

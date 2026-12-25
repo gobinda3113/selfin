@@ -24,7 +24,13 @@ export function normalizeError(error) {
 }
 
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    if (typeof res.data === 'string' && res.data.includes('aes.js')) {
+      window.location.reload()
+      return new Promise(() => {})
+    }
+    return res
+  },
   (error) => {
     if (error.response?.status === 401 && !window.location.pathname.includes('login')) {
       window.dispatchEvent(new Event('selffin:unauthorized'))
