@@ -52,12 +52,10 @@ export default function Layout() {
     setMenuOpen(false)
     if (location.pathname === targetPath && !location.search) {
       e.preventDefault()
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    } else {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      })
     }
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
   }
 
   if (showOnboarding) {
