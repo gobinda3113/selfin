@@ -1,0 +1,64 @@
+name: Deploy to Alwaysdata
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy-alwaysdata
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install and build frontend
+        run: |
+          pnpm -C frontend install --frozen-lockfile
+          pnpm -C frontend build
+      - name: Assemble deploy folder
+        run: |
+          rm -rf deploy
+          mkdir -p deploy
+          cp -a frontend/dist/. deploy/
+          cp -a backend deploy/backend
+          rm -f deploy/backend/database.sql
+          find deploy/backend/uploads -type f ! -name '.htaccess' -delete
+          cat > deploy/.htaccess <<'HTACCESS'
+          DirectoryIndex index.html
+
+          <FilesMatch "^\.env">
+            Require all denied
+          </FilesMatch>
+
+          <IfModule mod_rewrite.c>
+            RewriteEngine On
+            RewriteRule ^api/(.*)$ backend/api/$1 [L,QSA]
+            RewriteCond %{REQUEST_FILENAME} !-f
+            RewriteCond %{REQUEST_FILENAME} !-d
+            RewriteRule ^ index.html [L]
+          </IfModule>
+          HTACCESS
+          test -f deploy/index.html
+          test ! -e deploy/.env
+          test ! -e deploy/backend/.env
+          test ! -e deploy/backend/database.sql
+      - name: Deploy to Alwaysdata by SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SELFIN }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H ssh-selfin.alwaysdata.net >> ~/.ssh/known_hosts
+          rsync -az --exclude '.env' --exclude 'backend/database.sql' --exclude 'backend/uploads/' deploy/ selfin@ssh-selfin.alwaysdata.net:~/www/
