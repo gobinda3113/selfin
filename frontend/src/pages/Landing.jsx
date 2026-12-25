@@ -127,8 +127,13 @@ export default function Landing() {
                     </svg>
                   </span>
                 </h1>
+                {/* Guidance copy preserved in comment for post-presentation restore:
                 <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-xl">
                   Track Cash &amp; Bank transactions in NPR, set smart category budgets with 80% &amp; 100% threshold alerts, and calculate Citizen Investment Trust (CIT) &amp; Social Security Fund (SSF) tax savings.
+                </p>
+                */}
+                <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-xl">
+                  Track Cash &amp; Bank transactions in NPR, set smart Bikram Sambat category budgets with 80% &amp; 100% threshold alerts, and analyze visual spending reports.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-md w-full sm:w-auto">
                   <Link to="/login" className="bg-primary text-on-primary px-2xl py-md rounded-xl font-headline-sm text-headline-sm shadow-md hover:shadow-xl hover:bg-on-primary-fixed-variant transition-all duration-300 flex items-center justify-center gap-2 group">
@@ -184,8 +189,11 @@ export default function Landing() {
                   <div className="bg-surface px-md py-xs rounded-full border border-outline-variant absolute top-0 md:top-0 -translate-y-1/2">
                     <span className="font-label-md text-label-md text-on-surface-variant">03</span>
                   </div>
-                  <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Optimize & Grow</h3>
+                  <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Analyze & Export</h3>
+                  {/* Original step 03 copy preserved for post-presentation restore:
                   <p className="font-body-md text-body-md text-on-surface-variant">Calculate Citizen Investment Trust (CIT) and Social Security Fund (SSF) tax deductions, plan for retirement, and export PDF statements.</p>
+                  */}
+                  <p className="font-body-md text-body-md text-on-surface-variant">Review income vs. expense breakdowns in Bikram Sambat, track category utilization, and export PDF statements.</p>
                 </div>
               </div>
             </div>
@@ -258,20 +266,24 @@ export default function Landing() {
                     <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mb-md shadow-sm">
                       <span className="material-symbols-outlined text-primary">bar_chart</span>
                     </div>
+                    {/* Original Guidance/Tax Tools block preserved in comment for post-presentation restore:
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Nepal Tools Suite & Reports</h3>
                     <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with specialized utilities: Nepal Tax Saver for Citizen Investment Trust (CIT) and Social Security Fund (SSF), retirement planning, and 1-click PDF exports.</p>
+                    */}
+                    <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Visual Analytics &amp; Reports</h3>
+                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with category spend breakdowns, Bikram Sambat period filtering, savings rate tracking, and 1-click PDF exports.</p>
                     <ul className="space-y-sm">
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Nepal Tax Saver (Citizen Investment Trust, Social Security Fund & Life Insurance under Act 2058)</span>
+                        <span className="font-body-sm text-body-sm text-on-surface">Interactive Income &amp; Expense Breakdown Charts</span>
                       </li>
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Retirement Corpus &amp; SIP Planner (plus Loans &amp; Liabilities tracker)</span>
+                        <span className="font-body-sm text-body-sm text-on-surface">Bikram Sambat (B.S.) Month, YTD &amp; Custom Date Filtering</span>
                       </li>
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">1-Click PDF & CSV statement exports</span>
+                        <span className="font-body-sm text-body-sm text-on-surface">1-Click PDF &amp; CSV statement exports</span>
                       </li>
                     </ul>
                   </div>
@@ -351,7 +363,7 @@ export default function Landing() {
             <div className="max-w-4xl mx-auto px-lg relative z-10 text-center">
               <h2 className="text-2xl sm:text-4xl md:text-display-lg font-bold text-inverse-on-surface mb-md">Ready for Financial Clarity?</h2>
               <p className="font-body-lg text-body-lg text-slate-300 mb-xl max-w-2xl mx-auto">
-                Join individuals and families across Nepal who use SelfFin to track cash flow, stay on budget, save taxes, and build wealth.
+                Join individuals and families across Nepal who use SelfFin to track cash flow, stay on budget, analyze spending, and build wealth.
               </p>
               <Link to="/login" className="inline-block bg-primary text-on-primary px-3xl py-lg rounded-xl font-headline-sm text-headline-sm shadow-xl hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 transform hover:-translate-y-1">
                 Create Your Free Account

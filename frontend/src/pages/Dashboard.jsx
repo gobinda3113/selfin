@@ -142,7 +142,12 @@ export default function Dashboard() {
               </div>
             </div>
 
+            {/* Original Guidance link kept commented for post-presentation restore (backup in /guidance-backup):
             <Link to="/dashboard/financial-guidance?tab=liabilities" className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
+              ...
+            </Link>
+            */}
+            <div className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md">
               <div className="flex justify-between items-start gap-2">
                 <span className="text-body-md text-on-surface-variant font-medium">Total Liabilities</span>
                 <LiabilityLockIcon className="w-10 h-10 shrink-0 -mt-1" />
@@ -151,12 +156,11 @@ export default function Dashboard() {
                 <div className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight leading-tight">
                   <span className="text-headline-sm text-on-surface-variant font-semibold">NPR</span> {(data.total_liabilities ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </div>
-                <div className="flex items-center gap-xs mt-xs text-body-sm text-primary font-medium">
-                  <span>Manage loans &amp; EMIs</span>
-                  <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+                <div className="flex items-center gap-xs mt-xs text-body-sm text-on-surface-variant">
+                  <span>Recorded debt balance</span>
                 </div>
               </div>
-            </Link>
+            </div>
           </div>
         </section>
 
