@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api } from '../lib/api'
 import { usePageTitle } from '../hooks/ui'
 import { useAuth } from '../context/AuthContext'
@@ -7,18 +7,13 @@ import { money, percent, todayISO } from '../lib/format'
 import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 import { Alert } from '../components/ui/Alert'
-import Modal from '../components/ui/Modal'
-import ConfirmDialog from '../components/ui/ConfirmDialog'
 import { CategoryIcon, Lightbulb3DIcon } from '../components/AppIcons'
 import {
-  getCategoryBenchmark,
   calculateSuggestedBudget,
   getSpendingAnalysis,
 } from '../lib/budgetRecommendations'
 
-const PRESET_AMOUNTS = [500, 1000, 2000, 5000]
-
-function BudgetCategoryCard({ item, effectiveIncome, bsMonthLabel, onEdit, onRevert }) {
+function BudgetCategoryCard({ item, effectiveIncome }) {
   const analysis = getSpendingAnalysis(item.spent, item.activeLimit, effectiveIncome, item.category_name)
   const over = item.isOver
   const warn = !over && item.spent >= item.activeLimit * 0.8
@@ -35,7 +30,7 @@ function BudgetCategoryCard({ item, effectiveIncome, bsMonthLabel, onEdit, onRev
     <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-5 border border-outline-variant/30 dark:border-slate-700/80 shadow-xs hover:shadow-md transition-all relative overflow-hidden flex flex-col gap-3.5 group">
       <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${barColor}`} />
 
-      {/* Top row: icon, title badges, and action buttons */}
+      {/* Header: icon and automatic target badge */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3.5 min-w-0">
           <div className="w-11 h-11 rounded-2xl bg-surface-container-low/70 dark:bg-slate-800/70 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
@@ -53,43 +48,15 @@ function BudgetCategoryCard({ item, effectiveIncome, bsMonthLabel, onEdit, onRev
                 <span className="material-symbols-outlined text-[13px]">adjust</span>
                 Target: {item.targetPercent}% of income
               </span>
-              {item.hasCustom ? (
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary dark:bg-emerald-500/20 dark:text-emerald-300 border border-primary/20 shrink-0">
-                  <span className="material-symbols-outlined text-[13px]">tune</span>
-                  Custom Limit
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-500/15 shrink-0">
-                  <span className="material-symbols-outlined text-[13px]">auto_mode</span>
-                  Auto ({item.targetPercent}%)
-                </span>
-              )}
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-500/15 shrink-0">
+                <span className="material-symbols-outlined text-[13px]">auto_mode</span>
+                Auto ({item.targetPercent}%)
+              </span>
             </div>
             <span className="text-xs text-on-surface-variant dark:text-slate-400 leading-relaxed mt-0.5">
               {item.benchmark.tip}
             </span>
           </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
-          {item.hasCustom && (
-            <button
-              type="button"
-              onClick={() => onRevert(item)}
-              title={`Revert to suggested guideline (${money(item.suggestedAmount)})`}
-              className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-xl text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-red-400 hover:bg-error/10 transition-colors cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-[15px]">restart_alt</span>
-              <span>Revert</span>
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => onEdit(item)}
-            className="inline-flex items-center gap-1 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer bg-surface-container-lowest dark:bg-slate-800 text-on-surface dark:text-slate-100 hover:border-primary hover:text-primary border border-outline-variant/40 dark:border-slate-600 shadow-xs"
-          >
-            <span>{item.hasCustom ? 'Edit Limit' : 'Customize'}</span>
-          </button>
         </div>
       </div>
 
@@ -102,7 +69,7 @@ function BudgetCategoryCard({ item, effectiveIncome, bsMonthLabel, onEdit, onRev
               {money(item.spent)}
             </span>
             <span className="text-xs text-on-surface-variant dark:text-slate-400">
-              of <strong className="font-mono-finance text-on-surface dark:text-slate-200">{money(item.activeLimit)}</strong> ({item.hasCustom ? 'Custom' : 'Suggested'})
+              of <strong className="font-mono-finance text-on-surface dark:text-slate-200">{money(item.activeLimit)}</strong> (Suggested)
             </span>
           </div>
 
@@ -146,199 +113,10 @@ function BudgetCategoryCard({ item, effectiveIncome, bsMonthLabel, onEdit, onRev
                 {analysis.spentPercentOfIncome}% of monthly income
               </span>
             )}
-            {item.hasCustom && (
-              <span className="text-primary dark:text-emerald-400 font-semibold">
-                Applies to {bsMonthLabel} only
-              </span>
-            )}
           </div>
         </div>
       </div>
     </div>
-  )
-}
-
-function BudgetLimitModal({
-  open,
-  onClose,
-  onSubmit,
-  saving,
-  form,
-  setForm,
-  categories,
-  budgetList,
-  effectiveIncome,
-  bsMonthLabel,
-  formError,
-  onCategorySelect,
-  onLimitTypeChange,
-}) {
-  const matchedCat = categories.find((c) => String(c.id) === String(form.category_id))
-  const activeCatName = form.category_name || matchedCat?.name || categories[0]?.name || ''
-  const activeBenchmark = getCategoryBenchmark(activeCatName)
-  const activeSuggested = calculateSuggestedBudget(activeCatName, effectiveIncome)
-  const activeBudget = budgetList.find((b) => String(b.category_id) === String(form.category_id))
-
-  const optionClass = (selected) =>
-    `group relative flex flex-col justify-between text-left p-3.5 rounded-2xl border transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-      selected
-        ? 'border-primary dark:border-emerald-500 bg-primary/[0.08] dark:bg-emerald-500/10 shadow-xs ring-2 ring-primary/20 dark:ring-emerald-500/20'
-        : 'border-outline-variant/40 dark:border-slate-700 bg-surface-container-low/60 dark:bg-slate-800/40 hover:border-outline-variant dark:hover:border-slate-600'
-    }`
-
-  return (
-    <Modal open={open} onClose={onClose} title="Customize Category Limit" maxWidth="max-w-lg">
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        {!form.isEditing && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="b-cat" className="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">
-              Expense Category
-            </label>
-            <select
-              id="b-cat"
-              value={form.category_id}
-              onChange={onCategorySelect}
-              className="w-full h-11 px-3.5 rounded-xl border border-outline-variant/50 dark:border-slate-600 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm font-semibold"
-            >
-              <option value="">Choose an expense category…</option>
-              {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </div>
-        )}
-
-        {form.category_id && (
-          <div className="p-3.5 rounded-2xl bg-surface-container-low/80 dark:bg-slate-800/80 border border-outline-variant/30 dark:border-slate-700 flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-surface-container-lowest dark:bg-slate-900/60 flex items-center justify-center shrink-0 shadow-xs">
-              <CategoryIcon name={activeCatName} className="w-10 h-10" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-bold text-base text-on-surface dark:text-slate-100 truncate">{activeCatName}</h3>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 border border-primary/20 shrink-0">
-                  Target: {activeBenchmark.targetPercent}% of income
-                </span>
-              </div>
-              <div className="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5">
-                {activeBudget
-                  ? <>Spent: <strong className="text-on-surface dark:text-slate-200 font-mono-finance">{money(activeBudget.spent)}</strong> • Active limit: <strong className="text-on-surface dark:text-slate-200 font-mono-finance">{money(activeBudget.activeLimit)}</strong></>
-                  : activeBenchmark.tip}
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div className="flex flex-col gap-2">
-          <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">
-            Choose Limit Option
-          </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button type="button" onClick={() => onLimitTypeChange('suggested')} disabled={!form.category_id} className={optionClass(form.limitType === 'suggested')}>
-              <div>
-                <div className="flex items-center justify-between gap-1 mb-1.5">
-                  <span className="font-bold text-xs flex items-center gap-1.5 text-on-surface dark:text-slate-200">
-                    <span className="material-symbols-outlined text-[17px] text-primary">auto_mode</span>
-                    Suggested Limit
-                  </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/15 text-primary">Auto {activeBenchmark.targetPercent}%</span>
-                </div>
-                <div className="text-lg font-mono-finance font-bold text-primary dark:text-emerald-400">
-                  {money(activeSuggested.suggestedAmount)}
-                </div>
-              </div>
-              <p className="text-[11px] text-on-surface-variant dark:text-slate-400 mt-2">Auto-adjusted each month from income.</p>
-            </button>
-
-            <button type="button" onClick={() => onLimitTypeChange('custom')} disabled={!form.category_id} className={optionClass(form.limitType === 'custom')}>
-              <div>
-                <div className="flex items-center justify-between gap-1 mb-1.5">
-                  <span className="font-bold text-xs flex items-center gap-1.5 text-on-surface dark:text-slate-200">
-                    <span className="material-symbols-outlined text-[17px] text-primary">tune</span>
-                    Custom Limit
-                  </span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-container-high dark:bg-slate-700 text-on-surface-variant dark:text-slate-300">Monthly</span>
-                </div>
-                <div className="text-lg font-mono-finance font-bold text-on-surface dark:text-slate-100">
-                  {form.limitType === 'custom' && form.amount ? money(parseFloat(form.amount) || 0) : 'Set Custom'}
-                </div>
-              </div>
-              <p className="text-[11px] text-on-surface-variant dark:text-slate-400 mt-2">Fixed ceiling for {bsMonthLabel}.</p>
-            </button>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between">
-            <label htmlFor="b-amt" className="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">
-              Monthly Spending Limit
-            </label>
-            <span className="text-[11px] font-medium text-on-surface-variant dark:text-slate-400">
-              {form.limitType === 'suggested' ? 'Locked to formula' : `For ${bsMonthLabel} only`}
-            </span>
-          </div>
-          <div className="relative flex items-center">
-            <span className="absolute left-4 font-bold text-sm text-on-surface-variant dark:text-slate-400 select-none">NPR</span>
-            <input
-              id="b-amt"
-              type="number"
-              min="1"
-              step="100"
-              disabled={form.limitType === 'suggested'}
-              placeholder="e.g. 5000"
-              value={form.amount}
-              onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))}
-              aria-invalid={!!formError}
-              className={`w-full h-12 pl-16 pr-4 rounded-xl border font-mono-finance text-base font-semibold outline-none ${
-                form.limitType === 'suggested'
-                  ? 'bg-surface-container-high/60 dark:bg-slate-900/60 border-outline-variant/30 text-primary dark:text-emerald-400 cursor-not-allowed'
-                  : 'bg-surface dark:bg-slate-900 border-outline-variant/50 dark:border-slate-600 text-on-surface dark:text-slate-100 focus:border-primary focus:ring-2 focus:ring-primary/20'
-              }`}
-            />
-          </div>
-
-          {form.limitType === 'suggested' ? (
-            <div className="flex items-center justify-between text-[11px] text-on-surface-variant dark:text-slate-400 pt-0.5">
-              <span>Updates automatically each month based on income.</span>
-              <button type="button" onClick={() => onLimitTypeChange('custom')} className="text-primary dark:text-emerald-400 font-semibold hover:underline cursor-pointer ml-2 shrink-0">
-                Edit custom limit
-              </button>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <span className="text-[11px] text-on-surface-variant dark:text-slate-400 font-medium">Quick presets:</span>
-              <button
-                type="button"
-                onClick={() => setForm((f) => ({ ...f, amount: String(activeSuggested.suggestedAmount) }))}
-                className="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-surface-container-high dark:bg-slate-800 hover:bg-primary/10 hover:text-primary border border-outline-variant/30 cursor-pointer"
-              >
-                Suggested ({money(activeSuggested.suggestedAmount)})
-              </button>
-              {PRESET_AMOUNTS.map((stepAmt) => (
-                <button
-                  key={stepAmt}
-                  type="button"
-                  onClick={() => setForm((f) => ({ ...f, amount: String(Math.max(0, (parseFloat(f.amount) || 0) + stepAmt)) }))}
-                  className="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-surface-container-high dark:bg-slate-800 hover:bg-primary/10 hover:text-primary border border-outline-variant/30 cursor-pointer"
-                >
-                  +{money(stepAmt)}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {formError && <Alert tone="danger">{formError}</Alert>}
-
-        <div className="flex items-center justify-end gap-3 mt-1 pt-4 border-t border-outline-variant/20 dark:border-slate-700/60">
-          <button type="button" onClick={onClose} disabled={saving} className="px-4 py-2.5 rounded-xl font-semibold text-xs text-on-surface-variant hover:bg-surface-container cursor-pointer disabled:opacity-50">
-            Cancel
-          </button>
-          <button type="submit" disabled={saving} className="btn-primary rounded-xl px-5 py-2.5 font-semibold text-xs shadow-sm flex items-center gap-1.5 disabled:opacity-50">
-            <span className="material-symbols-outlined text-[17px]">{form.limitType === 'suggested' ? 'auto_mode' : 'check'}</span>
-            {saving ? 'Saving…' : (form.limitType === 'suggested' ? 'Use Suggested Limit' : 'Save Custom Limit')}
-          </button>
-        </div>
-      </form>
-    </Modal>
   )
 }
 
@@ -350,24 +128,9 @@ export default function Budgets() {
   const bsRange = useMemo(() => getBsMonthRange(anchorDate), [anchorDate])
   const period = `${bsRange.bsYear}-${String(bsRange.bsMonth).padStart(2, '0')}`
   const [budgets, setBudgets] = useState(null)
-  const [categories, setCategories] = useState([])
   const [monthlyIncome, setMonthlyIncome] = useState(0)
   const [filterMode, setFilterMode] = useState('all')
-  const [modalOpen, setModalOpen] = useState(false)
-  const [form, setForm] = useState({ category_id: '', category_name: '', amount: '', limitType: 'suggested', isEditing: false, notes: '' })
-  const [formError, setFormError] = useState('')
   const [error, setError] = useState('')
-  const [revertingBudget, setRevertingBudget] = useState(null)
-  const [revertLoading, setRevertLoading] = useState(false)
-  const [savingBudget, setSavingBudget] = useState(false)
-  const saveBudgetRef = useRef(false)
-  const revertBusyRef = useRef(false)
-
-  const reloadCategories = useCallback(() => {
-    api.get('/categories.php')
-      .then((r) => setCategories(r.data.categories.filter((c) => c.type === 'expense')))
-      .catch(() => {})
-  }, [])
 
   const load = useCallback(() => {
     setBudgets(null)
@@ -384,26 +147,28 @@ export default function Budgets() {
   }, [period, bsRange, user?.fixed_income])
 
   useEffect(load, [load])
-  useEffect(() => { reloadCategories() }, [reloadCategories])
 
   const effectiveIncome = monthlyIncome > 0 ? monthlyIncome : (Number(user?.fixed_income) || 0)
 
   const budgetList = (budgets || []).map((b) => {
     const { suggestedAmount, targetPercent, benchmark } = calculateSuggestedBudget(b.category_name, effectiveIncome)
-    const hasCustom = b.has_custom_budget && b.custom_budget_amount !== null
-    const activeLimit = hasCustom ? b.custom_budget_amount : suggestedAmount
-    return { ...b, suggestedAmount, targetPercent, benchmark, hasCustom, activeLimit, isOver: b.spent > activeLimit }
+    return {
+      ...b,
+      suggestedAmount,
+      targetPercent,
+      benchmark,
+      activeLimit: suggestedAmount,
+      isOver: b.spent > suggestedAmount,
+    }
   })
 
   const totalBudget = budgetList.reduce((s, b) => s + b.activeLimit, 0)
   const totalSpent = budgetList.reduce((s, b) => s + b.spent, 0)
   const overCount = budgetList.filter((b) => b.isOver).length
-  const customCount = budgetList.filter((b) => b.hasCustom).length
   const spendingCount = budgetList.filter((b) => b.spent > 0).length
 
   const filteredBudgets = budgetList.filter((b) => {
     if (filterMode === 'spending') return b.spent > 0
-    if (filterMode === 'custom') return b.hasCustom
     if (filterMode === 'over') return b.isOver
     return true
   })
@@ -412,107 +177,9 @@ export default function Budgets() {
     setAnchorDate((d) => shiftBsMonth(d, delta))
   }
 
-  const openModal = (item = null) => {
-    setFormError('')
-    const target = item || budgetList[0] || categories[0]
-    const catId = target ? String(target.category_id || target.id) : ''
-    const catName = target ? (target.category_name || target.name) : ''
-    const { suggestedAmount } = calculateSuggestedBudget(catName, effectiveIncome)
-    const hasCustom = Boolean(item?.hasCustom)
-    setForm({
-      category_id: catId,
-      category_name: catName,
-      amount: hasCustom ? String(item.custom_budget_amount) : String(suggestedAmount),
-      limitType: hasCustom ? 'custom' : 'suggested',
-      isEditing: Boolean(item),
-      notes: item?.notes || '',
-    })
-    setModalOpen(true)
-  }
-
-  const handleCategorySelect = (e) => {
-    const catId = e.target.value
-    const cat = categories.find((c) => String(c.id) === String(catId)) || budgetList.find((b) => String(b.category_id) === String(catId))
-    const catName = cat ? (cat.name || cat.category_name) : ''
-    const { suggestedAmount } = calculateSuggestedBudget(catName, effectiveIncome)
-    setForm((prev) => ({
-      ...prev,
-      category_id: catId,
-      category_name: catName,
-      amount: prev.limitType === 'suggested' ? (catId ? String(suggestedAmount) : '') : prev.amount,
-    }))
-  }
-
-  const handleLimitTypeChange = (type) => {
-    const catName = form.category_name || (categories.find((c) => String(c.id) === String(form.category_id))?.name) || ''
-    const { suggestedAmount } = calculateSuggestedBudget(catName, effectiveIncome)
-    setForm((prev) => ({
-      ...prev,
-      limitType: type,
-      amount: type === 'suggested' ? (catName ? String(suggestedAmount) : '') : prev.amount,
-    }))
-  }
-
-  const saveBudget = async (e) => {
-    e.preventDefault()
-    if (saveBudgetRef.current) return
-    if (!form.category_id) return setFormError('Choose a category to set a budget.')
-    if (form.limitType === 'suggested') {
-      saveBudgetRef.current = true
-      setSavingBudget(true)
-      try {
-        await api.delete(`/budgets.php?category_id=${Number(form.category_id)}&period=${period}`)
-        setModalOpen(false)
-        load()
-      } catch (err) {
-        setFormError(err.message)
-      } finally {
-        saveBudgetRef.current = false
-        setSavingBudget(false)
-      }
-      return
-    }
-    const finalAmount = parseFloat(form.amount)
-    if (!Number.isFinite(finalAmount) || finalAmount <= 0) {
-      return setFormError('Enter a budget limit greater than zero.')
-    }
-    saveBudgetRef.current = true
-    setSavingBudget(true)
-    try {
-      await api.post('/budgets.php', { category_id: Number(form.category_id), amount: finalAmount, period, notes: form.notes || '' })
-      setModalOpen(false)
-      load()
-    } catch (err) {
-      setFormError(err.message)
-    } finally {
-      saveBudgetRef.current = false
-      setSavingBudget(false)
-    }
-  }
-
-  const confirmRevert = async () => {
-    if (!revertingBudget || revertBusyRef.current) return
-    revertBusyRef.current = true
-    setRevertLoading(true)
-    try {
-      const query = revertingBudget.id
-        ? `id=${revertingBudget.id}`
-        : `category_id=${revertingBudget.category_id}&period=${period}`
-      await api.delete(`/budgets.php?${query}`)
-      setRevertingBudget(null)
-      load()
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      revertBusyRef.current = false
-      setRevertLoading(false)
-    }
-  }
-
   const filterButtons = [
     { key: 'all', label: `All (${budgetList.length})` },
     { key: 'spending', label: `With Spending (${spendingCount})` },
-    { key: 'custom', label: `Custom Limits (${customCount})` },
     ...(overCount > 0 ? [{ key: 'over', label: `Over Limit (${overCount})`, danger: true }] : []),
   ]
 
@@ -522,167 +189,138 @@ export default function Budgets() {
         {error && <Alert tone="danger" title="Something went wrong">{error}</Alert>}
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
-            <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start flex flex-col gap-md">
-              <div className="bg-gradient-to-br from-[#059669] via-[#047857] to-[#065f46] text-white rounded-2xl p-6 shadow-lg flex flex-col gap-5">
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-sm font-semibold text-white/95">Total Monthly Budget</h2>
-                    {effectiveIncome > 0 && (
-                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-xs">
-                        {((totalBudget / effectiveIncome) * 100).toFixed(0)}% of Income
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-baseline gap-1.5 mt-1">
-                    <span className="text-sm font-medium text-white/80">NPR</span>
-                    <span className="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight">{totalBudget.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
-                  </div>
-                  {effectiveIncome > 0 && (
-                    <p className="text-xs text-white/80 mt-0.5">
-                      Monthly income baseline: <strong className="text-white">{money(effectiveIncome)}</strong>
-                    </p>
-                  )}
-                </div>
-                <div className="flex flex-col gap-4">
-                  <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
-                    <div className="h-full bg-white rounded-full transition-all duration-700" style={{ width: `${Math.min(totalBudget > 0 ? (totalSpent / totalBudget) * 100 : 0, 100)}%` }} />
-                  </div>
-                  <div className="grid grid-cols-2 divide-x divide-white/20">
-                    <div className="flex flex-col pr-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Total Spent</span>
-                      <span className="text-base sm:text-lg font-bold font-mono-finance mt-0.5">{money(totalSpent)}</span>
-                    </div>
-                    <div className="flex flex-col text-right pl-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-white/75">{totalSpent > totalBudget ? 'Overspent' : 'Remaining'}</span>
-                      <span className="text-base sm:text-lg font-bold font-mono-finance mt-0.5">{money(Math.abs(totalBudget - totalSpent))}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-5 border border-outline-variant/30 dark:border-slate-700/80 shadow-sm flex flex-col gap-3">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start flex flex-col gap-md">
+            <div className="bg-gradient-to-br from-[#059669] via-[#047857] to-[#065f46] text-white rounded-2xl p-6 shadow-lg flex flex-col gap-5">
+              <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Lightbulb3DIcon className="w-6 h-6 shrink-0" />
-                    <h3 className="font-bold text-base text-on-surface dark:text-slate-100">Budget Insight</h3>
-                  </div>
+                  <h2 className="text-sm font-semibold text-white/95">Total Monthly Budget</h2>
                   {effectiveIncome > 0 && (
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-500/15">
-                      Income: {money(effectiveIncome, { decimals: false })}
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-xs">
+                      {((totalBudget / effectiveIncome) * 100).toFixed(0)}% of Income
                     </span>
                   )}
                 </div>
-                {budgets === null ? <Spinner label="" /> : overCount > 0 ? (
-                  <div className="p-3 rounded-xl bg-error/10 border border-error/30 text-error text-xs font-semibold flex items-start gap-2">
-                    <span className="material-symbols-outlined text-[18px] shrink-0">error</span>
-                    <span>
-                      Expenditure Alert: {overCount} {overCount === 1 ? 'category has' : 'categories have'} exceeded the monthly budget limit.
-                    </span>
-                  </div>
-                ) : (
-                  <p className="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
-                    {totalBudget === 0
-                      ? `No budgets set for ${bsRange.monthName} ${bsRange.bsYear} yet.`
-                      : `You have used ${percent(totalSpent, totalBudget)}% of your combined budgets this month.`}
+                <div className="flex items-baseline gap-1.5 mt-1">
+                  <span className="text-sm font-medium text-white/80">NPR</span>
+                  <span className="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight">{totalBudget.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                </div>
+                {effectiveIncome > 0 && (
+                  <p className="text-xs text-white/80 mt-0.5">
+                    Monthly income baseline: <strong className="text-white">{money(effectiveIncome)}</strong>
                   </p>
                 )}
               </div>
+              <div className="flex flex-col gap-4">
+                <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                  <div className="h-full bg-white rounded-full transition-all duration-700" style={{ width: `${Math.min(totalBudget > 0 ? (totalSpent / totalBudget) * 100 : 0, 100)}%` }} />
+                </div>
+                <div className="grid grid-cols-2 divide-x divide-white/20">
+                  <div className="flex flex-col pr-3">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Total Spent</span>
+                    <span className="text-base sm:text-lg font-bold font-mono-finance mt-0.5">{money(totalSpent)}</span>
+                  </div>
+                  <div className="flex flex-col text-right pl-3">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-white/75">{totalSpent > totalBudget ? 'Overspent' : 'Remaining'}</span>
+                    <span className="text-base sm:text-lg font-bold font-mono-finance mt-0.5">{money(Math.abs(totalBudget - totalSpent))}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-              <div className="w-full flex items-center justify-between gap-2 bg-surface-container-lowest dark:bg-[#1e293b] border border-outline-variant/30 dark:border-slate-700/80 rounded-2xl px-2.5 py-2 shadow-sm">
-                <button aria-label="Previous month" onClick={() => changeMonth(-1)} className="p-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-slate-700 text-on-surface-variant flex items-center cursor-pointer">
-                  <span className="material-symbols-outlined text-[19px]">chevron_left</span>
-                </button>
-                <div className="flex items-center gap-2 px-2">
-                  <span className="material-symbols-outlined text-primary text-[19px]">calendar_month</span>
-                  <span className="font-semibold text-sm text-on-surface text-center" aria-live="polite">
-                    <span className="font-bold text-primary">{bsRange.monthName} {bsRange.bsYear}</span>
+            <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-5 border border-outline-variant/30 dark:border-slate-700/80 shadow-sm flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Lightbulb3DIcon className="w-6 h-6 shrink-0" />
+                  <h3 className="font-bold text-base text-on-surface dark:text-slate-100">Budget Insight</h3>
+                </div>
+                {effectiveIncome > 0 && (
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-500/15">
+                    Income: {money(effectiveIncome, { decimals: false })}
+                  </span>
+                )}
+              </div>
+              {budgets === null ? <Spinner label="" /> : overCount > 0 ? (
+                <div className="p-3 rounded-xl bg-error/10 border border-error/30 text-error text-xs font-semibold flex items-start gap-2">
+                  <span className="material-symbols-outlined text-[18px] shrink-0">error</span>
+                  <span>
+                    Expenditure Alert: {overCount} {overCount === 1 ? 'category has' : 'categories have'} exceeded the monthly budget limit.
                   </span>
                 </div>
-                <button aria-label="Next month" disabled={bsRange.endDate >= todayISO()} onClick={() => changeMonth(1)} className="p-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-slate-700 text-on-surface-variant flex items-center disabled:opacity-40 cursor-pointer">
-                  <span className="material-symbols-outlined text-[19px]">chevron_right</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-8 flex flex-col gap-lg">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
-                <div>
-                  <h3 className="font-headline-md text-on-surface font-bold tracking-tight">Category Breakdown</h3>
-                  <p className="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5">
-                    Suggested limits auto-calculate from your income. You can customize any category.
-                  </p>
-                </div>
-                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-container-lowest dark:bg-slate-800/90 border border-outline-variant/30 dark:border-slate-700 shadow-xs overflow-x-auto shrink-0">
-                  {filterButtons.map((btn) => (
-                    <button
-                      key={btn.key}
-                      type="button"
-                      onClick={() => setFilterMode(btn.key)}
-                      className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all shrink-0 cursor-pointer ${
-                        filterMode === btn.key
-                          ? (btn.danger ? 'bg-error text-white shadow-xs' : 'bg-primary text-white shadow-xs')
-                          : (btn.danger ? 'text-error hover:bg-error/10' : 'text-on-surface-variant hover:text-on-surface dark:hover:text-white')
-                      }`}
-                    >
-                      {btn.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {budgets === null ? (
-                <div className="p-xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl border border-outline-variant/30"><Spinner label="Loading budgets…" /></div>
-              ) : filteredBudgets.length === 0 ? (
-                <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-xl border border-outline-variant/30">
-                  <EmptyState
-                    icon="category"
-                    title={filterMode === 'custom' ? 'No custom limits set yet' : 'No categories found'}
-                    hint={filterMode === 'custom' ? 'All categories are using their automatic suggested limits.' : 'Try selecting All to view all categories.'}
-                  />
-                </div>
               ) : (
-                <div className="grid grid-cols-1 gap-md">
-                  {filteredBudgets.map((b) => (
-                    <BudgetCategoryCard
-                      key={b.category_id}
-                      item={b}
-                      effectiveIncome={effectiveIncome}
-                      bsMonthLabel={`${bsRange.monthName} ${bsRange.bsYear}`}
-                      onEdit={openModal}
-                      onRevert={setRevertingBudget}
-                    />
-                  ))}
-                </div>
+                <p className="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                  {totalBudget === 0
+                    ? `No budgets set for ${bsRange.monthName} ${bsRange.bsYear} yet.`
+                    : `You have used ${percent(totalSpent, totalBudget)}% of your combined budgets this month.`}
+                </p>
               )}
             </div>
-          </section>
+
+            <div className="w-full flex items-center justify-between gap-2 bg-surface-container-lowest dark:bg-[#1e293b] border border-outline-variant/30 dark:border-slate-700/80 rounded-2xl px-2.5 py-2 shadow-sm">
+              <button aria-label="Previous month" onClick={() => changeMonth(-1)} className="p-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-slate-700 text-on-surface-variant flex items-center cursor-pointer">
+                <span className="material-symbols-outlined text-[19px]">chevron_left</span>
+              </button>
+              <div className="flex items-center gap-2 px-2">
+                <span className="material-symbols-outlined text-primary text-[19px]">calendar_month</span>
+                <span className="font-semibold text-sm text-on-surface text-center" aria-live="polite">
+                  <span className="font-bold text-primary">{bsRange.monthName} {bsRange.bsYear}</span>
+                </span>
+              </div>
+              <button aria-label="Next month" disabled={bsRange.endDate >= todayISO()} onClick={() => changeMonth(1)} className="p-1.5 rounded-xl hover:bg-surface-container-high dark:hover:bg-slate-700 text-on-surface-variant flex items-center disabled:opacity-40 cursor-pointer">
+                <span className="material-symbols-outlined text-[19px]">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 flex flex-col gap-lg">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div>
+                <h3 className="font-headline-md text-on-surface font-bold tracking-tight">Category Breakdown</h3>
+                <p className="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5">
+                  Automatic budget limits auto-calculate from your monthly income across built-in categories.
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-container-lowest dark:bg-slate-800/90 border border-outline-variant/30 dark:border-slate-700 shadow-xs overflow-x-auto shrink-0">
+                {filterButtons.map((btn) => (
+                  <button
+                    key={btn.key}
+                    type="button"
+                    onClick={() => setFilterMode(btn.key)}
+                    className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all shrink-0 cursor-pointer ${
+                      filterMode === btn.key
+                        ? (btn.danger ? 'bg-error text-white shadow-xs' : 'bg-primary text-white shadow-xs')
+                        : (btn.danger ? 'text-error hover:bg-error/10' : 'text-on-surface-variant hover:text-on-surface dark:hover:text-white')
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {budgets === null ? (
+              <div className="p-xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl border border-outline-variant/30"><Spinner label="Loading budgets…" /></div>
+            ) : filteredBudgets.length === 0 ? (
+              <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-xl border border-outline-variant/30">
+                <EmptyState
+                  icon="category"
+                  title="No categories found"
+                  hint="Try selecting All to view all categories."
+                />
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-md">
+                {filteredBudgets.map((b) => (
+                  <BudgetCategoryCard
+                    key={b.category_id}
+                    item={b}
+                    effectiveIncome={effectiveIncome}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
       </div>
-
-      <BudgetLimitModal
-        open={modalOpen}
-        onClose={() => !savingBudget && setModalOpen(false)}
-        onSubmit={saveBudget}
-        saving={savingBudget}
-        form={form}
-        setForm={setForm}
-        categories={categories}
-        budgetList={budgetList}
-        effectiveIncome={effectiveIncome}
-        bsMonthLabel={`${bsRange.monthName} ${bsRange.bsYear}`}
-        formError={formError}
-        onCategorySelect={handleCategorySelect}
-        onLimitTypeChange={handleLimitTypeChange}
-      />
-
-      <ConfirmDialog
-        open={Boolean(revertingBudget)}
-        onClose={() => !revertLoading && setRevertingBudget(null)}
-        onConfirm={confirmRevert}
-        loading={revertLoading}
-        title="Revert to Suggested Limit?"
-        message={`Revert ${revertingBudget?.category_name} back to automatic suggested limit of ${money(revertingBudget?.suggestedAmount)} (${revertingBudget?.targetPercent}% of income)?`}
-        confirmText="Revert to Suggested"
-      />
     </div>
   )
 }

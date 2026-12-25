@@ -67,14 +67,14 @@ switch ($_SERVER['REQUEST_METHOD']) {
     $stmt->execute($execParams);
     $rows = array_map(function ($r) {
       return [
-        'id' => $r['budget_id'] !== null ? (int)$r['budget_id'] : null,
+        'id' => null,
         'category_id' => (int)$r['category_id'],
         'category_name' => $r['category_name'],
         'color' => $r['color'],
-        'custom_budget_amount' => $r['custom_budget_amount'] !== null ? (float)$r['custom_budget_amount'] : null,
-        'budget_amount' => $r['custom_budget_amount'] !== null ? (float)$r['custom_budget_amount'] : null,
-        'has_custom_budget' => ($r['custom_budget_amount'] !== null),
-        'notes' => $r['notes'] ?? '',
+        'custom_budget_amount' => null,
+        'budget_amount' => null,
+        'has_custom_budget' => false,
+        'notes' => '',
         'spent' => round((float)$r['spent'], 2),
       ];
     }, $stmt->fetchAll());
@@ -88,40 +88,6 @@ switch ($_SERVER['REQUEST_METHOD']) {
     ]);
 
   case 'POST':
-    $b = json_decode(file_get_contents('php://input'), true) ?? [];
-    $categoryId = (int)($b['category_id'] ?? 0);
-    $amount = is_numeric($b['amount'] ?? null) ? round((float)$b['amount'], 2) : -1;
-    $period = $b['period'] ?? '';
-    $notes = !empty($b['notes']) ? trim($b['notes']) : null;
-
-    if (!$categoryId || $amount <= 0 || !preg_match('/^\d{4}-\d{2}$/', $period)) {
-      json_out(['success' => false, 'message' => 'Valid category, positive amount and period required'], 422);
-    }
-    $check = $pdo->prepare('SELECT COUNT(*) FROM categories WHERE id = ? AND user_id = ?');
-    $check->execute([$categoryId, $uid]);
-    if (!$check->fetchColumn()) {
-      json_out(['success' => false, 'message' => 'Invalid category'], 422);
-    }
-    $stmt = $pdo->prepare(
-      'INSERT INTO budgets (user_id, category_id, amount, period, notes)
-       VALUES (?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE
-         amount = VALUES(amount),
-         notes = VALUES(notes)'
-    );
-    $stmt->execute([$uid, $categoryId, $amount, $period, $notes]);
-    json_out(['success' => true]);
-
   case 'DELETE':
-    $id = (int)($_GET['id'] ?? 0);
-    $categoryId = (int)($_GET['category_id'] ?? 0);
-    $period = $_GET['period'] ?? '';
-    if ($id > 0) {
-      $stmt = $pdo->prepare('DELETE FROM budgets WHERE id = ? AND user_id = ?');
-      $stmt->execute([$id, $uid]);
-    } else if ($categoryId > 0 && preg_match('/^\d{4}-\d{2}$/', $period)) {
-      $stmt = $pdo->prepare('DELETE FROM budgets WHERE category_id = ? AND user_id = ? AND period = ?');
-      $stmt->execute([$categoryId, $uid, $period]);
-    }
-    json_out(['success' => true]);
+    json_out(['success' => false, 'message' => 'Custom budget limits are disabled. Budgets use automatic recommended limits.'], 403);
 }
