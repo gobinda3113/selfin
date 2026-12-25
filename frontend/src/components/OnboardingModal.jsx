@@ -30,24 +30,6 @@ export default function OnboardingModal({ isOpen, onClose }) {
     return isNaN(parsed) ? 0 : parsed
   }
 
-  const handleSkip = async () => {
-    setSubmitting(true)
-    setError('')
-    try {
-      const res = await api.post('/onboarding.php', { action: 'skip' })
-      if (res.data?.user) {
-        setUser(res.data.user)
-      }
-      await refresh?.()
-      window.dispatchEvent(new CustomEvent('selffin:refresh_data'))
-      onClose?.()
-    } catch (err) {
-      setError(err.message || err.response?.data?.message || 'Could not complete setup.')
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
   const handleFinish = async () => {
     setSubmitting(true)
     setError('')
@@ -108,14 +90,6 @@ export default function OnboardingModal({ isOpen, onClose }) {
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={handleSkip}
-            disabled={submitting}
-            className="text-xs font-medium text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-slate-200 transition-colors underline py-1.5 px-2.5 shrink-0 cursor-pointer"
-          >
-            Skip for now
-          </button>
         </div>
         <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-2">
           <div className="grid grid-cols-3 gap-1.5">
