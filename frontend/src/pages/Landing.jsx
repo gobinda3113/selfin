@@ -362,44 +362,38 @@ export default function Landing() {
         </div>
       </main>
       
-      <footer className="w-full bg-surface-container-low py-2xl border-t border-outline-variant/20">
-        <div className="max-w-container-max mx-auto px-lg flex flex-col gap-lg">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
+      <footer className="w-full bg-surface-container-low py-lg border-t border-outline-variant/20">
+        <div className="max-w-container-max mx-auto px-lg flex flex-col md:flex-row justify-between items-center gap-md text-body-sm">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-sm sm:gap-md">
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Scroll to top"
-              className="flex items-center cursor-pointer focus:outline-none"
+              className="flex items-center cursor-pointer focus:outline-none shrink-0"
             >
-              <img alt="SelfFin logo" className="h-11 w-auto object-contain" src={theme === 'dark' ? logoDark : logo} />
+              <img alt="SelfFin logo" className="h-9 w-auto object-contain" src={theme === 'dark' ? logoDark : logo} />
             </button>
-
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-md sm:gap-xl text-body-sm">
-              <div className="flex flex-col gap-1">
-                <span className="font-label-md text-xs uppercase tracking-wider text-on-surface-variant font-bold">Support &amp; Contact</span>
-                <span className="flex items-center gap-1.5 text-on-surface font-medium select-all">
-                  <span className="material-symbols-outlined text-[17px] text-primary">mail</span>
-                  gobinda3113@gmail.com
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <span className="font-label-md text-xs uppercase tracking-wider text-on-surface-variant font-bold">Source</span>
-                <a
-                  href="https://github.com/gobinda3113/selfin"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-on-surface hover:text-primary font-medium transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[17px] text-primary">code</span>
-                  <span>GitHub</span>
-                </a>
-              </div>
-            </div>
+            <p className="text-on-surface-variant">© {new Date().getFullYear()} SelfFin. All rights reserved.</p>
           </div>
 
-          <div className="pt-md border-t border-outline-variant/20 flex items-center justify-between text-body-sm text-on-surface-variant">
-            <p>© {new Date().getFullYear()} SelfFin. All rights reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-md sm:gap-lg">
+            <a
+              href="mailto:gobinda3113@gmail.com"
+              className="flex items-center gap-1.5 text-on-surface hover:text-primary font-medium transition-colors"
+            >
+              <span className="material-symbols-outlined text-[17px] text-primary">mail</span>
+              <span>Support: gobinda3113@gmail.com</span>
+            </a>
+
+            <a
+              href="https://github.com/gobinda3113/selfin"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-on-surface hover:text-primary font-medium transition-colors"
+            >
+              <span className="material-symbols-outlined text-[17px] text-primary">code</span>
+              <span>GitHub</span>
+            </a>
           </div>
         </div>
       </footer>
