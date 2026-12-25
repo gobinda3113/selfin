@@ -363,38 +363,43 @@ export default function Landing() {
       </main>
       
       <footer className="w-full bg-surface-container-low py-2xl border-t border-outline-variant/20">
-        <div className="max-w-container-max mx-auto px-lg flex flex-col gap-xl">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-xl text-left">
-            <div className="flex flex-col gap-sm">
-              <img alt="SelfFin logo" className="h-10 w-auto object-contain self-start" src={theme === 'dark' ? logoDark : logo} />
-              <p className="text-body-sm text-on-surface-variant max-w-xs leading-relaxed">
-                Personal Finance Management System built for Nepal with NPR ledgers, smart budgeting, and Bikram Sambat tracking.
-              </p>
-            </div>
+        <div className="max-w-container-max mx-auto px-lg flex flex-col gap-lg">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Scroll to top"
+              className="flex items-center cursor-pointer focus:outline-none"
+            >
+              <img alt="SelfFin logo" className="h-11 w-auto object-contain" src={theme === 'dark' ? logoDark : logo} />
+            </button>
 
-            <div className="flex flex-col gap-sm">
-              <h4 className="font-headline-sm text-base font-bold text-on-surface">Highlights</h4>
-              <ul className="space-y-1.5 text-body-sm text-on-surface-variant">
-                <li>Cash &amp; Bank Ledger Tracking</li>
-                <li>Native Bikram Sambat (B.S.) Calendar</li>
-                <li>Income-Scaled Monthly Budgets</li>
-                <li>PDF &amp; CSV Financial Statements</li>
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-sm">
-              <h4 className="font-headline-sm text-base font-bold text-on-surface">Contact</h4>
-              <div className="flex items-center gap-2 text-body-sm font-medium text-on-surface">
-                <span className="material-symbols-outlined text-[18px] text-primary">mail</span>
-                <span className="select-all">support@selfin.com</span>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-md sm:gap-xl text-body-sm">
+              <div className="flex flex-col gap-1">
+                <span className="font-label-md text-xs uppercase tracking-wider text-on-surface-variant font-bold">Support &amp; Contact</span>
+                <span className="flex items-center gap-1.5 text-on-surface font-medium select-all">
+                  <span className="material-symbols-outlined text-[17px] text-primary">mail</span>
+                  gobinda3113@gmail.com
+                </span>
               </div>
-              <p className="text-xs text-on-surface-variant">General support &amp; inquiries</p>
+
+              <div className="flex flex-col gap-1">
+                <span className="font-label-md text-xs uppercase tracking-wider text-on-surface-variant font-bold">Source</span>
+                <a
+                  href="https://github.com/gobinda3113/selfin"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-on-surface hover:text-primary font-medium transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[17px] text-primary">code</span>
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="pt-lg border-t border-outline-variant/20 flex flex-col sm:flex-row justify-between items-center gap-sm text-body-sm text-on-surface-variant">
-            <p>© {new Date().getFullYear()} SelfFin. Personal Finance Management System for Nepal.</p>
-            <p className="text-xs">Nepal • NPR • Bikram Sambat (B.S.)</p>
+          <div className="pt-md border-t border-outline-variant/20 flex items-center justify-between text-body-sm text-on-surface-variant">
+            <p>© {new Date().getFullYear()} SelfFin. All rights reserved.</p>
           </div>
         </div>
       </footer>
