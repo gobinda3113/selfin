@@ -279,7 +279,7 @@ export default function Budgets() {
                   Automatic budget limits auto-calculate from your monthly income across built-in categories.
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-container-lowest dark:bg-slate-800/90 border border-outline-variant/30 dark:border-slate-700 shadow-xs overflow-x-auto shrink-0">
+              <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-surface-container-lowest dark:bg-slate-800/90 border border-outline-variant/30 dark:border-slate-700 shadow-xs w-full sm:w-auto shrink-0">
                 {filterButtons.map((btn) => (
                   <button
                     key={btn.key}

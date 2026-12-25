@@ -112,8 +112,8 @@ export default function TransactionModal({ onClose, onSaved, accounts, categorie
         </div>
       </header>
 
-      <main className="flex-1 w-full flex items-center justify-center p-4 sm:p-8">
-        <div className="w-full max-w-xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-3xl border border-outline-variant/30 dark:border-slate-700 shadow-xl p-6 sm:p-8">
+      <main className="flex-1 w-full flex items-start sm:items-center justify-center p-3 sm:p-8">
+        <div className="w-full max-w-xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl sm:rounded-3xl border border-outline-variant/30 dark:border-slate-700 shadow-xl p-4 sm:p-8">
           <form onSubmit={save} noValidate className="flex flex-col gap-4">
         <div role="radiogroup" aria-label="Transaction type" className="grid grid-cols-2 gap-1 rounded-xl bg-surface-container dark:bg-slate-900/60 p-1 border border-outline-variant/20 dark:border-slate-700/60">
           {['expense', 'income'].map((t) => (
@@ -224,9 +224,9 @@ export default function TransactionModal({ onClose, onSaved, accounts, categorie
 
         {error && <Alert tone="danger">{error}</Alert>}
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-outline-variant/20 dark:border-slate-700/60">
-          <button type="button" className="btn-ghost" onClick={onClose}>Cancel</button>
-          <button type="submit" className="btn-primary shadow-sm" disabled={saving}>
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-3 border-t border-outline-variant/20 dark:border-slate-700/60">
+          <button type="button" className="btn-ghost w-full sm:w-auto" onClick={onClose}>Cancel</button>
+          <button type="submit" className="btn-primary shadow-sm w-full sm:w-auto" disabled={saving}>
             {saving ? 'Saving…' : 'Save Transaction'}
           </button>
         </div>

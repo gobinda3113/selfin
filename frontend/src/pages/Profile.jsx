@@ -62,13 +62,13 @@ export default function Profile() {
               )}
             </div>
 
-            <div className="flex flex-col gap-1 items-center sm:items-start flex-1 min-w-0">
-              <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+            <div className="flex flex-col gap-1 items-center sm:items-start flex-1 min-w-0 max-w-full">
+              <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight break-words max-w-full">
                 {user?.name || 'User Profile'}
               </h1>
-              <p className="text-body-md text-on-surface-variant flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px]">mail</span>
-                <span>{user?.email}</span>
+              <p className="text-body-md text-on-surface-variant flex items-center justify-center sm:justify-start gap-1.5 max-w-full flex-wrap">
+                <span className="material-symbols-outlined text-[18px] shrink-0">mail</span>
+                <span className="break-all">{user?.email}</span>
               </p>
 
               <div className="flex flex-wrap items-center gap-2 mt-2 justify-center sm:justify-start">

@@ -331,7 +331,7 @@ export default function Dashboard() {
                 })}
 
                 <Link to="/dashboard/budgets" className="w-full py-2 px-4 rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container-low hover:text-primary hover:border-primary transition-all font-medium text-body-sm mt-xs text-center">
-                  Adjust Budgets
+                  View Budgets
                 </Link>
               </div>
             </section>

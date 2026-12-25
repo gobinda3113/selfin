@@ -440,8 +440,8 @@ export default function Reports({ embedded = false } = {}) {
               </div>
 
               {/* Data Table */}
-              <div className="lg:col-span-7 bg-surface-container-lowest rounded-xl p-lg shadow-sm flex flex-col gap-lg">
-                <div className="flex justify-between items-center">
+              <div className="lg:col-span-7 bg-surface-container-lowest rounded-xl p-4 sm:p-lg shadow-sm flex flex-col gap-lg">
+                <div className="flex flex-wrap justify-between items-center gap-2">
                   <h2 className="font-headline-sm text-on-surface m-0">
                     {isIncome ? 'Income Sources & Streams' : 'Top Spending Categories'}
                   </h2>

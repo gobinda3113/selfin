@@ -106,7 +106,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
       </div>
 
       {/* Full-Screen Centered Setup Container */}
-      <main className="flex-1 w-full flex items-center justify-center p-4 sm:p-8">
+      <main className="flex-1 w-full flex items-start sm:items-center justify-center p-4 sm:p-8">
         <div className="w-full max-w-2xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-3xl border border-outline-variant/30 dark:border-slate-700 shadow-xl overflow-hidden flex flex-col">
           {/* Setup Body / Steps */}
           <div className="p-6 sm:p-8 flex-1 flex flex-col gap-6">

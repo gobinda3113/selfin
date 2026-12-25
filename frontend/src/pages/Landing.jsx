@@ -131,7 +131,7 @@ export default function Landing() {
                   Track Cash &amp; Bank transactions in NPR, set smart Bikram Sambat category budgets with 80% &amp; 100% threshold alerts, and analyze visual spending reports.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-md w-full sm:w-auto">
-                  <Link to="/login" className="bg-primary text-on-primary px-2xl py-md rounded-xl font-headline-sm text-headline-sm shadow-md hover:shadow-xl hover:bg-on-primary-fixed-variant transition-all duration-300 flex items-center justify-center gap-2 group">
+                  <Link to="/login" className="bg-primary text-on-primary px-xl sm:px-2xl py-md rounded-xl font-headline-sm text-base sm:text-headline-sm shadow-md hover:shadow-xl hover:bg-on-primary-fixed-variant transition-all duration-300 flex items-center justify-center gap-2 group">
                     Get Started for Free
                     <span className="material-symbols-outlined transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
                   </Link>
@@ -149,7 +149,7 @@ export default function Landing() {
           </section>
 
           {/* How It Works Section */}
-          <section id="how-it-works" className="py-3xl bg-surface relative z-20">
+          <section id="how-it-works" className="py-2xl sm:py-3xl bg-surface relative z-20 scroll-mt-20">
             <div className="max-w-container-max mx-auto px-lg">
               <div className="text-center max-w-2xl mx-auto mb-2xl">
                 <h2 className="font-headline-lg text-headline-lg text-on-surface mb-sm">Frictionless Finance</h2>
@@ -192,7 +192,7 @@ export default function Landing() {
           </section>
 
           {/* Features Bento Grid */}
-          <section id="features" className="py-3xl bg-surface-container-lowest">
+          <section id="features" className="py-2xl sm:py-3xl bg-surface-container-lowest scroll-mt-20">
             <div className="max-w-container-max mx-auto px-lg">
               <div className="mb-2xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
                 <div className="max-w-2xl">
@@ -310,19 +310,19 @@ export default function Landing() {
               <p className="font-body-lg text-body-lg text-slate-300 mb-xl max-w-2xl mx-auto">
                 Join individuals and families across Nepal who use SelfFin to track cash flow, stay on budget, analyze spending, and build wealth.
               </p>
-              <Link to="/login" className="inline-block bg-primary text-on-primary px-3xl py-lg rounded-xl font-headline-sm text-headline-sm shadow-xl hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 transform hover:-translate-y-1">
+              <Link to="/login" className="inline-block w-full sm:w-auto bg-primary text-on-primary px-xl sm:px-3xl py-md sm:py-lg rounded-xl font-headline-sm text-base sm:text-headline-sm shadow-xl hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 transform hover:-translate-y-1">
                 Create Your Free Account
               </Link>
-              <p className="font-label-md text-label-md text-slate-300 mt-md uppercase tracking-wider">No bank credentials required • Free core features</p>
+              <p className="font-label-md text-label-md text-slate-300 mt-md uppercase tracking-wider">No bank credentials required • Free to use</p>
             </div>
           </section>
         </div>
       </main>
       
       <footer className="w-full bg-surface-container-low border-t border-outline-variant/25">
-        <div className="max-w-container-max mx-auto px-lg pt-2xl pb-lg">
-          <div className="flex flex-col md:flex-row justify-between items-start gap-xl pb-2xl">
-            <div className="flex flex-col gap-sm max-w-xs">
+        <div className="max-w-container-max mx-auto px-4 sm:px-lg pt-xl sm:pt-2xl pb-lg">
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-lg sm:gap-xl pb-lg sm:pb-2xl">
+            <div className="flex flex-col gap-sm max-w-xs w-full">
               <button
                 type="button"
                 onClick={scrollToTop}
@@ -336,14 +336,14 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-xl sm:gap-3xl">
-              <div className="flex flex-col gap-3">
+            <div className="flex flex-col sm:flex-row gap-lg sm:gap-3xl w-full sm:w-auto">
+              <div className="flex flex-col gap-2.5">
                 <h4 className="font-label-md text-xs uppercase tracking-widest text-on-surface font-bold">Support</h4>
-                <ul className="space-y-2 text-body-sm text-on-surface-variant">
+                <ul className="space-y-1 text-body-sm text-on-surface-variant">
                   <li>
                     <a
                       href="mailto:gobinda3113@gmail.com"
-                      className="hover:text-primary transition-colors"
+                      className="inline-flex items-center py-1 hover:text-primary transition-colors break-all"
                     >
                       gobinda3113@gmail.com
                     </a>
@@ -353,7 +353,7 @@ export default function Landing() {
                       href="https://github.com/gobinda3113/selfin"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-primary transition-colors"
+                      className="inline-flex items-center py-1 hover:text-primary transition-colors"
                     >
                       GitHub
                     </a>
@@ -363,7 +363,7 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="pt-lg border-t border-outline-variant/25 flex flex-col sm:flex-row justify-between items-center gap-sm text-xs text-on-surface-variant">
+          <div className="pt-lg border-t border-outline-variant/25 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-sm text-xs text-on-surface-variant">
             <span>Bikram Sambat (B.S.) • NPR Ledger</span>
             <p className="sm:text-right">© {new Date().getFullYear()} SelfFin. All rights reserved.</p>
           </div>

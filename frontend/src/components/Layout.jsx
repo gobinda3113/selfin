@@ -14,7 +14,7 @@ const NAV = [
 
 export default function Layout() {
   const { user, logout } = useAuth()
-  const { theme, toggleTheme } = usePreferences()
+  const { theme } = usePreferences()
   const navigate = useNavigate()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -102,19 +102,6 @@ export default function Layout() {
             ))}
           </nav>
           <div className="flex items-center gap-sm md:gap-md shrink-0">
-            {/* Dark / Light Mode Toggle */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="p-1.5 rounded-lg text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center"
-              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-              aria-label="Toggle theme"
-            >
-              <span className="material-symbols-outlined text-[20px] text-on-surface-variant hover:text-primary">
-                {theme === 'dark' ? 'light_mode' : 'dark_mode'}
-              </span>
-            </button>
-
             <button className="md:hidden p-2 rounded-lg hover:bg-surface-container-high" onClick={()=>setNavOpen(!navOpen)} aria-label="Menu">
               <span className="material-symbols-outlined">{navOpen ? 'close' : 'menu'}</span>
             </button>

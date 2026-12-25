@@ -223,8 +223,8 @@ export default function Transactions() {
         
         {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
-          <div>
-            <h1 className="font-display-lg text-on-surface mb-xs">
+          <div className="min-w-0">
+            <h1 className="text-3xl sm:text-4xl lg:text-display-lg font-bold text-on-surface mb-xs tracking-tight">
               {activeTab === 'reports' ? 'Transactions & Reports' : 'Transactions'}
             </h1>
             <p className="font-body-md text-on-surface-variant">
@@ -234,38 +234,38 @@ export default function Transactions() {
             </p>
           </div>
           {activeTab === 'ledger' && (
-            <div className="flex items-center gap-md flex-wrap">
+            <div className="flex items-center gap-2 sm:gap-md flex-wrap w-full md:w-auto">
               <input ref={importRef} type="file" accept=".csv" className="hidden" onChange={importCsv} />
               <button 
-                className="h-10 px-md flex items-center justify-center gap-sm bg-transparent font-label-md text-label-md text-on-surface hover:bg-surface-variant/50 transition-colors rounded disabled:opacity-50"
+                className="h-10 px-3 sm:px-md flex items-center justify-center gap-1.5 sm:gap-sm bg-transparent text-xs sm:text-label-md font-label-md text-on-surface hover:bg-surface-variant/50 transition-colors rounded disabled:opacity-50"
                 onClick={()=>importRef.current?.click()} 
                 disabled={importing}
               >
-                <span className="material-symbols-outlined text-[20px]">upload</span>
+                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">upload</span>
                 {importing ? 'IMPORTING…' : 'IMPORT CSV'}
               </button>
               <button 
-                className="h-10 px-md flex items-center justify-center gap-sm bg-transparent font-label-md text-label-md text-on-surface hover:bg-surface-variant/50 transition-colors rounded disabled:opacity-50"
+                className="h-10 px-3 sm:px-md flex items-center justify-center gap-1.5 sm:gap-sm bg-transparent text-xs sm:text-label-md font-label-md text-on-surface hover:bg-surface-variant/50 transition-colors rounded disabled:opacity-50"
                 onClick={exportCsv} 
                 disabled={filtered.length === 0}
               >
-                <span className="material-symbols-outlined text-[20px]">download</span>
+                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">download</span>
                 EXPORT CSV
               </button>
               <button 
-                className="h-10 px-md flex items-center justify-center gap-sm bg-transparent font-label-md text-label-md text-on-surface hover:bg-surface-variant/50 transition-colors rounded disabled:opacity-50"
+                className="h-10 px-3 sm:px-md flex items-center justify-center gap-1.5 sm:gap-sm bg-transparent text-xs sm:text-label-md font-label-md text-on-surface hover:bg-surface-variant/50 transition-colors rounded disabled:opacity-50"
                 onClick={exportPdf} 
                 disabled={filtered.length === 0}
                 title="Download PDF statement"
               >
-                <span className="material-symbols-outlined text-[20px] text-primary">picture_as_pdf</span>
+                <span className="material-symbols-outlined text-[18px] sm:text-[20px] text-primary">picture_as_pdf</span>
                 EXPORT PDF
               </button>
               <button 
-                className="h-10 px-lg flex items-center justify-center gap-sm bg-primary font-label-md text-label-md text-on-primary hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-colors shadow-sm rounded"
+                className="h-10 px-4 sm:px-lg flex items-center justify-center gap-1.5 sm:gap-sm bg-primary text-xs sm:text-label-md font-label-md text-on-primary hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-colors shadow-sm rounded w-full sm:w-auto"
                 onClick={() => setShowModal(true)}
               >
-                <span className="material-symbols-outlined text-[20px]">add</span>
+                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">add</span>
                 ADD TRANSACTION
               </button>
             </div>

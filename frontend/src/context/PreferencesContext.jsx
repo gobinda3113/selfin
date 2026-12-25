@@ -1,34 +1,18 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 
 const PreferencesContext = createContext({
   theme: 'light',
-  toggleTheme: () => {},
 })
 
 export function PreferencesProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('selffin_theme') || 'light'
-  })
-
   useEffect(() => {
     localStorage.removeItem('selffin_date_mode')
+    localStorage.removeItem('selffin_theme')
+    document.documentElement.classList.remove('dark')
   }, [])
 
-  useEffect(() => {
-    localStorage.setItem('selffin_theme', theme)
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
-  }, [theme])
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
-  }
-
   return (
-    <PreferencesContext.Provider value={{ theme, toggleTheme }}>
+    <PreferencesContext.Provider value={{ theme: 'light' }}>
       {children}
     </PreferencesContext.Provider>
   )
