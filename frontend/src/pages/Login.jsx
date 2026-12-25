@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { usePreferences } from '../context/PreferencesContext'
 import { usePageTitle } from '../hooks/ui'
@@ -13,7 +13,8 @@ export default function Login() {
   const { login, register, googleLogin } = useAuth()
   const { theme } = usePreferences()
   const navigate = useNavigate()
-  const [mode, setMode] = useState('login')
+  const [searchParams] = useSearchParams()
+  const [mode, setMode] = useState(() => (searchParams.get('mode') === 'register' ? 'register' : 'login'))
   usePageTitle(mode === 'login' ? 'Sign In' : 'Create Account')
   const [form, setForm] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState('')
@@ -249,39 +250,42 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface">
-      <header className="w-full z-10 py-md px-4 sm:px-lg flex justify-start items-center">
-        <Link to="/" className="flex items-center gap-xs font-label-md text-on-surface-variant hover:text-primary transition-colors bg-surface-container-low px-md py-sm rounded-full shadow-sm hover:shadow-md">
-          <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-          Back to Home
+    <div className="flex min-h-[100dvh] flex-col bg-surface">
+      <header className="w-full z-10 pt-2.5 pb-1 sm:pt-4 sm:pb-2 px-4 sm:px-lg flex justify-start items-center">
+        <Link
+          to="/"
+          aria-label="Back to Home"
+          title="Back to Home"
+          className="inline-flex items-center gap-xs text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors bg-surface-container-low p-2 sm:px-3.5 sm:py-1.5 rounded-full shadow-sm hover:shadow"
+        >
+          <span className="material-symbols-outlined text-[18px] sm:text-[16px]">arrow_back</span>
+          <span className="hidden sm:inline">Back to Home</span>
         </Link>
       </header>
 
-      <main id="main-content" className="flex flex-1 items-center justify-center p-md lg:p-gutter pb-xl bg-surface">
-        <div className="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-lg dark:border dark:border-slate-700/80 p-xl relative overflow-hidden flex flex-col gap-lg">
+      <main id="main-content" className="flex flex-1 items-center justify-center px-4 py-2 sm:py-3 bg-surface">
+        <div className="w-full max-w-[430px] bg-surface-container-lowest rounded-xl shadow-lg dark:border dark:border-slate-700/80 px-5 py-4 sm:px-7 sm:py-5 relative overflow-hidden flex flex-col gap-3">
           <div className="absolute -top-xl -right-xl w-3xl h-3xl bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
           <div className="absolute -bottom-xl -left-xl w-3xl h-3xl bg-inverse-primary/10 rounded-full blur-3xl pointer-events-none"></div>
           
-          <div className="flex flex-col items-center gap-sm mt-md relative z-10">
-            {isLogin ? (
-              <img alt="Self Fin Logo" className="w-20 h-20 object-contain mb-sm drop-shadow-sm" src={theme === 'dark' ? logoDark : logo} />
-            ) : (
-              <div className="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center mb-sm shadow-md">
-                <span className="material-symbols-outlined text-on-primary-container text-headline-lg">account_balance_wallet</span>
-              </div>
-            )}
-            <h1 className="font-headline-lg text-on-surface text-center tracking-tight">
+          <div className="flex flex-col items-center gap-1 relative z-10">
+            <img
+              alt="SelfFin Logo"
+              className="w-14 h-14 sm:w-16 sm:h-16 object-contain mb-0.5 drop-shadow-sm"
+              src={theme === 'dark' ? logoDark : logo}
+            />
+            <h1 className="text-[22px] sm:text-[26px] leading-tight font-semibold text-on-surface text-center tracking-tight">
               {isLogin ? 'Welcome Back' : 'Create Account'}
             </h1>
-            <p className="font-body-md text-on-surface-variant text-center">
+            <p className="text-[13px] sm:text-body-sm text-on-surface-variant text-center">
               {isLogin
                 ? 'Sign in to manage your financial world.'
-                : 'Join Self Fin and start tracking your wealth in NPR.'}
+                : 'Join SelfFin and track your wealth in NPR.'}
             </p>
           </div>
 
           {/* Real Google OAuth 2.0 Button */}
-          <div className="w-full flex flex-col items-center gap-2 mt-md relative z-10">
+          <div className="w-full flex flex-col items-center gap-1.5 relative z-10">
             {googleError && (
               <div className="w-full text-left">
                 <Alert tone="danger">{googleError}</Alert>
@@ -292,9 +296,9 @@ export default function Login() {
               type="button"
               disabled={googleBusy}
               onClick={triggerRealGoogleOAuth}
-              className="w-full flex items-center justify-center gap-3 py-3 px-4 bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 hover:border-outline rounded-lg text-on-surface font-headline-sm text-[15px] shadow-sm hover:shadow transition-all active:scale-[0.99] group cursor-pointer disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 hover:border-outline rounded-lg text-on-surface font-medium text-sm shadow-sm hover:shadow transition-all active:scale-[0.99] group cursor-pointer disabled:opacity-50"
             >
-              <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24">
+              <svg className="w-[18px] h-[18px] flex-shrink-0" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.36 7.33 24 12 24z"/>
                 <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.24C.45 8.15 0 9.92 0 12s.45 3.85 1.24 5.42l4.04-3.15z"/>
@@ -313,21 +317,21 @@ export default function Login() {
             <div ref={officialBtnRef} className="hidden" id="google-official-btn"></div>
           </div>
 
-          <div className="w-full flex items-center gap-md -my-1 opacity-60 relative z-10">
+          <div className="w-full flex items-center gap-3 opacity-60 relative z-10">
             <div className="h-[1px] flex-1 bg-outline-variant"></div>
             <span className="font-label-sm text-on-surface-variant uppercase tracking-wider text-[11px]">or with email</span>
             <div className="h-[1px] flex-1 bg-outline-variant"></div>
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="flex flex-col gap-md w-full relative z-10">
+          <form onSubmit={onSubmit} noValidate className="flex flex-col gap-2.5 w-full relative z-10">
             {!isLogin && (
-              <div className="flex flex-col gap-xs">
-                <label className="font-label-md text-on-surface uppercase tracking-widest ml-xs" htmlFor="name">Full Name</label>
+              <div className="flex flex-col gap-1">
+                <label className="text-[11px] leading-[14px] font-semibold text-on-surface uppercase tracking-wider ml-0.5" htmlFor="name">Full Name</label>
                 <div className="relative flex items-center group">
-                  <span className="material-symbols-outlined absolute left-md text-on-surface-variant/50 group-focus-within:text-primary transition-colors">person</span>
+                  <span className="material-symbols-outlined text-[18px] absolute left-3 text-on-surface-variant/50 group-focus-within:text-primary transition-colors">person</span>
                   <input
                     id="name"
-                    className="w-full bg-surface-container-low text-on-surface font-body-md py-md pl-2xl pr-md rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                    className="w-full bg-surface-container-low text-on-surface text-sm py-2.5 pl-10 pr-3 rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
                     autoComplete="name"
                     placeholder="e.g. Aarya Sharma"
                     value={form.name}
@@ -338,14 +342,14 @@ export default function Login() {
               </div>
             )}
 
-            <div className="flex flex-col gap-xs">
-              <label className="font-label-md text-on-surface uppercase tracking-widest ml-xs" htmlFor="email">Email Address</label>
+            <div className="flex flex-col gap-1">
+              <label className="text-[11px] leading-[14px] font-semibold text-on-surface uppercase tracking-wider ml-0.5" htmlFor="email">Email Address</label>
               <div className="relative flex items-center group">
-                <span className="material-symbols-outlined absolute left-md text-on-surface-variant/50 group-focus-within:text-primary transition-colors">mail</span>
+                <span className="material-symbols-outlined text-[18px] absolute left-3 text-on-surface-variant/50 group-focus-within:text-primary transition-colors">mail</span>
                 <input
                   id="email"
                   type="email"
-                  className="w-full bg-surface-container-low text-on-surface font-body-md py-md pl-2xl pr-md rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                  className="w-full bg-surface-container-low text-on-surface text-sm py-2.5 pl-10 pr-3 rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
                   autoComplete="email"
                   placeholder="you@example.com"
                   value={form.email}
@@ -355,14 +359,14 @@ export default function Login() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-xs">
-              <label className="font-label-md text-on-surface uppercase tracking-widest ml-xs" htmlFor="password">Password</label>
+            <div className="flex flex-col gap-1">
+              <label className="text-[11px] leading-[14px] font-semibold text-on-surface uppercase tracking-wider ml-0.5" htmlFor="password">Password</label>
               <div className="relative flex items-center group">
-                <span className="material-symbols-outlined absolute left-md text-on-surface-variant/50 group-focus-within:text-primary transition-colors">lock</span>
+                <span className="material-symbols-outlined text-[18px] absolute left-3 text-on-surface-variant/50 group-focus-within:text-primary transition-colors">lock</span>
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
-                  className="w-full bg-surface-container-low text-on-surface font-body-md py-md pl-2xl pr-md rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                  className="w-full bg-surface-container-low text-on-surface text-sm py-2.5 pl-10 pr-10 rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
                   autoComplete={isLogin ? 'current-password' : 'new-password'}
                   placeholder="••••••••"
                   value={form.password}
@@ -373,36 +377,36 @@ export default function Login() {
                 <button 
                   type="button" 
                   aria-label="Toggle password visibility" 
-                  className="absolute right-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none"
+                  className="absolute right-3 text-on-surface-variant hover:text-primary transition-colors focus:outline-none cursor-pointer"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  <span className="material-symbols-outlined text-[20px]">{showPassword ? 'visibility_off' : 'visibility'}</span>
+                  <span className="material-symbols-outlined text-[18px]">{showPassword ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
             </div>
 
             {error && (
-              <div id="form-error" className="mt-xs">
+              <div id="form-error">
                 <Alert tone="danger">{error}</Alert>
               </div>
             )}
 
             <button 
               type="submit" 
-              className="w-full bg-primary hover:bg-on-primary-container text-on-primary font-headline-sm py-md rounded-lg mt-md shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-sm group disabled:opacity-50 cursor-pointer" 
+              className="w-full bg-primary hover:bg-on-primary-container text-on-primary font-semibold text-sm py-2.5 rounded-lg mt-1 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-1.5 group disabled:opacity-50 cursor-pointer" 
               disabled={busy}
             >
               {busy ? 'Please wait…' : isLogin ? 'Sign In' : 'Create Account'}
-              {!busy && <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>}
+              {!busy && <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>}
             </button>
           </form>
 
-          <div className="text-center w-full relative z-10 mt-xs">
-            <p className="font-body-md text-on-surface-variant">
+          <div className="text-center w-full relative z-10">
+            <p className="text-sm text-on-surface-variant">
               {isLogin ? "Don't have an account? " : 'Already have an account? '}
               <button
                 type="button"
-                className="font-headline-sm text-[16px] text-primary hover:opacity-80 hover:underline transition-colors ml-xs cursor-pointer"
+                className="font-semibold text-sm text-primary hover:opacity-80 hover:underline transition-colors ml-xs cursor-pointer"
                 onClick={() => {
                   setMode(isLogin ? 'register' : 'login')
                   setError('')

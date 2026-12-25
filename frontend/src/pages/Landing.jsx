@@ -206,8 +206,8 @@ export default function Landing() {
                     <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mb-md shadow-sm">
                       <span className="material-symbols-outlined text-primary">edit_note</span>
                     </div>
-                    <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Multi-Account & B.S. Calendar</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant relative z-20">Track Cash and Bank accounts seamlessly with native Bikram Sambat (B.S.) calendar filtering.</p>
+                    <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Bikram Sambat (B.S.) Calendar</h3>
+                    <p className="font-body-md text-body-md text-on-surface-variant relative z-20">Track income, expenses, and monthly budgets natively with interactive Bikram Sambat (B.S.) calendar filtering.</p>
                   </div>
                   <div className="relative md:absolute md:right-0 md:bottom-0 w-full md:w-[55%] max-w-[400px] h-auto md:translate-x-8 md:translate-y-8 bg-surface rounded-2xl md:rounded-none md:rounded-tl-2xl shadow-xl border border-outline-variant/20 p-md flex flex-col gap-sm md:group-hover:translate-x-2 md:group-hover:translate-y-2 transition-transform duration-500 z-10">
                     <div className="flex justify-between items-center border-b border-outline-variant/30 pb-sm">
@@ -296,49 +296,6 @@ export default function Landing() {
                     <div className="absolute bottom-4 left-lg right-lg flex justify-between px-2 font-label-md text-label-md text-on-surface-variant text-[10px]">
                       <span>Bai</span><span>Jet</span><span className="text-primary font-bold">Asar</span><span>Shr</span><span>Bha</span>
                     </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Trust / Security Section */}
-          <section id="security" className="py-2xl bg-surface border-t border-outline-variant/10">
-            <div className="max-w-container-max mx-auto px-lg">
-              <div className="bg-surface-container rounded-3xl p-xl md:p-3xl flex flex-col md:flex-row items-center justify-between gap-xl relative overflow-hidden">
-                <svg className="absolute right-0 top-0 h-full w-1/2 text-on-surface-variant opacity-20" preserveAspectRatio="none" viewBox="0 0 100 100">
-                  <path d="M0,100 C20,50 80,50 100,0 L100,100 Z" fill="currentColor"></path>
-                </svg>
-                <div className="relative z-10 md:w-1/2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface shadow-sm mb-md border border-outline-variant/20">
-                    <span className="material-symbols-outlined text-primary text-[16px]">lock</span>
-                    <span className="font-label-md text-label-md text-on-surface-variant">Private &amp; Local-First</span>
-                  </div>
-                  <h2 className="font-headline-lg text-headline-lg text-on-surface mb-md">Your data is yours. Protected by design.</h2>
-                  <p className="font-body-md text-body-md text-on-surface-variant mb-0">
-                    Manual and CSV-based tracking means you never share banking passwords or SMS OTPs. Protected with PHP/MySQL prepared statements, strict user tenant isolation, and HTTP-only PHP session cookies.
-                  </p>
-                </div>
-                <div className="relative z-10 md:w-5/12 grid grid-cols-2 gap-md w-full">
-                  <div className="bg-surface p-md rounded-xl shadow-sm border border-outline-variant/10">
-                    <span className="material-symbols-outlined text-primary mb-2">shield</span>
-                    <h4 className="font-headline-sm text-headline-sm text-on-surface mb-1 text-[16px]">Data Isolation</h4>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant text-[12px]">Tenant-scoped DB queries</p>
-                  </div>
-                  <div className="bg-surface p-md rounded-xl shadow-sm border border-outline-variant/10">
-                    <span className="material-symbols-outlined text-primary mb-2">enhanced_encryption</span>
-                    <h4 className="font-headline-sm text-headline-sm text-on-surface mb-1 text-[16px]">Non-Custodial</h4>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant text-[12px]">Zero bank passwords stored</p>
-                  </div>
-                  <div className="bg-surface p-md rounded-xl shadow-sm border border-outline-variant/10">
-                    <span className="material-symbols-outlined text-primary mb-2">code</span>
-                    <h4 className="font-headline-sm text-headline-sm text-on-surface mb-1 text-[16px]">Sanitization</h4>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant text-[12px]">Strict parameterized queries</p>
-                  </div>
-                  <div className="bg-surface p-md rounded-xl shadow-sm border border-outline-variant/10">
-                    <span className="material-symbols-outlined text-primary mb-2">policy</span>
-                    <h4 className="font-headline-sm text-headline-sm text-on-surface mb-1 text-[16px]">Session Auth</h4>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant text-[12px]">Protected PHP login sessions</p>
                   </div>
                 </div>
               </div>
