@@ -47,15 +47,36 @@ export default function Layout() {
     navigate('/login')
   }
 
+  const smoothScrollToTop = () => {
+    const getY = () => window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
+    const startY = getY()
+    if (startY <= 0) {
+      window.scrollTo(0, 0)
+      return
+    }
+    const duration = Math.min(420, Math.max(180, startY * 0.45))
+    const startTime = performance.now()
+    const tick = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      const nextY = Math.round(startY * (1 - eased))
+      window.scrollTo(0, nextY)
+      if (progress < 1) {
+        requestAnimationFrame(tick)
+      }
+    }
+    requestAnimationFrame(tick)
+  }
+
   const handleNavClick = (targetPath) => (e) => {
     setNavOpen(false)
     setMenuOpen(false)
     if (location.pathname === targetPath && !location.search) {
       e.preventDefault()
+      smoothScrollToTop()
+    } else {
+      requestAnimationFrame(smoothScrollToTop)
     }
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    })
   }
 
   if (showOnboarding) {
