@@ -47,6 +47,17 @@ export default function Layout() {
     navigate('/login')
   }
 
+  const handleLogoClick = (e) => {
+    setNavOpen(false)
+    setMenuOpen(false)
+    if (location.pathname === '/dashboard') {
+      e.preventDefault()
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+  }
+
   if (showOnboarding) {
     return (
       <OnboardingModal
@@ -61,7 +72,12 @@ export default function Layout() {
       <style>{`@keyframes slideFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}} .page-enter{animation:slideFadeIn 0.32s cubic-bezier(0.16,1,0.3,1)}`}</style>
       <header className="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
         <div className="h-16 max-w-container-max mx-auto px-4 lg:px-lg flex items-center justify-between gap-4">
-          <Link to="/dashboard" className="flex items-center shrink-0">
+          <Link
+            to="/dashboard"
+            onClick={handleLogoClick}
+            aria-label="Go to Dashboard top"
+            className="flex items-center shrink-0 cursor-pointer focus:outline-none"
+          >
             <img alt="Self Fin Logo" className="h-10 sm:h-12 md:h-14 w-auto object-contain" src={theme === 'dark' ? logoDark : logo} />
           </Link>
           <nav className="hidden md:flex items-center justify-center gap-lg lg:gap-xl h-full min-w-0">
