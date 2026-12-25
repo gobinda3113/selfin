@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { usePreferences } from '../context/PreferencesContext'
+import { usePageTitle } from '../hooks/ui'
 import { Alert } from '../components/ui/Alert'
 import Modal from '../components/ui/Modal'
 import { api } from '../lib/api'
@@ -13,6 +14,7 @@ export default function Login() {
   const { theme } = usePreferences()
   const navigate = useNavigate()
   const [mode, setMode] = useState('login')
+  usePageTitle(mode === 'login' ? 'Sign In' : 'Create Account')
   const [form, setForm] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)

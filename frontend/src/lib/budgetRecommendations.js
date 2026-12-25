@@ -14,7 +14,7 @@ export const CATEGORY_BENCHMARKS = [
     tip: 'Recommended 18–25% of monthly income for rent/housing.',
   },
   {
-    pattern: /food|dining|restaurant|eat|lunch|dinner|breakfast|snack/i,
+    pattern: /food|dining|restaurant|\beat\b|lunch|dinner|breakfast|snack/i,
     name: 'Food & Dining',
     targetPercent: 10,
     minPercent: 8,
@@ -30,7 +30,7 @@ export const CATEGORY_BENCHMARKS = [
     tip: 'Recommended 8–12% for essential groceries and pantry supplies.',
   },
   {
-    pattern: /transport|car|bike|fuel|petrol|diesel|bus|taxi|commute|ride|travel/i,
+    pattern: /transport|\bcar\b|\bbike\b|fuel|petrol|diesel|\bbus\b|taxi|commute|ride|travel/i,
     name: 'Transportation',
     targetPercent: 7,
     minPercent: 5,
@@ -38,7 +38,7 @@ export const CATEGORY_BENCHMARKS = [
     tip: 'Recommended 5–10% for fuel, public transport, and vehicle maintenance.',
   },
   {
-    pattern: /bill|utilit|electric|water|internet|wifi|phone|recharge|gas/i,
+    pattern: /bill|utilit|electric|water|internet|wifi|phone|recharge|\bgas\b/i,
     name: 'Bills & Utilities',
     targetPercent: 7,
     minPercent: 5,
@@ -62,7 +62,7 @@ export const CATEGORY_BENCHMARKS = [
     tip: 'Recommended 5–10% for school/college tuition, books, and courses.',
   },
   {
-    pattern: /shop|cloth|fashion|wear|apparel|device|electron|purchase/i,
+    pattern: /shop|cloth|fashion|\bwear\b|apparel|device|electron|purchase/i,
     name: 'Shopping',
     targetPercent: 5,
     minPercent: 3,
@@ -70,7 +70,7 @@ export const CATEGORY_BENCHMARKS = [
     tip: 'Recommended 5–8% for clothing, lifestyle purchases, and electronics.',
   },
   {
-    pattern: /entertain|movie|cinema|game|hobby|outing|fun|subscript|party/i,
+    pattern: /entertain|movie|cinema|game|hobby|outing|\bfun\b|subscript|party/i,
     name: 'Entertainment',
     targetPercent: 4,
     minPercent: 3,
