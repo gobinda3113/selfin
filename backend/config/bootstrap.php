@@ -24,6 +24,21 @@ if (!function_exists('json_out')) {
   }
 }
 
+if (PHP_SAPI !== 'cli') {
+  set_exception_handler(function (Throwable $e): void {
+    error_log('[SelfFin] ' . $e->getMessage());
+    if (!headers_sent()) {
+      http_response_code(500);
+      header('Content-Type: application/json; charset=utf-8');
+    }
+    $msg = ($e instanceof PDOException)
+      ? 'Database connection or query failed. Check server .env and database tables.'
+      : 'Server error. Please try again.';
+    echo json_encode(['success' => false, 'message' => $msg]);
+    exit;
+  });
+}
+
 if (!function_exists('json_body')) {
   function json_body(): array {
     $raw = file_get_contents('php://input');
