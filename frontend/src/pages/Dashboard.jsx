@@ -164,9 +164,9 @@ export default function Dashboard() {
 
             <Link to="/dashboard/transactions?tab=reports" className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
               <div className="flex justify-between items-start gap-2">
-                <span className="text-body-md text-on-surface-variant font-medium">Net Savings This Month</span>
+                <span className="text-body-md text-on-surface-variant font-medium">Remaining Balance</span>
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 -mt-1">
-                  <span className="material-symbols-outlined text-[24px]">savings</span>
+                  <span className="material-symbols-outlined text-[24px]">account_balance_wallet</span>
                 </div>
               </div>
               <div>
