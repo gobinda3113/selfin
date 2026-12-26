@@ -226,35 +226,36 @@ export default function Landing() {
                   </div>
                 </article>
 
-                {/* Auto-Scaled Budgets Card (Progress Bars, No Donut Chart) */}
-                <article className="lg:col-span-5 bg-inverse-surface text-inverse-on-surface dark:bg-slate-900 dark:border dark:border-slate-800 rounded-2xl p-xl flex flex-col justify-between gap-lg shadow-xs">
-                  <div className="flex flex-col gap-sm">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 text-inverse-primary border border-white/10">
-                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+                {/* Auto-Scaled Budgets Card (Emerald Add-Transaction Theme, Progress Bars, No Donut Chart) */}
+                <article className="lg:col-span-5 bg-gradient-to-br from-[#006c49] via-[#047857] to-[#065f46] text-white rounded-2xl p-xl flex flex-col justify-between gap-lg shadow-md relative overflow-hidden">
+                  <div className="absolute -right-8 -bottom-8 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+                  <div className="relative z-10 flex flex-col gap-sm">
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm text-white">
+                      <span className="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
                     </span>
                     <h3 className="font-headline-md text-headline-md text-white">Auto-Scaled Budgets</h3>
-                    <p className="font-body-md text-body-md text-slate-300">
+                    <p className="font-body-md text-body-md text-white/85 leading-relaxed">
                       Monthly category limits scale with your income and show remaining headroom in clean NPR figures.
                     </p>
                   </div>
 
-                  <div className="bg-black/20 dark:bg-slate-950/60 border border-white/10 rounded-xl p-md flex flex-col gap-md">
+                  <div className="relative z-10 bg-black/15 backdrop-blur-xs border border-white/15 rounded-xl p-md flex flex-col gap-md">
                     <div className="flex flex-col gap-xs">
                       <div className="flex items-center justify-between text-xs sm:text-sm">
                         <span className="font-medium text-white">Groceries</span>
-                        <span className="font-mono-finance text-xs text-[#34d399] tabular-nums">Rs. 12,000 / 15,000</span>
+                        <span className="font-mono-finance text-xs text-white/95 tabular-nums">Rs. 12,000 / 15,000</span>
                       </div>
-                      <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
-                        <div className="h-full w-4/5 bg-[#34d399] rounded-full"></div>
+                      <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                        <div className="h-full w-4/5 bg-white rounded-full"></div>
                       </div>
                     </div>
                     <div className="flex flex-col gap-xs">
                       <div className="flex items-center justify-between text-xs sm:text-sm">
                         <span className="font-medium text-white">Utilities</span>
-                        <span className="font-mono-finance text-xs text-slate-300 tabular-nums">Rs. 4,200 / 6,000</span>
+                        <span className="font-mono-finance text-xs text-white/85 tabular-nums">Rs. 4,200 / 6,000</span>
                       </div>
-                      <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
-                        <div className="h-full w-2/3 bg-primary-container rounded-full"></div>
+                      <div className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                        <div className="h-full w-2/3 bg-[#6ffbce] rounded-full"></div>
                       </div>
                     </div>
                   </div>
