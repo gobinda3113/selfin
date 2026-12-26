@@ -64,10 +64,15 @@ export default function Login() {
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#10b981]/20 blur-[110px] pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#4edea3]/15 blur-[130px] pointer-events-none" />
 
-        {/* Top-Left Brand Logo */}
+        {/* Top-Left Back to Home */}
         <div className="relative z-10 flex items-center justify-between">
-          <Link to="/" aria-label="SelfFin Home" className="inline-flex items-center focus:outline-none">
-            <img alt="SelfFin Logo" src={logoDark} className="h-11 w-auto object-contain" />
+          <Link
+            to="/"
+            aria-label="Back to Home"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold backdrop-blur-sm transition-colors focus:outline-none"
+          >
+            <span className="material-symbols-outlined text-[16px]">arrow_back</span>
+            <span>Back to Home</span>
           </Link>
         </div>
 
@@ -85,7 +90,15 @@ export default function Login() {
       </aside>
 
       {/* Right Clean Auth Form Column */}
-      <main id="main-content" className="flex flex-col items-center justify-center px-6 py-6 sm:px-10 bg-surface dark:bg-slate-950 overflow-y-auto lg:overflow-hidden">
+      <main id="main-content" className="flex flex-col items-center justify-center px-6 py-6 sm:px-10 bg-surface dark:bg-slate-950 overflow-y-auto lg:overflow-hidden relative">
+        <Link
+          to="/"
+          aria-label="Back to Home"
+          className="lg:hidden self-start mb-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-outline-variant/40 bg-surface-container-lowest/80 text-xs font-semibold text-on-surface hover:text-primary transition-colors"
+        >
+          <span className="material-symbols-outlined text-[15px]">arrow_back</span>
+          <span>Back to Home</span>
+        </Link>
         <div className="w-full max-w-[390px] flex flex-col gap-3.5 relative">
           {/* Mobile-only Brand Logo */}
           <div className="lg:hidden flex justify-center mb-1">
@@ -202,14 +215,6 @@ export default function Login() {
                 {isLogin ? 'Register now' : 'Login'}
               </button>
             </p>
-            <Link
-              to="/"
-              aria-label="Back to Home"
-              className="inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant hover:text-primary transition-colors"
-            >
-              <span className="material-symbols-outlined text-[15px]">arrow_back</span>
-              <span>Back to Home</span>
-            </Link>
           </div>
         </div>
       </main>
