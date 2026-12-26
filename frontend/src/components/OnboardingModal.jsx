@@ -110,41 +110,8 @@ export default function OnboardingModal({ isOpen, onClose }) {
 
   return (
     <div className="min-h-screen w-full bg-surface dark:bg-slate-950 flex flex-col animate-[fadeIn_0.2s_ease]">
-      {/* Minimal Setup Top Bar (no site navigation) */}
-      <div className="w-full border-b border-outline-variant/20 dark:border-slate-800 bg-surface-container-lowest/80 dark:bg-slate-900/80 backdrop-blur-md">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-sm shrink-0">
-              {step}/3
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-base sm:text-lg font-bold text-on-surface dark:text-slate-100 truncate">
-                {step === 1 && 'Welcome & Current Capital'}
-                {step === 2 && 'Monthly Income Setup'}
-                {step === 3 && 'Living Expenses & Review'}
-              </h2>
-              <p className="text-xs text-on-surface-variant dark:text-slate-400 truncate">
-                Personalize your financial tracking in under a minute
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-2">
-          <div className="grid grid-cols-3 gap-1.5">
-            {[1, 2, 3].map((s) => (
-              <div
-                key={s}
-                className={`h-1 rounded-full transition-colors ${
-                  s <= step ? 'bg-primary' : 'bg-outline-variant/30 dark:bg-slate-700'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Full-Screen Centered Setup Container */}
-      <main className="flex-1 w-full flex items-start sm:items-center justify-center p-4 sm:p-8">
+      <main className="flex-1 w-full flex items-center justify-center p-4 sm:p-8">
         <div className="w-full max-w-2xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-3xl border border-outline-variant/30 dark:border-slate-700 shadow-xl overflow-hidden flex flex-col">
           {/* Setup Body / Steps */}
           <div className="p-6 sm:p-8 flex-1 flex flex-col gap-6">
