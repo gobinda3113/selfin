@@ -159,6 +159,7 @@ export default function Reports({ embedded = false } = {}) {
   const activePie = isIncome ? stats.incomePie : stats.pie
   const activeTotal = isIncome ? stats.totalIncome : stats.totalExpense
   const activeColors = isIncome ? INCOME_COLORS : EXPENSE_COLORS
+  const hasExportableData = Boolean(txns && (txns.length > 0 || stats.autoSalary > 0))
 
   const content = (
     <div className="flex flex-col gap-2xl">

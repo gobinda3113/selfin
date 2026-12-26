@@ -9,6 +9,7 @@ import { readUserCache, writeUserCache } from '../lib/cache'
 import { EmptyState } from '../components/ui/EmptyState'
 import { Alert } from '../components/ui/Alert'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
+import { CategoryIcon } from '../components/AppIcons'
 import TransactionModal from '../components/TransactionModal'
 import BsDateInput from '../components/BsDateInput'
 import Reports from './Reports'
@@ -553,33 +554,67 @@ export default function Transactions() {
         onConfirm={confirmDelete}
         loading={deleteLoading}
         title="Delete Transaction?"
-        message="Are you sure you want to permanently delete this transaction? This will update your balances and cannot be undone."
+        message="This permanently removes the entry and updates your account balance."
         confirmText="Delete Transaction"
       >
         {deletingTxn && (
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex flex-col min-w-0">
-              <span className="font-semibold text-on-surface dark:text-slate-100 truncate">
-                {deletingTxn.description || 'No description'}
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shrink-0 shadow-2xs">
+                  <CategoryIcon
+                    name={deletingTxn.category_name || (deletingTxn.type === 'income' ? 'Salary' : 'Other')}
+                    type={deletingTxn.type}
+                    className="w-7 h-7"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+                    {deletingTxn.description?.trim() || deletingTxn.category_name || (deletingTxn.type === 'income' ? 'Income Entry' : 'Expense Entry')}
+                  </p>
+                  <span className="inline-block text-[11px] font-medium text-slate-500 dark:text-slate-400 capitalize">
+                    {deletingTxn.type === 'income' ? 'Income' : 'Expense'} transaction
+                  </span>
+                </div>
+              </div>
+
+              <span
+                className={`px-2.5 py-1 rounded-lg font-mono-finance font-bold text-sm whitespace-nowrap shrink-0 ${
+                  deletingTxn.type === 'expense'
+                    ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                    : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                }`}
+              >
+                {deletingTxn.type === 'expense' ? '-' : '+'} {money(deletingTxn.amount)}
               </span>
-              <div className="flex items-center gap-2 text-[12px] text-on-surface-variant dark:text-slate-400 mt-0.5">
-                <span>{deletingTxn.category_name || 'Uncategorized'}</span>
-                <span>•</span>
-                <span>{deletingTxn.account_name || 'Account'}</span>
-                <span>•</span>
-                <span>{formatDate(deletingTxn.transaction_date)}</span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-200/75 dark:border-slate-700/75 text-xs">
+              <div className="min-w-0">
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  Category
+                </span>
+                <span className="block font-medium text-slate-700 dark:text-slate-200 truncate mt-0.5">
+                  {deletingTxn.category_name || 'General'}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  Account
+                </span>
+                <span className="block font-medium text-slate-700 dark:text-slate-200 truncate mt-0.5">
+                  {deletingTxn.account_name || 'Cash Wallet'}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  Date (BS)
+                </span>
+                <span className="block font-medium text-slate-700 dark:text-slate-200 truncate mt-0.5">
+                  {formatDate(deletingTxn.transaction_date)}
+                </span>
               </div>
             </div>
-            <span
-              className={`font-mono-finance font-bold text-base whitespace-nowrap ${
-                deletingTxn.type === 'expense'
-                  ? 'text-error dark:text-red-400'
-                  : 'text-primary dark:text-emerald-400'
-              }`}
-            >
-              {deletingTxn.type === 'expense' ? '-' : '+'}
-              {money(deletingTxn.amount)}
-            </span>
           </div>
         )}
       </ConfirmDialog>
