@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+        <linearGradient id="slate" x1="9" y1="16" x2="39" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#a78bfa" />
+          <stop offset="55%" stop-color="#7c3aed" />
+          <stop offset="100%" stop-color="#4c1d95" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="24" cy="41.8" rx="14" ry="2.4" fill="#4c1d95" fill-opacity="0.16" />
+      <rect x="9" y="19" width="30" height="20" rx="3.5" fill="url(#slate)" />
+      <!-- Tilted clapper bar -->
+      <g transform="rotate(-11 10 17)">
+        <rect x="8.5" y="12.5" width="30" height="6.2" rx="2" fill="#1e293b" />
+        <path d="M14 12.5l3 6.2M22 12.5l3 6.2M30 12.5l3 6.2" stroke="#ede9fe" stroke-width="2.4" />
+      </g>
+      <!-- Play triangle -->
+      <path d="M21 24.5l9 4.7-9 4.7v-9.4z" fill="#f5f3ff" />
+</svg>

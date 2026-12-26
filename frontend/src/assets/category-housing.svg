@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+        <linearGradient id="roof" x1="8" y1="8" x2="40" y2="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#10b981" />
+          <stop offset="100%" stop-color="#065f46" />
+        </linearGradient>
+        <linearGradient id="wall" x1="12" y1="20" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ecfdf5" />
+          <stop offset="100%" stop-color="#a7f3d0" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="24" cy="41.8" rx="14.5" ry="2.4" fill="#064e3b" fill-opacity="0.15" />
+      <rect x="11.5" y="21" width="25" height="19" rx="3.5" fill="url(#wall)" />
+      <path d="M7 22.5L24 8.5l17 14a1.8 1.8 0 0 1-1.2 3.2H8.2A1.8 1.8 0 0 1 7 22.5z" fill="url(#roof)" />
+      <rect x="20" y="28.5" width="8" height="11.5" rx="2.5" fill="#f59e0b" />
+      <circle cx="25.6" cy="34.5" r="1" fill="#fef3c7" />
+      <rect x="14.5" y="28.5" width="3.8" height="4.2" rx="1" fill="#059669" fill-opacity="0.55" />
+      <rect x="29.7" y="28.5" width="3.8" height="4.2" rx="1" fill="#059669" fill-opacity="0.55" />
+</svg>

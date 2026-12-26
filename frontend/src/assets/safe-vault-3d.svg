@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+        <linearGradient id="body" x1="6" y1="8" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#34d399" />
+          <stop offset="55%" stop-color="#059669" />
+          <stop offset="100%" stop-color="#047857" />
+        </linearGradient>
+        <linearGradient id="side" x1="34" y1="10" x2="43" y2="38" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#047857" />
+          <stop offset="100%" stop-color="#064e3b" />
+        </linearGradient>
+        <linearGradient id="door" x1="10" y1="12" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#10b981" />
+          <stop offset="100%" stop-color="#047857" />
+        </linearGradient>
+        <linearGradient id="gold" x1="16" y1="17" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde68a" />
+          <stop offset="50%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#b45309" />
+        </linearGradient>
+        <radialGradient id="shine" cx="30%" cy="20%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- Ground shadow -->
+      <ellipse cx="24" cy="42.5" rx="15" ry="2.8" fill="#064e3b" fill-opacity="0.18" />
+      <!-- Feet -->
+      <rect x="10" y="38.5" width="5.5" height="4" rx="1.8" fill="#064e3b" />
+      <rect x="30" y="38.5" width="5.5" height="4" rx="1.8" fill="#064e3b" />
+      <!-- 3D Side depth -->
+      <path d="M33 9.5h4.5a4.5 4.5 0 0 1 4.5 4.5v20.5a4.5 4.5 0 0 1-4.5 4.5H33V9.5z" fill="url(#side)" />
+      <!-- Front box -->
+      <rect x="6" y="9" width="30" height="30" rx="6" fill="url(#body)" />
+      <rect x="6" y="9" width="30" height="30" rx="6" fill="url(#shine)" />
+      <!-- Inner recessed door -->
+      <rect x="10" y="13" width="22" height="22" rx="3.5" fill="url(#door)" stroke="#a7f3d0" stroke-opacity="0.45" stroke-width="1" />
+      <!-- Hinges -->
+      <rect x="8.8" y="16.5" width="2.8" height="4.5" rx="1.2" fill="#d97706" />
+      <rect x="8.8" y="27" width="2.8" height="4.5" rx="1.2" fill="#d97706" />
+      <!-- Gold dial -->
+      <circle cx="22.5" cy="24" r="6.5" fill="#065f46" fill-opacity="0.35" />
+      <circle cx="22" cy="23.5" r="6.2" fill="url(#gold)" />
+      <circle cx="22" cy="23.5" r="3.6" fill="#fef3c7" fill-opacity="0.35" stroke="#92400e" stroke-opacity="0.35" stroke-width="0.8" />
+      <!-- Dial spokes -->
+      <path d="M22 18.8v2.2M22 26v2.2M17.3 23.5h2.2M24.5 23.5h2.2" stroke="#78350f" stroke-width="1.2" stroke-linecap="round" />
+      <circle cx="22" cy="23.5" r="1.6" fill="#92400e" />
+      <!-- Top specular highlight -->
+      <path d="M11 11.2h18" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+</svg>
