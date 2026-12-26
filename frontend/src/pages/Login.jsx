@@ -333,7 +333,7 @@ export default function Login() {
                     id="name"
                     className="w-full bg-surface-container-low text-on-surface text-sm py-2.5 pl-10 pr-3 rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
                     autoComplete="name"
-                    placeholder="e.g. Aarya Sharma"
+                    placeholder="e.g. Gobinda Adhikari"
                     value={form.name}
                     onChange={set('name')}
                     aria-invalid={!!error && !isLogin}

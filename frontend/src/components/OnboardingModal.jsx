@@ -283,7 +283,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
                       Yes, I have a fixed monthly salary
                     </p>
                     <p className="text-body-sm text-on-surface-variant dark:text-slate-400 mt-0.5">
-                      Enter your net take-home salary. It will auto-reflect in your monthly balance.
+                      Enter your net after-tax (excluding tax) salary. It will auto-reflect in your monthly balance.
                     </p>
                   </div>
                 </button>
@@ -326,7 +326,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
                   <div className="flex flex-col gap-1.5">
                     <label className="text-label-md font-semibold text-on-surface dark:text-slate-200 flex items-center gap-2">
                       <span className="material-symbols-outlined text-[18px] text-primary">payments</span>
-                      <span>Monthly Salary (Take-Home) *</span>
+                      <span>Monthly Salary (Take-Home / Excluding Tax) *</span>
                     </label>
                     <div className="relative flex items-center">
                       <span className="absolute left-4 font-bold text-sm text-on-surface-variant dark:text-slate-400">
