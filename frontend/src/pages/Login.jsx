@@ -118,7 +118,7 @@ export default function Login() {
             <p className="text-[13px] sm:text-body-sm text-on-surface-variant text-center lg:text-left">
               {isLogin
                 ? 'Manage budgets, cash flow, and reports in NPR.'
-                : 'Track expenses & smart budgets in Bikram Sambat.'}
+                : 'Effortless Financial Management for a Smarter Future.'}
             </p>
           </div>
 

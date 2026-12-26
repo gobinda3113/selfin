@@ -126,7 +126,7 @@ export default function Landing() {
                   </span>
                 </h1>
                 <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-xl">
-                  Track Cash &amp; Bank transactions in NPR, view auto-calculated Bikram Sambat category budgets, and analyze visual spending reports.
+                  Track cash and bank transactions, monitor category budgets, and analyze spending reports effortlessly.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-md w-full sm:w-auto">
                   <Link to="/login" className="bg-primary text-on-primary px-xl sm:px-2xl py-md rounded-xl font-headline-sm text-base sm:text-headline-sm shadow-md hover:shadow-xl hover:bg-on-primary-fixed-variant transition-all duration-300 flex items-center justify-center gap-2 group">
@@ -180,7 +180,7 @@ export default function Landing() {
                   </span>
                   <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Review &amp; Export</h3>
                   <p className="font-body-md text-body-md text-on-surface-variant">
-                    Review clean income and expense ledgers in Bikram Sambat, check category limits, and export CSV statements.
+                    Review clean income and expense ledgers, check category limits, and export CSV statements.
                   </p>
                 </article>
               </div>
