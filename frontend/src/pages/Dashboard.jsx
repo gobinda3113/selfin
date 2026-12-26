@@ -126,21 +126,6 @@ export default function Dashboard() {
                 <div className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight leading-tight">
                   <span className="text-headline-sm text-on-surface-variant font-semibold">NPR</span> {data.month_income.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </div>
-                <div className="flex items-center gap-xs mt-xs text-body-sm text-on-surface-variant">
-                  {user?.has_fixed_income === 0 ? (
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                      Variable Inflow (No fixed income)
-                    </span>
-                  ) : user?.fixed_income > 0 ? (
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                      <span className="truncate">Fixed Base: NPR {Number(user.fixed_income).toLocaleString()} {user?.office_name ? `• ${user.office_name}` : ''}</span>
-                    </span>
-                  ) : (
-                    <span>Received so far</span>
-                  )}
-                </div>
               </div>
             </div>
 
@@ -162,7 +147,7 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <Link to="/dashboard/transactions?tab=reports" className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
+            <div className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
               <div className="flex justify-between items-start gap-2">
                 <span className="text-body-md text-on-surface-variant font-medium">Remaining Balance</span>
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 -mt-1">
@@ -173,12 +158,11 @@ export default function Dashboard() {
                 <div className={`text-2xl sm:text-3xl font-bold tracking-tight leading-tight ${(data.month_income - data.month_expense) < 0 ? 'text-error' : 'text-primary'}`}>
                   <span className="text-headline-sm text-on-surface-variant font-semibold">NPR</span> {(data.month_income - data.month_expense).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </div>
-                <div className="flex items-center gap-xs mt-xs text-body-sm text-primary font-medium">
-                  <span>View financial report</span>
-                  <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+                <div className="flex items-center gap-xs mt-xs text-body-sm text-on-surface-variant">
+                  <span>{(data.month_income - data.month_expense) < 0 ? 'Monthly deficit so far' : 'Unspent balance this month'}</span>
                 </div>
               </div>
-            </Link>
+            </div>
           </div>
         </section>
 
