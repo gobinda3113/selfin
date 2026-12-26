@@ -331,6 +331,52 @@ export function Lightbulb3DIcon({ className = 'w-7 h-7' }) {
   )
 }
 
+/**
+ * Glossy 3D emerald & amber download tray + arrow — Landing "Clean Statements & Exports"
+ */
+export function Download3DIcon({ className = 'w-11 h-11' }) {
+  const id = useSvgId()
+  return (
+    <svg viewBox="0 0 48 48" className={className} fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-tray`} x1="8" y1="27" x2="40" y2="41" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#fde68a" />
+          <stop offset="55%" stopColor="#f59e0b" />
+          <stop offset="100%" stopColor="#d97706" />
+        </linearGradient>
+        <linearGradient id={`${id}-arrow`} x1="18" y1="6" x2="31" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#34d399" />
+          <stop offset="55%" stopColor="#059669" />
+          <stop offset="100%" stopColor="#047857" />
+        </linearGradient>
+        <radialGradient id={`${id}-gloss`} cx="35%" cy="25%" r="65%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {/* Ground shadow */}
+      <ellipse cx="24" cy="43" rx="15" ry="2.6" fill="#064e3b" fillOpacity="0.16" />
+      {/* 3D Amber-gold tray */}
+      <path
+        d="M8 28.5a3.5 3.5 0 0 1 3.5-3.5h25a3.5 3.5 0 0 1 3.5 3.5v7.5a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5v-7.5z"
+        fill={`url(#${id}-tray)`}
+      />
+      <rect x="11" y="27.5" width="26" height="5.5" rx="2.5" fill="#78350f" fillOpacity="0.22" />
+      <path d="M13 38.5h22" stroke="#fef3c7" strokeOpacity="0.65" strokeWidth="1.5" strokeLinecap="round" />
+      {/* 3D Emerald downward arrow */}
+      <path
+        d="M21 7.5a3 3 0 0 1 6 0v12.2h4.2c2.1 0 3.2 2.4 1.8 4l-7.2 8.2a2.4 2.4 0 0 1-3.6 0L15 23.7c-1.4-1.6-.3-4 1.8-4H21V7.5z"
+        fill={`url(#${id}-arrow)`}
+      />
+      <path
+        d="M21 7.5a3 3 0 0 1 6 0v12.2h4.2c2.1 0 3.2 2.4 1.8 4l-7.2 8.2a2.4 2.4 0 0 1-3.6 0L15 23.7c-1.4-1.6-.3-4 1.8-4H21V7.5z"
+        fill={`url(#${id}-gloss)`}
+      />
+      <path d="M23.2 10v10" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 function BillsIcon() {
   const id = useSvgId()
   return (

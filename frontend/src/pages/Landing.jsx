@@ -6,6 +6,8 @@ import { usePreferences } from '../context/PreferencesContext'
 import logo from '../assets/logo.svg'
 import logoDark from '../assets/logo-dark.svg'
 import heroMascot from '../assets/hero-mascot.svg'
+import calendar3dIcon from '../assets/calendar-3d.png'
+import { Download3DIcon } from '../components/AppIcons'
 
 export default function Landing() {
   usePageTitle('Welcome to SelfFin')
@@ -28,7 +30,7 @@ export default function Landing() {
   }
   
   return (
-    <div className="bg-surface font-body-md text-on-surface">
+    <div className="bg-white dark:bg-slate-950 font-body-md text-on-surface">
       <style>{`
         @keyframes scan {
           0%, 100% { top: 0%; opacity: 0; }
@@ -37,7 +39,7 @@ export default function Landing() {
           50% { top: 100%; }
         }
       `}</style>
-      <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <header className="fixed top-0 w-full z-50 bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
         <div className="h-20 max-w-container-max mx-auto px-lg flex items-center justify-between">
           <button
             type="button"
@@ -91,7 +93,7 @@ export default function Landing() {
           </div>
         </div>
         {mobileMenuOpen && (
-          <div className="md:hidden bg-surface border-t border-outline-variant/20 shadow-lg">
+          <div className="md:hidden bg-white dark:bg-slate-950 border-t border-outline-variant/20 shadow-lg">
             <nav className="flex flex-col px-lg py-md gap-3">
               <button type="button" onClick={()=>{setMobileMenuOpen(false); scrollToSection('how-it-works')}} className="py-2 text-left text-on-surface-variant hover:text-primary cursor-pointer">How It Works</button>
               <button type="button" onClick={()=>{setMobileMenuOpen(false); scrollToSection('features')}} className="py-2 text-left text-on-surface-variant hover:text-primary cursor-pointer">Features</button>
@@ -144,16 +146,16 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* How It Works Section (3 bordered cards from HTML template) */}
-          <section id="how-it-works" className="py-2xl sm:py-3xl bg-white dark:bg-slate-900 border-y border-outline-variant/40 dark:border-slate-800 relative z-20 scroll-mt-20">
+          {/* How It Works Section (3 bordered cards with light yellow warmth) */}
+          <section id="how-it-works" className="py-2xl sm:py-3xl bg-white dark:bg-slate-900 border-y border-amber-200/60 dark:border-slate-800 relative z-20 scroll-mt-20">
             <div className="max-w-container-max mx-auto px-lg flex flex-col gap-xl">
               <div className="text-center max-w-2xl mx-auto">
                 <h2 className="font-headline-lg text-headline-lg text-on-surface mb-sm">Frictionless Finance</h2>
                 <p className="font-body-lg text-body-lg text-on-surface-variant">From daily spending to financial clarity in three simple steps.</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
-                <article className="bg-surface dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-high dark:bg-slate-800 text-primary">
+                <article className="bg-[#fefce8]/75 dark:bg-slate-950 border border-amber-200/70 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-100/80 dark:bg-slate-800 text-primary">
                     <span className="material-symbols-outlined text-[24px]" aria-hidden="true">add_circle</span>
                   </span>
                   <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Record &amp; Track Flow</h3>
@@ -162,8 +164,8 @@ export default function Landing() {
                   </p>
                 </article>
 
-                <article className="bg-surface dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-high dark:bg-slate-800 text-primary">
+                <article className="bg-[#fefce8]/75 dark:bg-slate-950 border border-amber-200/70 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-100/80 dark:bg-slate-800 text-primary">
                     <span className="material-symbols-outlined text-[24px]" aria-hidden="true">tune</span>
                   </span>
                   <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Smart Category Limits</h3>
@@ -172,8 +174,8 @@ export default function Landing() {
                   </p>
                 </article>
 
-                <article className="bg-surface dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-high dark:bg-slate-800 text-primary">
+                <article className="bg-[#fefce8]/75 dark:bg-slate-950 border border-amber-200/70 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-100/80 dark:bg-slate-800 text-primary">
                     <span className="material-symbols-outlined text-[24px]" aria-hidden="true">description</span>
                   </span>
                   <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Review &amp; Export</h3>
@@ -185,8 +187,8 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* Features Bento Grid (Clean, Zero Charts) */}
-          <section id="features" className="py-2xl sm:py-3xl bg-surface dark:bg-slate-950 scroll-mt-20">
+          {/* Features Bento Grid (Clean Light-Yellow & Emerald, Zero Charts) */}
+          <section id="features" className="py-2xl sm:py-3xl bg-white dark:bg-slate-950 scroll-mt-20">
             <div className="max-w-container-max mx-auto px-lg flex flex-col gap-xl">
               <div className="max-w-2xl">
                 <div className="font-label-md text-label-md text-primary tracking-widest uppercase mb-sm">Architecture &amp; Capabilities</div>
@@ -194,26 +196,26 @@ export default function Landing() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
-                {/* Bikram Sambat Calendar Card */}
-                <article className="lg:col-span-7 bg-surface-container-low dark:bg-slate-900 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl flex flex-col justify-between gap-lg shadow-xs">
+                {/* Bikram Sambat Calendar Card (Light Yellow Theme + 3D Calendar Icon) */}
+                <article className="lg:col-span-7 bg-[#fefce8] dark:bg-slate-900 border border-amber-200/80 dark:border-slate-800 rounded-2xl p-xl flex flex-col justify-between gap-lg shadow-xs">
                   <div className="flex flex-col gap-sm">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-lowest dark:bg-slate-800 text-primary border border-outline-variant/40 dark:border-slate-700">
-                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
-                    </span>
+                    <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 border border-amber-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-xs">
+                      <img src={calendar3dIcon} alt="Bikram Sambat Calendar" className="w-full h-full object-contain" />
+                    </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface">Bikram Sambat (B.S.) Calendar</h3>
                     <p className="font-body-md text-body-md text-on-surface-variant max-w-prose">
                       Track income, expenses, and monthly budgets natively with interactive Bikram Sambat (B.S.) month and year filtering.
                     </p>
                   </div>
 
-                  <div className="bg-surface-container-lowest dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-xl p-md flex flex-col gap-sm">
+                  <div className="bg-white dark:bg-slate-950 border border-amber-200/70 dark:border-slate-800 rounded-xl p-md flex flex-col gap-sm">
                     <div className="flex items-center justify-between">
                       <span className="font-label-md text-xs uppercase tracking-wider text-on-surface-variant">Recent Items</span>
                       <span className="px-2.5 py-0.5 rounded-full bg-primary text-on-primary text-xs font-semibold">
                         Manual / CSV
                       </span>
                     </div>
-                    <div className="flex flex-col divide-y divide-outline-variant/30 dark:divide-slate-800">
+                    <div className="flex flex-col divide-y divide-amber-100 dark:divide-slate-800">
                       <div className="py-2.5 flex items-center justify-between gap-md">
                         <span className="font-body-md text-body-sm text-on-surface">Khaja &amp; Groceries</span>
                         <span className="font-mono-finance text-body-sm text-on-surface tabular-nums">Rs. 3,500</span>
@@ -261,12 +263,12 @@ export default function Landing() {
                   </div>
                 </article>
 
-                {/* Clean Statements & Exports Card (Table Summary, No Bar Chart) */}
-                <article className="lg:col-span-12 bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center shadow-xs">
+                {/* Clean Statements & Exports Card (Light Yellow & 3D Download Icon, No Bar Chart) */}
+                <article className="lg:col-span-12 bg-[#fefce8]/60 dark:bg-slate-900 border border-amber-200/75 dark:border-slate-800 rounded-2xl p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center shadow-xs">
                   <div className="lg:col-span-6 flex flex-col gap-md">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-low dark:bg-slate-800 text-primary">
-                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
-                    </span>
+                    <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 border border-amber-200/70 dark:border-slate-700 flex items-center justify-center p-1 shadow-xs">
+                      <Download3DIcon className="w-10 h-10" />
+                    </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface">Clean Statements &amp; Exports</h3>
                     <p className="font-body-md text-body-md text-on-surface-variant max-w-prose">
                       Gain practical financial clarity with structured category summaries, Bikram Sambat period filtering, savings rate tracking, and 1-click PDF exports.
@@ -288,12 +290,12 @@ export default function Landing() {
                   </div>
 
                   {/* Clean Period Summary Table */}
-                  <div className="lg:col-span-6 bg-surface dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-xl p-lg flex flex-col gap-md">
-                    <div className="flex items-center justify-between pb-sm border-b border-outline-variant/30 dark:border-slate-800">
+                  <div className="lg:col-span-6 bg-white dark:bg-slate-950 border border-amber-200/70 dark:border-slate-800 rounded-xl p-lg flex flex-col gap-md">
+                    <div className="flex items-center justify-between pb-sm border-b border-amber-100 dark:border-slate-800">
                       <span className="font-label-md text-sm font-semibold text-on-surface">B.S. Period Summary</span>
                       <span className="font-label-md text-xs text-on-surface-variant">FY 2082/83</span>
                     </div>
-                    <div className="flex flex-col divide-y divide-outline-variant/30 dark:divide-slate-800">
+                    <div className="flex flex-col divide-y divide-amber-100 dark:divide-slate-800">
                       <div className="py-3 grid grid-cols-3 items-center gap-md">
                         <span className="font-label-md text-sm font-medium text-on-surface">Baisakh</span>
                         <span className="font-mono-finance text-sm text-on-surface-variant tabular-nums text-right">Rs. 24,100</span>
@@ -333,7 +335,7 @@ export default function Landing() {
         </div>
       </main>
       
-      <footer className="w-full bg-surface-container-low border-t border-outline-variant/25">
+      <footer className="w-full bg-[#fefce8]/50 dark:bg-slate-900 border-t border-amber-200/50 dark:border-slate-800">
         <div className="max-w-container-max mx-auto px-4 sm:px-lg pt-xl sm:pt-2xl pb-lg">
           <div className="flex flex-col sm:flex-row justify-between items-start gap-lg sm:gap-xl pb-lg sm:pb-2xl">
             <div className="flex flex-col gap-sm max-w-xs w-full">
