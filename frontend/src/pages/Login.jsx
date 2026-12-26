@@ -253,7 +253,7 @@ export default function Login() {
   return (
     <div className="min-h-[100dvh] lg:h-[100dvh] w-full grid grid-cols-1 lg:grid-cols-2 bg-surface dark:bg-slate-950 lg:overflow-hidden">
       {/* Left Showcase Panel with SelfFin Mascot */}
-      <aside className="hidden lg:flex relative flex-col justify-between p-10 xl:p-12 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#0b1120] text-white overflow-hidden select-none">
+      <aside className="hidden lg:flex relative flex-col p-10 xl:p-12 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#0b1120] text-white overflow-hidden select-none">
         {/* Ambient Emerald Glow Accents */}
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#10b981]/20 blur-[110px] pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#4edea3]/15 blur-[130px] pointer-events-none" />
@@ -266,28 +266,15 @@ export default function Login() {
         </div>
 
         {/* Center Mascot Showcase */}
-        <div className="relative z-10 flex-1 flex items-center justify-center my-4">
+        <div className="relative z-10 flex-1 flex items-center justify-center">
           <div className="relative flex items-center justify-center">
             <div className="absolute inset-6 rounded-full bg-[#34d399]/20 blur-3xl pointer-events-none" />
             <img
               src={loginMascot}
               alt="SelfFin Money Mascot"
-              className="relative w-full max-w-[340px] xl:max-w-[400px] h-auto object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
+              className="relative w-full max-w-[380px] xl:max-w-[440px] h-auto object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
             />
           </div>
-        </div>
-
-        {/* Bottom-Left Editorial Copy */}
-        <div className="relative z-10 flex flex-col gap-2 max-w-md">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#6ffbce]/90 tracking-wide">
-            <span className="w-2 h-2 rounded-full bg-[#34d399]" />
-            <span>Bikram Sambat (B.S.) • NPR Ledger</span>
-          </div>
-          <h2 className="text-3xl xl:text-[34px] font-bold tracking-tight leading-[1.15] text-white">
-            Your finances.
-            <br />
-            Made crystal clear.
-          </h2>
         </div>
       </aside>
 
