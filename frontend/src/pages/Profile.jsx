@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
 import { usePageTitle } from '../hooks/ui'
+import { IncomeCoinsIcon, CategoryIcon } from '../components/AppIcons'
 
 export default function Profile() {
   usePageTitle('Profile')
@@ -94,9 +95,9 @@ export default function Profile() {
             {hasOffice || hasIncomeConfigured || hasAge ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {hasAge && (
-                  <div className="bg-surface-container-low/70 border border-outline-variant/20 rounded-2xl p-4 flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">cake</span>
+                  <div className="bg-surface-container-low/70 border border-outline-variant/20 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center flex-shrink-0">
+                      <span className="material-symbols-outlined text-[22px]">person</span>
                     </div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
@@ -110,13 +111,13 @@ export default function Profile() {
                 )}
 
                 {hasOffice && (
-                  <div className="bg-surface-container-low/70 border border-outline-variant/20 rounded-2xl p-4 flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center flex-shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">apartment</span>
+                  <div className="bg-surface-container-low/70 border border-outline-variant/20 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-primary/15 text-primary flex items-center justify-center flex-shrink-0">
+                      <span className="material-symbols-outlined text-[22px]">business_center</span>
                     </div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                        Office / Company
+                        Office / Workplace
                       </span>
                       <p className="text-base font-bold text-on-surface mt-0.5 truncate">
                         {user?.office_name}
@@ -126,9 +127,9 @@ export default function Profile() {
                 )}
 
                 {user?.has_fixed_income === 0 ? (
-                  <div className="bg-surface-container-low/70 border border-outline-variant/20 rounded-2xl p-4 flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">trending_up</span>
+                  <div className="bg-surface-container-low/70 border border-outline-variant/20 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800/90 border border-amber-200/80 dark:border-amber-500/30 flex items-center justify-center flex-shrink-0 shadow-2xs">
+                      <CategoryIcon name="Freelance" type="income" className="w-8 h-8" />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
@@ -143,9 +144,9 @@ export default function Profile() {
                     </div>
                   </div>
                 ) : user?.fixed_income && Number(user.fixed_income) > 0 ? (
-                  <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center flex-shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">payments</span>
+                  <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-center flex-shrink-0 shadow-2xs">
+                      <IncomeCoinsIcon className="w-9 h-9" />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
@@ -155,15 +156,17 @@ export default function Profile() {
                         NPR {Number(user?.fixed_income).toLocaleString()}
                       </p>
                       <span className="text-[12px] text-emerald-700/80 dark:text-emerald-400/80">
-                        Per month
+                        Per month (Net take-home)
                       </span>
                     </div>
                   </div>
                 ) : null}
               </div>
             ) : (
-              <div className="p-5 rounded-2xl bg-surface-container-low/50 border border-dashed border-outline-variant/40 flex items-center gap-3">
-                <span className="material-symbols-outlined text-on-surface-variant text-[26px]">info</span>
+              <div className="p-5 rounded-2xl bg-surface-container-low/50 border border-dashed border-outline-variant/40 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-amber-100/80 dark:bg-slate-800 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[22px]">info</span>
+                </div>
                 <div>
                   <p className="text-body-sm font-semibold text-on-surface">No personal or income details recorded</p>
                   <p className="text-[12px] text-on-surface-variant">Details entered during initial setup appear here.</p>
