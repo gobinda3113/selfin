@@ -13,6 +13,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
   const [age, setAge] = useState('')
   const [capital, setCapital] = useState('')
   const [hasFixedSalary, setHasFixedSalary] = useState(true)
+  const [officeName, setOfficeName] = useState('')
   const [salary, setSalary] = useState('')
   const [foodCost, setFoodCost] = useState('')
   const [rentCost, setRentCost] = useState('')
@@ -30,13 +31,49 @@ export default function OnboardingModal({ isOpen, onClose }) {
     return isNaN(parsed) ? 0 : parsed
   }
 
+  const handleNext = () => {
+    setError('')
+    if (step === 1) {
+      const parsedAge = parseInt(String(age).trim(), 10)
+      if (!String(age).trim() || isNaN(parsedAge) || parsedAge < 10 || parsedAge > 110) {
+        setError('Please enter your age (between 10 and 110) to continue.')
+        return
+      }
+      const capStr = String(capital).replace(/,/g, '').trim()
+      const parsedCap = parseFloat(capStr)
+      if (capStr === '' || isNaN(parsedCap) || parsedCap < 0) {
+        setError('Please enter your current capital (enter 0 if starting fresh).')
+        return
+      }
+    }
+    if (step === 2 && hasFixedSalary) {
+      const parsedSal = sanitizeNum(salary)
+      if (!String(salary).trim() || parsedSal <= 0) {
+        setError('Please enter your monthly salary, or choose No fixed salary / Freelance.')
+        return
+      }
+    }
+    setStep((s) => s + 1)
+  }
+
   const handleFinish = async () => {
+    const parsedAge = parseInt(String(age).trim(), 10)
+    if (!String(age).trim() || isNaN(parsedAge) || parsedAge < 10 || parsedAge > 110) {
+      setStep(1)
+      setError('Please enter your age (between 10 and 110) to continue.')
+      return
+    }
+    const parsedCapital = sanitizeNum(capital)
+    const parsedSalary = hasFixedSalary ? sanitizeNum(salary) : 0
+    if (hasFixedSalary && parsedSalary <= 0) {
+      setStep(2)
+      setError('Please enter your monthly salary, or choose No fixed salary / Freelance.')
+      return
+    }
+
     setSubmitting(true)
     setError('')
 
-    const parsedAge = age ? parseInt(age, 10) : null
-    const parsedCapital = sanitizeNum(capital)
-    const parsedSalary = hasFixedSalary ? sanitizeNum(salary) : 0
     const expenses = {
       food: sanitizeNum(foodCost),
       rent: sanitizeNum(rentCost),
@@ -51,6 +88,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
         age: parsedAge,
         capital: parsedCapital,
         has_fixed_income: hasFixedSalary ? 1 : 0,
+        office_name: hasFixedSalary ? officeName.trim() : '',
         fixed_income: parsedSalary,
         expenses,
       })
@@ -138,9 +176,9 @@ export default function OnboardingModal({ isOpen, onClose }) {
                     <span className="material-symbols-outlined text-[20px]">cake</span>
                   </div>
                   <div>
-                    <span className="text-sm font-bold text-on-surface dark:text-slate-100">Your Age</span>
+                    <span className="text-sm font-bold text-on-surface dark:text-slate-100">Your Age *</span>
                     <p className="text-[11px] text-on-surface-variant dark:text-slate-400">
-                      Optional profile detail for personalizing your account.
+                      Required profile detail (10–110 years).
                     </p>
                   </div>
                 </div>
@@ -149,9 +187,10 @@ export default function OnboardingModal({ isOpen, onClose }) {
                     type="number"
                     min="10"
                     max="110"
+                    required
                     placeholder="e.g. 24"
                     value={age}
-                    onChange={(e) => setAge(e.target.value)}
+                    onChange={(e) => { setAge(e.target.value); setError('') }}
                     className="w-full h-11 px-4 rounded-xl border border-outline-variant/40 dark:border-slate-600 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm font-semibold"
                   />
                 </div>
@@ -165,10 +204,10 @@ export default function OnboardingModal({ isOpen, onClose }) {
                   </div>
                   <div className="flex flex-col">
                     <h4 className="text-sm font-bold text-on-surface dark:text-slate-100">
-                      Current Capital / Money in Hand
+                      Current Capital / Money in Hand *
                     </h4>
                     <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-0.5 leading-relaxed">
-                      How much money do you currently have? (Total bank balance and cash combined. Don't include your upcoming salary.)
+                      How much money do you currently have? (Total bank balance and cash combined. Enter 0 if starting fresh.)
                     </p>
                   </div>
                 </div>
@@ -181,9 +220,10 @@ export default function OnboardingModal({ isOpen, onClose }) {
                     type="number"
                     min="0"
                     step="100"
+                    required
                     placeholder="e.g. 50000"
                     value={capital}
-                    onChange={(e) => setCapital(e.target.value)}
+                    onChange={(e) => { setCapital(e.target.value); setError('') }}
                     className="w-full h-12 pl-16 pr-4 rounded-xl border border-outline-variant/50 dark:border-slate-600 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-base font-semibold"
                   />
                 </div>
@@ -216,7 +256,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
                   Monthly Income Setup
                 </h3>
                 <p className="text-body-sm text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">
-                  Do you receive a fixed monthly salary? If not, you can easily skip this step.
+                  Tell us whether you receive a fixed monthly salary or variable income.
                 </p>
               </div>
 
@@ -224,7 +264,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
               <div className="flex flex-col gap-3">
                 <button
                   type="button"
-                  onClick={() => setHasFixedSalary(true)}
+                  onClick={() => { setHasFixedSalary(true); setError('') }}
                   className={`p-4 rounded-2xl border-2 text-left flex items-start gap-3.5 transition-all ${
                     hasFixedSalary
                       ? 'border-primary bg-primary/5 dark:bg-primary/10 shadow-xs'
@@ -253,6 +293,8 @@ export default function OnboardingModal({ isOpen, onClose }) {
                   onClick={() => {
                     setHasFixedSalary(false)
                     setSalary('')
+                    setOfficeName('')
+                    setError('')
                   }}
                   className={`p-4 rounded-2xl border-2 text-left flex items-start gap-3.5 transition-all ${
                     !hasFixedSalary
@@ -269,34 +311,51 @@ export default function OnboardingModal({ isOpen, onClose }) {
                   </span>
                   <div>
                     <p className="font-bold text-base text-on-surface dark:text-slate-100">
-                      No fixed salary / Freelance / Business (Skip)
+                      No fixed salary / Freelance / Business
                     </p>
                     <p className="text-body-sm text-on-surface-variant dark:text-slate-400 mt-0.5">
-                      My income varies from month to month or comes from multiple gigs.
+                      My income varies from month to month or comes from multiple sources.
                     </p>
                   </div>
                 </button>
               </div>
 
-              {/* Salary Amount Input (Only if hasFixedSalary is true) */}
+              {/* Salary Amount & Optional Workplace (Only if hasFixedSalary is true) */}
               {hasFixedSalary && (
-                <div className="flex flex-col gap-1.5 pt-2 animate-[fadeIn_0.2s_ease]">
-                  <label className="text-label-md font-semibold text-on-surface dark:text-slate-200 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-primary">payments</span>
-                    <span>Monthly Salary (Take-Home)</span>
-                  </label>
-                  <div className="relative flex items-center">
-                    <span className="absolute left-4 font-bold text-sm text-on-surface-variant dark:text-slate-400">
-                      NPR
-                    </span>
+                <div className="flex flex-col gap-3.5 pt-2 animate-[fadeIn_0.2s_ease]">
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-label-md font-semibold text-on-surface dark:text-slate-200 flex items-center gap-2">
+                      <span className="material-symbols-outlined text-[18px] text-primary">payments</span>
+                      <span>Monthly Salary (Take-Home) *</span>
+                    </label>
+                    <div className="relative flex items-center">
+                      <span className="absolute left-4 font-bold text-sm text-on-surface-variant dark:text-slate-400">
+                        NPR
+                      </span>
+                      <input
+                        type="number"
+                        min="1"
+                        step="500"
+                        required
+                        placeholder="e.g. 45000"
+                        value={salary}
+                        onChange={(e) => { setSalary(e.target.value); setError('') }}
+                        className="w-full h-12 pl-16 pr-4 rounded-xl border border-outline-variant/50 dark:border-slate-600 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-base font-semibold"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-label-md font-semibold text-on-surface dark:text-slate-200 flex items-center gap-2">
+                      <span className="material-symbols-outlined text-[18px] text-primary">apartment</span>
+                      <span>Workplace / Office Name (Optional)</span>
+                    </label>
                     <input
-                      type="number"
-                      min="0"
-                      step="500"
-                      placeholder="e.g. 45000"
-                      value={salary}
-                      onChange={(e) => setSalary(e.target.value)}
-                      className="w-full h-12 pl-16 pr-4 rounded-xl border border-outline-variant/50 dark:border-slate-600 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-base font-semibold"
+                      type="text"
+                      maxLength={150}
+                      placeholder="e.g. Acme Nepal Pvt. Ltd."
+                      value={officeName}
+                      onChange={(e) => setOfficeName(e.target.value)}
+                      className="w-full h-11 px-4 rounded-xl border border-outline-variant/50 dark:border-slate-600 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm font-medium"
                     />
                   </div>
                 </div>
@@ -482,7 +541,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
             {step < 3 ? (
               <button
                 type="button"
-                onClick={() => setStep((s) => s + 1)}
+                onClick={handleNext}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-on-primary text-label-md font-semibold hover:shadow-md hover:bg-primary/90 transition-all shadow-sm cursor-pointer"
               >
                 <span>Continue</span>

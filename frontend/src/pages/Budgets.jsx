@@ -298,7 +298,7 @@ export default function Budgets() {
             </div>
 
             {budgets === null ? (
-              <div className="p-xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl border border-outline-variant/30"><Spinner label="Loading budgets…" /></div>
+              <div className="p-xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl border border-outline-variant/30"><Spinner label="" /></div>
             ) : filteredBudgets.length === 0 ? (
               <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-xl border border-outline-variant/30">
                 <EmptyState

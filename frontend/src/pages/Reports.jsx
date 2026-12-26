@@ -255,7 +255,7 @@ export default function Reports({ embedded = false } = {}) {
         )}
 
         {txns === null && !error ? (
-          <div className="py-xl"><Spinner label="Crunching your numbers…" /></div>
+          <div className="py-xl"><Spinner label="" /></div>
         ) : (
           <>
             {/* High-level Totals with Interactive Clickable Cards */}

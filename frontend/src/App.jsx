@@ -4,7 +4,6 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import { PreferencesProvider } from './context/PreferencesContext'
 import ErrorBoundary from './components/ErrorBoundary'
 import Layout from './components/Layout'
-import { Spinner } from './components/ui/Feedback'
 
 const Landing = lazy(() => import('./pages/Landing'))
 const Login = lazy(() => import('./pages/Login'))
@@ -15,14 +14,13 @@ const Profile = lazy(() => import('./pages/Profile'))
 
 function Protected({ children }) {
   const { user, loading } = useAuth()
-  if (loading) return <div className="flex min-h-screen items-center justify-center"><Spinner label="Checking your session…" /></div>
+  if (loading && !user) return <div className="min-h-screen bg-surface" />
   if (!user) return <Navigate to="/login" replace />
   return children
 }
 
 function GuestOnly({ children }) {
-  const { user, loading } = useAuth()
-  if (loading) return <div className="flex min-h-screen items-center justify-center"><Spinner label="Checking your session…" /></div>
+  const { user } = useAuth()
   if (user) return <Navigate to="/dashboard" replace />
   return children
 }
@@ -32,7 +30,7 @@ export default function App() {
     <BrowserRouter>
       <PreferencesProvider>
         <AuthProvider>
-          <Suspense fallback={<div className="flex min-h-screen items-center justify-center"><Spinner label="Loading…" /></div>}>
+          <Suspense fallback={<div className="min-h-screen bg-surface" />}>
             <Routes>
               <Route path="/" element={<GuestOnly><Landing /></GuestOnly>} />
               <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />

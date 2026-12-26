@@ -12,7 +12,6 @@ import {
   SpentReceiptIcon,
   CategoryIcon,
 } from '../components/AppIcons'
-import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 
 const DONUT_COLORS = ['#10b981', '#059669', '#4edea3', '#3b82f6', '#f59e0b', '#9ba2bb']
@@ -21,7 +20,16 @@ export default function Dashboard() {
   usePageTitle('Dashboard')
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [data, setData] = useState(null)
+  const cacheKey = user?.id ? `selffin_dash_cache_${user.id}` : ''
+  const [data, setData] = useState(() => {
+    if (!cacheKey) return null
+    try {
+      const raw = sessionStorage.getItem(cacheKey)
+      return raw ? JSON.parse(raw) : null
+    } catch {
+      return null
+    }
+  })
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -29,7 +37,14 @@ export default function Dashboard() {
     const fetchDashboard = () => {
       api
         .get('/dashboard.php')
-        .then((res) => { if (!ignore) setData(res.data) })
+        .then((res) => {
+          if (!ignore) {
+            setData(res.data)
+            if (cacheKey) {
+              try { sessionStorage.setItem(cacheKey, JSON.stringify(res.data)) } catch {}
+            }
+          }
+        })
         .catch((err) => { if (!ignore) setError(err.message) })
     }
     fetchDashboard()
@@ -38,7 +53,7 @@ export default function Dashboard() {
       ignore = true
       window.removeEventListener('selffin:refresh_data', fetchDashboard)
     }
-  }, [])
+  }, [cacheKey])
 
   if (error) {
     return (
@@ -51,7 +66,24 @@ export default function Dashboard() {
       </div>
     )
   }
-  if (!data) return <Spinner label="Loading your finances…" />
+  if (!data) {
+    return (
+      <div className="flex flex-col w-full px-4 sm:px-lg">
+        <div className="max-w-container-max mx-auto w-full pt-xl md:pt-2xl flex flex-col gap-2xl pb-3xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm h-36 animate-pulse" />
+            ))}
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm h-72 animate-pulse" />
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   const catData = data.expense_by_category.slice(0, 6)
   if (data.expense_by_category.length > 6) {

@@ -10,25 +10,34 @@ switch ($_SERVER['REQUEST_METHOD']) {
     $action = $b['action'] ?? 'complete';
 
     if ($action === 'skip') {
-      $pdo->prepare('UPDATE users SET onboarding_completed = 1 WHERE id = ?')->execute([$uid]);
-      $user = get_user_profile_data($pdo, $uid);
-      json_out(['success' => true, 'user' => $user, 'message' => 'Onboarding skipped']);
+      json_out(['success' => false, 'message' => 'Initial onboarding setup cannot be skipped.'], 403);
     }
 
     // Parse input fields
     $rawAge = $b['age'] ?? null;
-    $age = ($rawAge !== null && $rawAge !== '' && is_numeric($rawAge)) ? max(10, min(120, (int)$rawAge)) : null;
+    if ($rawAge === null || $rawAge === '' || !is_numeric($rawAge)) {
+      json_out(['success' => false, 'message' => 'Please enter a valid age (10–120).'], 422);
+    }
+    $age = max(10, min(120, (int)$rawAge));
 
-    $rawCapital = $b['capital'] ?? 0;
-    $capital = is_numeric($rawCapital) ? max(0, (float)$rawCapital) : 0.0;
+    $rawCapital = $b['capital'] ?? null;
+    if ($rawCapital === null || $rawCapital === '' || !is_numeric($rawCapital) || (float)$rawCapital < 0) {
+      json_out(['success' => false, 'message' => 'Please enter your current capital (0 or more).'], 422);
+    }
+    $capital = (float)$rawCapital;
 
     $hasFixedIncome = !empty($b['has_fixed_income']) ? 1 : 0;
     $rawSalary = $b['fixed_income'] ?? 0;
     $salary = ($hasFixedIncome && is_numeric($rawSalary)) ? max(0, (float)$rawSalary) : 0.0;
+    if ($hasFixedIncome === 1 && $salary <= 0) {
+      json_out(['success' => false, 'message' => 'Please enter your fixed monthly salary or choose variable income.'], 422);
+    }
+    $officeName = $hasFixedIncome ? substr(trim((string)($b['office_name'] ?? '')), 0, 150) : '';
+    $officeDb = $officeName !== '' ? $officeName : null;
 
     // 1. Update user profile
-    $stmt = $pdo->prepare('UPDATE users SET age = ?, has_fixed_income = ?, fixed_income = ?, onboarding_completed = 1 WHERE id = ?');
-    $stmt->execute([$age, $hasFixedIncome, $salary, $uid]);
+    $stmt = $pdo->prepare('UPDATE users SET age = ?, office_name = ?, has_fixed_income = ?, fixed_income = ?, onboarding_completed = 1 WHERE id = ?');
+    $stmt->execute([$age, $officeDb, $hasFixedIncome, $salary, $uid]);
 
     // 2. Set starting capital on user's primary Bank Account opening balance
     if ($capital > 0) {

@@ -128,7 +128,7 @@ export default function Landing() {
                   </span>
                 </h1>
                 <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-xl">
-                  Track Cash &amp; Bank transactions in NPR, set smart Bikram Sambat category budgets with 80% &amp; 100% threshold alerts, and analyze visual spending reports.
+                  Track Cash &amp; Bank transactions in NPR, view auto-calculated Bikram Sambat category budgets, and analyze visual spending reports.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-md w-full sm:w-auto">
                   <Link to="/login" className="bg-primary text-on-primary px-xl sm:px-2xl py-md rounded-xl font-headline-sm text-base sm:text-headline-sm shadow-md hover:shadow-xl hover:bg-on-primary-fixed-variant transition-all duration-300 flex items-center justify-center gap-2 group">
@@ -175,7 +175,7 @@ export default function Landing() {
                     <span className="font-label-md text-label-md text-on-surface-variant">02</span>
                   </div>
                   <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Smart Category Limits</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Auto-calculated recommended budgets based on monthly income, with active warnings at 80% and 100% capacity.</p>
+                  <p className="font-body-md text-body-md text-on-surface-variant">Auto-calculated recommended budgets based on monthly income to track category spending clearly.</p>
                 </div>
                 <div className="relative z-10 flex flex-col items-center text-center group mt-xl md:mt-0">
                   <div className="w-24 h-24 rounded-full bg-surface-container-highest shadow-sm flex items-center justify-center mb-lg group-hover:-translate-y-2 transition-transform duration-300 group-hover:shadow-md group-hover:bg-primary-container">
@@ -236,18 +236,18 @@ export default function Landing() {
                     <div className="w-12 h-12 rounded-xl bg-inverse-primary/20 flex items-center justify-center mb-md">
                       <span className="material-symbols-outlined text-inverse-primary">donut_large</span>
                     </div>
-                    <h3 className="font-headline-md text-headline-md text-inverse-on-surface mb-sm">80% & 100% Budget Alerts</h3>
-                    <p className="font-body-md text-body-md text-slate-300">Recommended benchmarks auto-scale with your income. Receive proactive warnings at 80% before you breach your monthly limit.</p>
+                    <h3 className="font-headline-md text-headline-md text-inverse-on-surface mb-sm">Auto-Scaled Budgets</h3>
+                    <p className="font-body-md text-body-md text-slate-300">Monthly category limits auto-scale with your income and visually highlight spending utilization in Budgets.</p>
                   </div>
                   <div className="mt-auto pt-xl relative z-10 flex justify-center">
                     <div className="relative w-32 h-32">
                       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                         <circle className="text-tertiary-fixed-dim/20" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" strokeWidth="8"></circle>
-                        <circle className="text-error transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" strokeDasharray="251.2" strokeDashoffset="50.24" strokeWidth="8"></circle>
+                        <circle className="text-primary transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" strokeDasharray="251.2" strokeDashoffset="50.24" strokeWidth="8"></circle>
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="font-headline-sm text-headline-sm text-error">80%</span>
-                        <span className="font-label-md text-label-md text-slate-300 uppercase text-[10px]">Warning</span>
+                        <span className="font-headline-sm text-headline-sm text-primary">80%</span>
+                        <span className="font-label-md text-label-md text-slate-300 uppercase text-[10px]">Utilized</span>
                       </div>
                     </div>
                   </div>

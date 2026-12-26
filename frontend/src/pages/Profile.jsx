@@ -88,7 +88,7 @@ export default function Profile() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2 text-on-surface font-semibold text-body-md">
               <span className="material-symbols-outlined text-primary text-[20px]">badge</span>
-              <span>Workplace &amp; Income Details</span>
+              <span>Personal &amp; Income Details</span>
             </div>
 
             {hasOffice || hasIncomeConfigured || hasAge ? (
@@ -165,8 +165,8 @@ export default function Profile() {
               <div className="p-5 rounded-2xl bg-surface-container-low/50 border border-dashed border-outline-variant/40 flex items-center gap-3">
                 <span className="material-symbols-outlined text-on-surface-variant text-[26px]">info</span>
                 <div>
-                  <p className="text-body-sm font-semibold text-on-surface">No workplace or income details recorded</p>
-                  <p className="text-[12px] text-on-surface-variant">Details entered during initial onboarding appear here.</p>
+                  <p className="text-body-sm font-semibold text-on-surface">No personal or income details recorded</p>
+                  <p className="text-[12px] text-on-surface-variant">Details entered during initial setup appear here.</p>
                 </div>
               </div>
             )}
