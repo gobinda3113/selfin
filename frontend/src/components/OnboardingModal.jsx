@@ -109,18 +109,11 @@ export default function OnboardingModal({ isOpen, onClose }) {
   const firstName = user?.name ? user.name.trim().split(/\s+/)[0] : 'there'
 
   return (
-    <div className="min-h-screen w-full bg-surface dark:bg-slate-950 flex flex-col animate-[fadeIn_0.2s_ease]">
-      {/* Full-Screen Centered Setup Container */}
-      <main className="flex-1 w-full flex items-center justify-center p-4 sm:p-8">
-        <div className="w-full max-w-2xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-3xl border border-outline-variant/30 dark:border-slate-700 shadow-xl overflow-hidden flex flex-col">
-          {/* Setup Body / Steps */}
-          <div className="p-6 sm:p-8 flex-1 flex flex-col gap-6">
-          {error && (
-            <div className="p-3.5 rounded-xl bg-error/10 border border-error/20 text-error text-body-sm flex items-center gap-2">
-              <span className="material-symbols-outlined text-[18px]">error</span>
-              <span>{error}</span>
-            </div>
-          )}
+    <div className="min-h-screen w-full bg-surface dark:bg-slate-950 flex flex-col">
+      {/* True Full-Screen Onboarding Workspace */}
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-10 flex flex-col justify-between gap-6">
+        {/* Setup Steps Content */}
+        <div className="w-full flex-1 flex flex-col gap-6">
 
           {/* ========================================================================= */}
           {/* STEP 1: Age & Capital                                                     */}
@@ -152,12 +145,32 @@ export default function OnboardingModal({ isOpen, onClose }) {
                 <div className="relative">
                   <input
                     type="number"
+                    inputMode="numeric"
                     min="10"
                     max="110"
+                    maxLength={3}
                     required
                     placeholder="e.g. 24"
                     value={age}
-                    onChange={(e) => { setAge(e.target.value); setError('') }}
+                    onKeyDown={(e) => {
+                      if (['e', 'E', '+', '-', '.'].includes(e.key)) e.preventDefault()
+                    }}
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/\D/g, '').slice(0, 3)
+                      if (raw === '') {
+                        setAge('')
+                        setError('')
+                        return
+                      }
+                      const num = parseInt(raw, 10)
+                      if (num > 110) {
+                        setAge('110')
+                        setError('Maximum age limit is 110 years.')
+                        return
+                      }
+                      setAge(raw)
+                      setError('')
+                    }}
                     className="w-full h-11 px-4 rounded-xl border border-outline-variant/40 dark:border-slate-600 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm font-semibold"
                   />
                 </div>
@@ -490,14 +503,24 @@ export default function OnboardingModal({ isOpen, onClose }) {
           )}
         </div>
 
-          {/* Setup Footer / Navigation Buttons */}
-          <div className="px-6 py-4 sm:px-8 sm:py-5 border-t border-outline-variant/20 dark:border-slate-700/60 flex items-center justify-between bg-surface-container-low/40 dark:bg-slate-800/40">
+        {/* Fixed-Height Validation Slot + Navigation Footer (prevents any layout shift) */}
+        <div className="w-full pt-3 border-t border-outline-variant/20 dark:border-slate-800 flex flex-col gap-3">
+          <div className="h-[52px] overflow-hidden flex items-center" aria-live="polite">
+            {error && (
+              <div role="alert" className="w-full px-3.5 py-2.5 rounded-xl bg-error/10 border border-error/25 text-error text-xs sm:text-sm font-medium flex items-center gap-2 leading-tight">
+                <span className="material-symbols-outlined text-[18px] shrink-0">error</span>
+                <span className="line-clamp-2">{error}</span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between gap-3 pb-2">
             {step > 1 ? (
               <button
                 type="button"
-                onClick={() => setStep((s) => s - 1)}
+                onClick={() => { setError(''); setStep((s) => s - 1) }}
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl border border-outline-variant/40 dark:border-slate-700 bg-surface dark:bg-slate-800 text-on-surface dark:text-slate-200 text-label-md font-semibold hover:bg-surface-container transition-all cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-outline-variant/40 dark:border-slate-700 bg-surface-container-lowest dark:bg-slate-800 text-on-surface dark:text-slate-200 text-label-md font-semibold hover:bg-surface-container transition-all cursor-pointer"
               >
                 Back
               </button>

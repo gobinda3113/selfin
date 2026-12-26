@@ -15,10 +15,10 @@ switch ($_SERVER['REQUEST_METHOD']) {
 
     // Parse input fields
     $rawAge = $b['age'] ?? null;
-    if ($rawAge === null || $rawAge === '' || !is_numeric($rawAge)) {
-      json_out(['success' => false, 'message' => 'Please enter a valid age (10–120).'], 422);
+    if ($rawAge === null || $rawAge === '' || !is_numeric($rawAge) || (int)$rawAge < 10 || (int)$rawAge > 110) {
+      json_out(['success' => false, 'message' => 'Please enter a valid age (10–110).'], 422);
     }
-    $age = max(10, min(120, (int)$rawAge));
+    $age = (int)$rawAge;
 
     $rawCapital = $b['capital'] ?? null;
     if ($rawCapital === null || $rawCapital === '' || !is_numeric($rawCapital) || (float)$rawCapital < 0) {
