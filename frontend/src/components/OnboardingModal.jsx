@@ -36,6 +36,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
     if (step === 1) {
       const parsedAge = parseInt(String(age).trim(), 10)
       if (!String(age).trim() || isNaN(parsedAge) || parsedAge < 10 || parsedAge > 110) {
+        setAge('')
         setError('Please enter your age (between 10 and 110) to continue.')
         return
       }
@@ -60,6 +61,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
     const parsedAge = parseInt(String(age).trim(), 10)
     if (!String(age).trim() || isNaN(parsedAge) || parsedAge < 10 || parsedAge > 110) {
       setStep(1)
+      setAge('')
       setError('Please enter your age (between 10 and 110) to continue.')
       return
     }
