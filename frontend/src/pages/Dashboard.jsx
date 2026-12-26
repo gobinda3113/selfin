@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { usePageTitle } from '../hooks/ui'
 import { money, moneyCompact, todayISO } from '../lib/format'
 import { formatDate } from '../lib/nepaliDate'
+import { readUserCache, writeUserCache } from '../lib/cache'
 import { DonutChart, IncomeExpenseBarChart } from '../components/Charts'
 import {
   SafeVaultIcon,
@@ -15,22 +16,26 @@ import {
 import { EmptyState } from '../components/ui/EmptyState'
 
 const DONUT_COLORS = ['#10b981', '#059669', '#4edea3', '#3b82f6', '#f59e0b', '#9ba2bb']
+const EMPTY_DASHBOARD = {
+  total_balance: 0,
+  month_income: 0,
+  month_expense: 0,
+  expense_by_category: [],
+  recent: [],
+  budget_alerts: [],
+}
 
 export default function Dashboard() {
   usePageTitle('Dashboard')
   const { user } = useAuth()
   const navigate = useNavigate()
-  const cacheKey = user?.id ? `selffin_dash_cache_${user.id}` : ''
-  const [data, setData] = useState(() => {
-    if (!cacheKey) return null
-    try {
-      const raw = sessionStorage.getItem(cacheKey)
-      return raw ? JSON.parse(raw) : null
-    } catch {
-      return null
-    }
-  })
+  const [rawData, setRawData] = useState(() => readUserCache(user?.id, 'dashboard'))
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    const cached = readUserCache(user?.id, 'dashboard')
+    if (cached) setRawData(cached)
+  }, [user?.id])
 
   useEffect(() => {
     let ignore = false
@@ -39,10 +44,8 @@ export default function Dashboard() {
         .get('/dashboard.php')
         .then((res) => {
           if (!ignore) {
-            setData(res.data)
-            if (cacheKey) {
-              try { sessionStorage.setItem(cacheKey, JSON.stringify(res.data)) } catch {}
-            }
+            setRawData(res.data)
+            writeUserCache(user?.id, 'dashboard', res.data)
           }
         })
         .catch((err) => { if (!ignore) setError(err.message) })
@@ -53,9 +56,9 @@ export default function Dashboard() {
       ignore = true
       window.removeEventListener('selffin:refresh_data', fetchDashboard)
     }
-  }, [cacheKey])
+  }, [user?.id])
 
-  if (error) {
+  if (error && !rawData) {
     return (
       <div className="max-w-container-max mx-auto w-full px-4 sm:px-lg pt-xl">
         <div className="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-error/30">
@@ -66,24 +69,8 @@ export default function Dashboard() {
       </div>
     )
   }
-  if (!data) {
-    return (
-      <div className="flex flex-col w-full px-4 sm:px-lg">
-        <div className="max-w-container-max mx-auto w-full pt-xl md:pt-2xl flex flex-col gap-2xl pb-3xl">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm h-36 animate-pulse" />
-            ))}
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-lg">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm h-72 animate-pulse" />
-            ))}
-          </div>
-        </div>
-      </div>
-    )
-  }
+
+  const data = rawData || EMPTY_DASHBOARD
 
   const catData = data.expense_by_category.slice(0, 6)
   if (data.expense_by_category.length > 6) {
@@ -289,7 +276,7 @@ export default function Dashboard() {
               </Link>
             </div>
             <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden flex flex-col">
-              {data.recent.length === 0 ? (
+              {!rawData ? null : data.recent.length === 0 ? (
                 <div className="p-xl">
                   <EmptyState icon="receipt_long" title="No transactions yet" hint="Record your first income or expense to get started." />
                 </div>

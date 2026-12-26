@@ -4,7 +4,7 @@ import { usePageTitle } from '../hooks/ui'
 import { useAuth } from '../context/AuthContext'
 import { getBsMonthRange, shiftBsMonth } from '../lib/nepaliDate'
 import { money, percent, todayISO } from '../lib/format'
-import { Spinner } from '../components/ui/Feedback'
+import { readUserCache, writeUserCache } from '../lib/cache'
 import { EmptyState } from '../components/ui/EmptyState'
 import { Alert } from '../components/ui/Alert'
 import { CategoryIcon, Lightbulb3DIcon } from '../components/AppIcons'
@@ -120,6 +120,23 @@ function BudgetCategoryCard({ item, effectiveIncome }) {
   )
 }
 
+const DEFAULT_BUDGET_CATEGORIES = [
+  'Bills & Utilities',
+  'Debt & EMI',
+  'Education',
+  'Entertainment',
+  'Food & Dining',
+  'Gifts & Charity',
+  'Groceries',
+  'Health',
+  'Other',
+  'Personal Care',
+  'Rent',
+  'Savings & Investments',
+  'Shopping',
+  'Transport',
+].map((name, idx) => ({ category_id: `default-${idx}`, category_name: name, spent: 0 }))
+
 export default function Budgets() {
   usePageTitle('Budgets')
   const { user } = useAuth()
@@ -127,13 +144,18 @@ export default function Budgets() {
   const [anchorDate, setAnchorDate] = useState(() => shiftBsMonth(todayISO(), 0))
   const bsRange = useMemo(() => getBsMonthRange(anchorDate), [anchorDate])
   const period = `${bsRange.bsYear}-${String(bsRange.bsMonth).padStart(2, '0')}`
-  const [budgets, setBudgets] = useState(null)
-  const [monthlyIncome, setMonthlyIncome] = useState(0)
+  const initialCached = readUserCache(user?.id, `budgets_${period}`)
+  const [budgets, setBudgets] = useState(() => initialCached?.budgets || DEFAULT_BUDGET_CATEGORIES)
+  const [monthlyIncome, setMonthlyIncome] = useState(() => initialCached?.monthly_income || Number(user?.fixed_income) || 0)
   const [filterMode, setFilterMode] = useState('all')
   const [error, setError] = useState('')
 
   const load = useCallback(() => {
-    setBudgets(null)
+    const cached = readUserCache(user?.id, `budgets_${period}`)
+    if (cached?.budgets) {
+      setBudgets(cached.budgets)
+      setMonthlyIncome(cached.monthly_income || Number(user?.fixed_income) || 0)
+    }
     const rangeParams = bsRange
       ? `&start_date=${bsRange.startDate}&end_date=${bsRange.endDate}`
       : ''
@@ -142,9 +164,10 @@ export default function Budgets() {
         setBudgets(r.data.budgets)
         const inc = Number(r.data.monthly_income) || Number(r.data.base_salary) || Number(user?.fixed_income) || 0
         setMonthlyIncome(inc)
+        writeUserCache(user?.id, `budgets_${period}`, { budgets: r.data.budgets, monthly_income: inc })
       })
       .catch((err) => setError(err.message))
-  }, [period, bsRange, user?.fixed_income])
+  }, [period, bsRange, user?.id, user?.fixed_income])
 
   useEffect(load, [load])
 
@@ -239,7 +262,7 @@ export default function Budgets() {
                   </span>
                 )}
               </div>
-              {budgets === null ? <Spinner label="" /> : overCount > 0 ? (
+              {overCount > 0 ? (
                 <div className="p-3 rounded-xl bg-error/10 border border-error/30 text-error text-xs font-semibold flex items-start gap-2">
                   <span className="material-symbols-outlined text-[18px] shrink-0">error</span>
                   <span>
@@ -297,9 +320,7 @@ export default function Budgets() {
               </div>
             </div>
 
-            {budgets === null ? (
-              <div className="p-xl bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl border border-outline-variant/30"><Spinner label="" /></div>
-            ) : filteredBudgets.length === 0 ? (
+            {filteredBudgets.length === 0 ? (
               <div className="bg-surface-container-lowest dark:bg-[#1e293b] rounded-2xl p-xl border border-outline-variant/30">
                 <EmptyState
                   icon="category"

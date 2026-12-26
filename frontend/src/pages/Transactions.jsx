@@ -6,7 +6,7 @@ import { money, todayISO, addDays } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
 import { exportTransactionsPDF } from '../lib/pdfExport'
 import { formatDate, bsMonthStartISO, adToBs } from '../lib/nepaliDate'
-import { SkeletonRows } from '../components/ui/Feedback'
+import { readUserCache, writeUserCache } from '../lib/cache'
 import { EmptyState } from '../components/ui/EmptyState'
 import { Alert } from '../components/ui/Alert'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
@@ -29,7 +29,8 @@ export default function Transactions() {
   usePageTitle(activeTab === 'reports' ? 'Transactions & Reports' : 'Transactions')
   const { user } = useAuth()
   const location = useLocation()
-  const [txns, setTxns] = useState(null)
+  const [txns, setTxns] = useState(() => readUserCache(user?.id, 'txns_default') || [])
+  const [hasLoaded, setHasLoaded] = useState(() => Boolean(readUserCache(user?.id, 'txns_default')))
   const [accounts, setAccounts] = useState([])
   const [categories, setCategories] = useState([])
   const [activePreset, setActivePreset] = useState('month')
@@ -58,14 +59,22 @@ export default function Transactions() {
   const deleteBusyRef = useRef(false)
 
   const loadTxns = useCallback(() => {
-    setTxns(null)
     const params = new URLSearchParams()
     Object.entries(filters).forEach(([k, v]) => v && params.set(k, v))
+    const isDefaultMonth = !filters.type && !filters.category_id && !filters.search && filters.from === bsMonthStartISO()
     api
       .get(`/transactions.php?${params.toString()}`)
-      .then((res) => setTxns(res.data.transactions))
-      .catch((err) => setError(err.message))
-  }, [filters])
+      .then((res) => {
+        const rows = res.data.transactions || []
+        setTxns(rows)
+        setHasLoaded(true)
+        if (isDefaultMonth) writeUserCache(user?.id, 'txns_default', rows)
+      })
+      .catch((err) => {
+        setHasLoaded(true)
+        setError(err.message)
+      })
+  }, [filters, user?.id])
 
   useEffect(() => { loadTxns() }, [loadTxns])
 
@@ -215,7 +224,6 @@ export default function Transactions() {
   }
 
   const hasAnyFilter = Object.values(filters).some(Boolean)
-  const isInitialLoad = txns === null
 
   return (
     <div className="flex flex-col w-full px-4 sm:px-lg">
@@ -413,8 +421,8 @@ export default function Transactions() {
         {/* Ledger Table */}
         <div className="bg-surface-container rounded-xl shadow-sm overflow-hidden relative">
           
-          {isInitialLoad ? (
-             <div className="p-4"><SkeletonRows rows={8} cols={5} /></div>
+          {!hasLoaded && filtered.length === 0 ? (
+            <div className="p-xl bg-surface min-h-[180px]" />
           ) : filtered.length === 0 ? (
              <div className="p-xl bg-surface">
               <EmptyState

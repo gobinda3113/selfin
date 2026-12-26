@@ -5,9 +5,9 @@ import { money, moneyCompact, percent, todayISO, addDays } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
 import { exportTransactionsPDF } from '../lib/pdfExport'
 import { formatDate, bsMonthStartISO, bsYearStartISO, adToBs } from '../lib/nepaliDate'
+import { readUserCache, writeUserCache } from '../lib/cache'
 import { DonutChart } from '../components/Charts'
 import BsDateInput from '../components/BsDateInput'
-import { Spinner } from '../components/ui/Feedback'
 import { EmptyState } from '../components/ui/EmptyState'
 
 const EXPENSE_COLORS = ['#f43f5e', '#e11d48', '#fb7185', '#f97316', '#f59e0b', '#a855f7']
@@ -35,18 +35,36 @@ export default function Reports({ embedded = false } = {}) {
   }))
   const [preset, setPreset] = useState('month')
   const [viewType, setViewType] = useState('expense')
-  const [txns, setTxns] = useState(null)
+  const initialCachedReports = readUserCache(user?.id, `reports_${range.from}_${range.to}`)
+  const [txns, setTxns] = useState(() => initialCachedReports || [])
+  const [hasLoaded, setHasLoaded] = useState(() => Boolean(initialCachedReports))
   const [error, setError] = useState('')
 
   useEffect(() => {
     let ignore = false
-    setTxns(null)
+    const key = `reports_${range.from}_${range.to}`
+    const cached = readUserCache(user?.id, key)
+    if (cached) {
+      setTxns(cached)
+      setHasLoaded(true)
+    }
     const params = new URLSearchParams({ from: range.from, to: range.to })
     api.get(`/transactions.php?${params}`)
-      .then((res) => { if (!ignore) setTxns(res.data.transactions) })
-      .catch((err) => { if (!ignore) setError(err.message) })
+      .then((res) => {
+        if (!ignore) {
+          setTxns(res.data.transactions || [])
+          setHasLoaded(true)
+          writeUserCache(user?.id, key, res.data.transactions || [])
+        }
+      })
+      .catch((err) => {
+        if (!ignore) {
+          setHasLoaded(true)
+          setError(err.message)
+        }
+      })
     return () => { ignore = true }
-  }, [range])
+  }, [range, user?.id])
 
   const stats = useMemo(() => {
     const list = txns || []
@@ -254,10 +272,7 @@ export default function Reports({ embedded = false } = {}) {
           </div>
         )}
 
-        {txns === null && !error ? (
-          <div className="py-xl"><Spinner label="" /></div>
-        ) : (
-          <>
+        <>
             {/* High-level Totals with Interactive Clickable Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
               {/* Total Income Card */}
@@ -399,7 +414,9 @@ export default function Reports({ embedded = false } = {}) {
                   </span>
                 </div>
                 
-                {activePie.length === 0 ? (
+                {!hasLoaded && activePie.length === 0 ? (
+                  <div className="flex-1 min-h-[250px]" />
+                ) : activePie.length === 0 ? (
                   <div className="flex-1 flex flex-col items-center justify-center">
                     <EmptyState
                       icon={isIncome ? 'account_balance_wallet' : 'donut_small'}
@@ -454,7 +471,9 @@ export default function Reports({ embedded = false } = {}) {
                   </button>
                 </div>
                 
-                {activePie.length === 0 ? (
+                {!hasLoaded && activePie.length === 0 ? (
+                  <div className="flex-1 min-h-[250px]" />
+                ) : activePie.length === 0 ? (
                   <div className="py-xl">
                     <EmptyState
                       icon={isIncome ? 'account_balance_wallet' : 'leaderboard'}
@@ -520,7 +539,6 @@ export default function Reports({ embedded = false } = {}) {
               </div>
             </div>
           </>
-        )}
     </div>
   )
 
