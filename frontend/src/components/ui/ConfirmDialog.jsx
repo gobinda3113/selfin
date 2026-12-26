@@ -110,9 +110,9 @@ export default function ConfirmDialog({
           </p>
         </div>
 
-        {/* Clean summary preview card of the item being deleted */}
+        {/* Clean cardless summary details directly inside dialog */}
         {children && (
-          <div className="mt-5 rounded-xl bg-slate-50/90 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700/80 px-4 py-3.5 text-sm text-left">
+          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-left">
             {children}
           </div>
         )}

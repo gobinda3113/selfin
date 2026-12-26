@@ -561,7 +561,7 @@ export default function Transactions() {
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 flex items-center justify-center shrink-0">
                   <CategoryIcon
                     name={deletingTxn.category_name || (deletingTxn.type === 'income' ? 'Salary' : 'Other')}
                     type={deletingTxn.type}
@@ -572,8 +572,8 @@ export default function Transactions() {
                   <p className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
                     {deletingTxn.description?.trim() || deletingTxn.category_name || (deletingTxn.type === 'income' ? 'Income Entry' : 'Expense Entry')}
                   </p>
-                  <span className="inline-block text-[11px] font-medium text-slate-500 dark:text-slate-400 capitalize">
-                    {deletingTxn.type === 'income' ? 'Income' : 'Expense'} transaction
+                  <span className="inline-block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    {deletingTxn.type === 'income' ? 'Income Entry' : 'Expense Entry'}
                   </span>
                 </div>
               </div>
