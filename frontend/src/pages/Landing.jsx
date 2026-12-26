@@ -146,7 +146,7 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* How It Works Section (light-yellow backdrop with 3 light-reddish bordered cards) */}
+          {/* How It Works Section (light-yellow backdrop with 3 soft lavender bordered cards) */}
           <section id="how-it-works" className="py-2xl sm:py-3xl bg-[#fef9d8]/65 dark:bg-slate-900 border-y border-amber-200/70 dark:border-slate-800 relative z-20 scroll-mt-20">
             <div className="max-w-container-max mx-auto px-lg flex flex-col gap-xl">
               <div className="text-center max-w-2xl mx-auto">
@@ -154,8 +154,8 @@ export default function Landing() {
                 <p className="font-body-lg text-body-lg text-on-surface-variant">From daily spending to financial clarity in three simple steps.</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
-                <article className="bg-[#fff1f2] dark:bg-slate-950 border border-rose-200/80 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-rose-100/85 dark:bg-slate-800 text-rose-700 dark:text-rose-400">
+                <article className="bg-[#f3edff] dark:bg-slate-950 border border-violet-200/85 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-violet-100 dark:bg-slate-800 text-violet-700 dark:text-violet-300">
                     <span className="material-symbols-outlined text-[24px]" aria-hidden="true">add_circle</span>
                   </span>
                   <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Record &amp; Track Flow</h3>
@@ -164,8 +164,8 @@ export default function Landing() {
                   </p>
                 </article>
 
-                <article className="bg-[#fff1f2] dark:bg-slate-950 border border-rose-200/80 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-rose-100/85 dark:bg-slate-800 text-rose-700 dark:text-rose-400">
+                <article className="bg-[#f3edff] dark:bg-slate-950 border border-violet-200/85 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-violet-100 dark:bg-slate-800 text-violet-700 dark:text-violet-300">
                     <span className="material-symbols-outlined text-[24px]" aria-hidden="true">tune</span>
                   </span>
                   <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Smart Category Limits</h3>
@@ -174,8 +174,8 @@ export default function Landing() {
                   </p>
                 </article>
 
-                <article className="bg-[#fff1f2] dark:bg-slate-950 border border-rose-200/80 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-rose-100/85 dark:bg-slate-800 text-rose-700 dark:text-rose-400">
+                <article className="bg-[#f3edff] dark:bg-slate-950 border border-violet-200/85 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-violet-100 dark:bg-slate-800 text-violet-700 dark:text-violet-300">
                     <span className="material-symbols-outlined text-[24px]" aria-hidden="true">description</span>
                   </span>
                   <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Review &amp; Export</h3>
@@ -187,7 +187,7 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* Features Bento Grid (Light-Yellow Page + Light-Reddish & Emerald Cards) */}
+          {/* Features Bento Grid (Light-Yellow Page + Soft Lavender & Emerald Cards) */}
           <section id="features" className="py-2xl sm:py-3xl bg-[#fefce8] dark:bg-slate-950 scroll-mt-20">
             <div className="max-w-container-max mx-auto px-lg flex flex-col gap-xl">
               <div className="max-w-2xl">
@@ -196,10 +196,10 @@ export default function Landing() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
-                {/* Bikram Sambat Calendar Card (Light Reddish Theme + 3D Calendar Icon) */}
-                <article className="lg:col-span-7 bg-[#fff1f2] dark:bg-slate-900 border border-rose-200/80 dark:border-slate-800 rounded-2xl p-xl flex flex-col justify-between gap-lg shadow-xs">
+                {/* Bikram Sambat Calendar Card (Soft Lavender Theme + 3D Calendar Icon) */}
+                <article className="lg:col-span-7 bg-[#f3edff] dark:bg-slate-900 border border-violet-200/85 dark:border-slate-800 rounded-2xl p-xl flex flex-col justify-between gap-lg shadow-xs">
                   <div className="flex flex-col gap-sm">
-                    <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 border border-rose-200/75 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-xs">
+                    <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 border border-violet-200/80 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-xs">
                       <img src={calendar3dIcon} alt="Bikram Sambat Calendar" className="w-full h-full object-contain" />
                     </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface">Bikram Sambat (B.S.) Calendar</h3>
@@ -208,14 +208,14 @@ export default function Landing() {
                     </p>
                   </div>
 
-                  <div className="bg-white dark:bg-slate-950 border border-rose-200/75 dark:border-slate-800 rounded-xl p-md flex flex-col gap-sm">
+                  <div className="bg-white dark:bg-slate-950 border border-violet-200/80 dark:border-slate-800 rounded-xl p-md flex flex-col gap-sm">
                     <div className="flex items-center justify-between">
                       <span className="font-label-md text-xs uppercase tracking-wider text-on-surface-variant">Recent Items</span>
                       <span className="px-2.5 py-0.5 rounded-full bg-primary text-on-primary text-xs font-semibold">
                         Manual / CSV
                       </span>
                     </div>
-                    <div className="flex flex-col divide-y divide-rose-100 dark:divide-slate-800">
+                    <div className="flex flex-col divide-y divide-violet-100 dark:divide-slate-800">
                       <div className="py-2.5 flex items-center justify-between gap-md">
                         <span className="font-body-md text-body-sm text-on-surface">Khaja &amp; Groceries</span>
                         <span className="font-mono-finance text-body-sm text-on-surface tabular-nums">Rs. 3,500</span>
@@ -263,10 +263,10 @@ export default function Landing() {
                   </div>
                 </article>
 
-                {/* Clean Statements & Exports Card (Light Reddish & 3D Download Icon) */}
-                <article className="lg:col-span-12 bg-[#fff1f2] dark:bg-slate-900 border border-rose-200/80 dark:border-slate-800 rounded-2xl p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center shadow-xs">
+                {/* Clean Statements & Exports Card (Soft Lavender & 3D Download Icon) */}
+                <article className="lg:col-span-12 bg-[#f3edff] dark:bg-slate-900 border border-violet-200/85 dark:border-slate-800 rounded-2xl p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center shadow-xs">
                   <div className="lg:col-span-6 flex flex-col gap-md">
-                    <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 border border-rose-200/75 dark:border-slate-700 flex items-center justify-center p-1 shadow-xs">
+                    <div className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 border border-violet-200/80 dark:border-slate-700 flex items-center justify-center p-1 shadow-xs">
                       <Download3DIcon className="w-10 h-10" />
                     </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface">Clean Statements &amp; Exports</h3>
@@ -290,12 +290,12 @@ export default function Landing() {
                   </div>
 
                   {/* Clean Period Summary Table */}
-                  <div className="lg:col-span-6 bg-white dark:bg-slate-950 border border-rose-200/75 dark:border-slate-800 rounded-xl p-lg flex flex-col gap-md">
-                    <div className="flex items-center justify-between pb-sm border-b border-rose-100 dark:border-slate-800">
+                  <div className="lg:col-span-6 bg-white dark:bg-slate-950 border border-violet-200/80 dark:border-slate-800 rounded-xl p-lg flex flex-col gap-md">
+                    <div className="flex items-center justify-between pb-sm border-b border-violet-100 dark:border-slate-800">
                       <span className="font-label-md text-sm font-semibold text-on-surface">B.S. Period Summary</span>
                       <span className="font-label-md text-xs text-on-surface-variant">FY 2082/83</span>
                     </div>
-                    <div className="flex flex-col divide-y divide-rose-100 dark:divide-slate-800">
+                    <div className="flex flex-col divide-y divide-violet-100 dark:divide-slate-800">
                       <div className="py-3 grid grid-cols-3 items-center gap-md">
                         <span className="font-label-md text-sm font-medium text-on-surface">Baisakh</span>
                         <span className="font-mono-finance text-sm text-on-surface-variant tabular-nums text-right">Rs. 24,100</span>
