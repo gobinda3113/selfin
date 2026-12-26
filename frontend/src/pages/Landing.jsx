@@ -108,14 +108,10 @@ export default function Landing() {
         )}
       </header>
 
-      <main className="w-full pt-20 bg-surface">
+      <main className="w-full pt-20 bg-white dark:bg-slate-950">
         <div className="flex flex-col w-full relative overflow-x-hidden">
-          {/* Hero Section */}
-          <section className="relative w-full min-h-[90vh] flex items-center bg-surface-container-low overflow-hidden">
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-primary-fixed/20 blur-[120px] mix-blend-multiply dark:mix-blend-screen opacity-50 dark:opacity-20"></div>
-              <div className="absolute bottom-[-20%] left-[-10%] w-[800px] h-[800px] rounded-full bg-tertiary-fixed/30 blur-[150px] mix-blend-multiply dark:mix-blend-screen opacity-40 dark:opacity-15"></div>
-            </div>
+          {/* Hero Section (kept layout & mascot; clean white background) */}
+          <section className="relative w-full min-h-[90vh] flex items-center bg-white dark:bg-slate-950 overflow-hidden">
             <div className="max-w-container-max mx-auto px-lg w-full relative z-10 grid grid-cols-1 md:grid-cols-12 gap-lg pt-2xl md:pt-0 items-center">
               <div className="md:col-span-7 flex flex-col justify-center items-start">
                 <h1 className="text-3xl sm:text-4xl md:text-display-lg font-bold text-on-surface mb-lg max-w-2xl leading-tight">
@@ -148,156 +144,173 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* How It Works Section */}
-          <section id="how-it-works" className="py-2xl sm:py-3xl bg-surface relative z-20 scroll-mt-20">
-            <div className="max-w-container-max mx-auto px-lg">
-              <div className="text-center max-w-2xl mx-auto mb-2xl">
+          {/* How It Works Section (3 bordered cards from HTML template) */}
+          <section id="how-it-works" className="py-2xl sm:py-3xl bg-white dark:bg-slate-900 border-y border-outline-variant/40 dark:border-slate-800 relative z-20 scroll-mt-20">
+            <div className="max-w-container-max mx-auto px-lg flex flex-col gap-xl">
+              <div className="text-center max-w-2xl mx-auto">
                 <h2 className="font-headline-lg text-headline-lg text-on-surface mb-sm">Frictionless Finance</h2>
-                <p className="font-body-lg text-body-lg text-on-surface-variant">From daily spending to financial freedom in three simple steps.</p>
+                <p className="font-body-lg text-body-lg text-on-surface-variant">From daily spending to financial clarity in three simple steps.</p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-xl relative">
-                <div className="hidden md:block absolute top-12 left-[15%] right-[15%] h-0.5 bg-outline-variant/30 z-0"></div>
-                <div className="relative z-10 flex flex-col items-center text-center group">
-                  <div className="w-24 h-24 rounded-full bg-surface-container-highest shadow-sm flex items-center justify-center mb-lg group-hover:-translate-y-2 transition-transform duration-300 group-hover:shadow-md group-hover:bg-primary-container">
-                    <span className="material-symbols-outlined text-4xl text-primary group-hover:text-on-primary-container transition-colors">add_circle</span>
-                  </div>
-                  <div className="bg-surface px-md py-xs rounded-full border border-outline-variant absolute top-0 -translate-y-1/2">
-                    <span className="font-label-md text-label-md text-on-surface-variant">01</span>
-                  </div>
-                  <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Record & Track Flow</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Log Cash and Bank transactions, import bank CSV files, and track every date in native Bikram Sambat (B.S.).</p>
-                </div>
-                <div className="relative z-10 flex flex-col items-center text-center group mt-xl md:mt-0">
-                  <div className="w-24 h-24 rounded-full bg-surface-container-highest shadow-sm flex items-center justify-center mb-lg group-hover:-translate-y-2 transition-transform duration-300 group-hover:shadow-md group-hover:bg-primary-container">
-                    <span className="material-symbols-outlined text-4xl text-primary group-hover:text-on-primary-container transition-colors">pie_chart</span>
-                  </div>
-                  <div className="bg-surface px-md py-xs rounded-full border border-outline-variant absolute top-0 md:top-0 -translate-y-1/2">
-                    <span className="font-label-md text-label-md text-on-surface-variant">02</span>
-                  </div>
-                  <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Smart Category Limits</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Auto-calculated recommended budgets based on monthly income to track category spending clearly.</p>
-                </div>
-                <div className="relative z-10 flex flex-col items-center text-center group mt-xl md:mt-0">
-                  <div className="w-24 h-24 rounded-full bg-surface-container-highest shadow-sm flex items-center justify-center mb-lg group-hover:-translate-y-2 transition-transform duration-300 group-hover:shadow-md group-hover:bg-primary-container">
-                    <span className="material-symbols-outlined text-4xl text-primary group-hover:text-on-primary-container transition-colors">monitoring</span>
-                  </div>
-                  <div className="bg-surface px-md py-xs rounded-full border border-outline-variant absolute top-0 md:top-0 -translate-y-1/2">
-                    <span className="font-label-md text-label-md text-on-surface-variant">03</span>
-                  </div>
-                  <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Analyze & Export</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Review income vs. expense breakdowns in Bikram Sambat, track category utilization, and export PDF statements.</p>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+                <article className="bg-surface dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-high dark:bg-slate-800 text-primary">
+                    <span className="material-symbols-outlined text-[24px]" aria-hidden="true">add_circle</span>
+                  </span>
+                  <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Record &amp; Track Flow</h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant">
+                    Log Cash and Bank transactions, import bank CSV files, and track every date in native Bikram Sambat (B.S.).
+                  </p>
+                </article>
+
+                <article className="bg-surface dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-high dark:bg-slate-800 text-primary">
+                    <span className="material-symbols-outlined text-[24px]" aria-hidden="true">tune</span>
+                  </span>
+                  <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Smart Category Limits</h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant">
+                    Auto-calculated recommended budgets based on monthly income to keep category spending clear.
+                  </p>
+                </article>
+
+                <article className="bg-surface dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl flex flex-col gap-md h-full shadow-xs hover:shadow-md transition-shadow">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-high dark:bg-slate-800 text-primary">
+                    <span className="material-symbols-outlined text-[24px]" aria-hidden="true">description</span>
+                  </span>
+                  <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Review &amp; Export</h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant">
+                    Review clean income and expense ledgers in Bikram Sambat, check category limits, and export PDF statements.
+                  </p>
+                </article>
               </div>
             </div>
           </section>
 
-          {/* Features Bento Grid */}
-          <section id="features" className="py-2xl sm:py-3xl bg-surface-container-lowest scroll-mt-20">
-            <div className="max-w-container-max mx-auto px-lg">
-              <div className="mb-2xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
-                <div className="max-w-2xl">
-                  <div className="font-label-md text-label-md text-primary tracking-widest uppercase mb-sm">Architecture & Capabilities</div>
-                  <h2 className="font-headline-lg text-headline-lg text-on-surface">Built for smarter personal finance in Nepal.</h2>
-                </div>
+          {/* Features Bento Grid (Clean, Zero Charts) */}
+          <section id="features" className="py-2xl sm:py-3xl bg-surface dark:bg-slate-950 scroll-mt-20">
+            <div className="max-w-container-max mx-auto px-lg flex flex-col gap-xl">
+              <div className="max-w-2xl">
+                <div className="font-label-md text-label-md text-primary tracking-widest uppercase mb-sm">Architecture &amp; Capabilities</div>
+                <h2 className="font-headline-lg text-headline-lg text-on-surface">Built for smarter personal finance in Nepal.</h2>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-lg auto-rows-[minmax(300px,_auto)]">
-                <div className="md:col-span-8 bg-surface-container shadow-sm hover:shadow-md transition-shadow duration-300 rounded-2xl p-xl flex flex-col relative overflow-hidden group md:min-h-[400px]">
-                  <div className="relative z-20 mb-lg md:mb-xl max-w-md">
-                    <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mb-md shadow-sm">
-                      <span className="material-symbols-outlined text-primary">edit_note</span>
-                    </div>
-                    <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Bikram Sambat (B.S.) Calendar</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant relative z-20">Track income, expenses, and monthly budgets natively with interactive Bikram Sambat (B.S.) calendar filtering.</p>
-                  </div>
-                  <div className="relative md:absolute md:right-0 md:bottom-0 w-full md:w-[55%] max-w-[400px] h-auto md:translate-x-8 md:translate-y-8 bg-surface rounded-2xl md:rounded-none md:rounded-tl-2xl shadow-xl border border-outline-variant/20 p-md flex flex-col gap-sm md:group-hover:translate-x-2 md:group-hover:translate-y-2 transition-transform duration-500 z-10">
-                    <div className="flex justify-between items-center border-b border-outline-variant/30 pb-sm">
-                      <span className="font-label-md text-label-md text-on-surface-variant uppercase">Recent Items</span>
-                      <span className="font-label-md text-label-md bg-primary-container text-on-primary-container px-2 py-1 rounded-full">Manual / CSV</span>
-                    </div>
-                    <div className="flex items-center justify-between p-sm bg-surface-container-lowest rounded-lg shadow-sm">
-                      <div className="flex items-center gap-sm">
-                        <span className="material-symbols-outlined text-tertiary">restaurant</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Khaja & Groceries</span>
-                      </div>
-                      <span className="font-mono-finance text-body-sm text-on-surface">Rs. 3,500</span>
-                    </div>
-                    <div className="flex items-center justify-between p-sm bg-surface-container-lowest rounded-lg shadow-sm opacity-70">
-                      <div className="flex items-center gap-sm">
-                        <span className="material-symbols-outlined text-tertiary">bolt</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Electricity & Water (Bank)</span>
-                      </div>
-                      <span className="font-mono-finance text-body-sm text-on-surface">Rs. 1,450</span>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="md:col-span-4 bg-inverse-surface text-inverse-on-surface dark:border dark:border-slate-700/80 shadow-sm hover:shadow-lg transition-shadow duration-300 rounded-2xl p-xl flex flex-col relative overflow-hidden group">
-                  <div className="relative z-10">
-                    <div className="w-12 h-12 rounded-xl bg-inverse-primary/20 flex items-center justify-center mb-md">
-                      <span className="material-symbols-outlined text-inverse-primary">donut_large</span>
-                    </div>
-                    <h3 className="font-headline-md text-headline-md text-inverse-on-surface mb-sm">Auto-Scaled Budgets</h3>
-                    <p className="font-body-md text-body-md text-slate-300">Monthly category limits auto-scale with your income and visually highlight spending utilization in Budgets.</p>
-                  </div>
-                  <div className="mt-auto pt-xl relative z-10 flex justify-center">
-                    <div className="relative w-32 h-32">
-                      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                        <circle className="text-tertiary-fixed-dim/20" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" strokeWidth="8"></circle>
-                        <circle className="text-primary transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" strokeDasharray="251.2" strokeDashoffset="50.24" strokeWidth="8"></circle>
-                      </svg>
-                      <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="font-headline-sm text-headline-sm text-primary">80%</span>
-                        <span className="font-label-md text-label-md text-slate-300 uppercase text-[10px]">Utilized</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
 
-                <div className="md:col-span-12 bg-surface-container-low shadow-sm rounded-2xl overflow-hidden flex flex-col md:flex-row border border-outline-variant/10">
-                  <div className="p-xl md:w-1/2 flex flex-col justify-center">
-                    <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mb-md shadow-sm">
-                      <span className="material-symbols-outlined text-primary">bar_chart</span>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+                {/* Bikram Sambat Calendar Card */}
+                <article className="lg:col-span-7 bg-surface-container-low dark:bg-slate-900 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl flex flex-col justify-between gap-lg shadow-xs">
+                  <div className="flex flex-col gap-sm">
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-lowest dark:bg-slate-800 text-primary border border-outline-variant/40 dark:border-slate-700">
+                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+                    </span>
+                    <h3 className="font-headline-md text-headline-md text-on-surface">Bikram Sambat (B.S.) Calendar</h3>
+                    <p className="font-body-md text-body-md text-on-surface-variant max-w-prose">
+                      Track income, expenses, and monthly budgets natively with interactive Bikram Sambat (B.S.) month and year filtering.
+                    </p>
+                  </div>
+
+                  <div className="bg-surface-container-lowest dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-xl p-md flex flex-col gap-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="font-label-md text-xs uppercase tracking-wider text-on-surface-variant">Recent Items</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-primary text-on-primary text-xs font-semibold">
+                        Manual / CSV
+                      </span>
                     </div>
-                    <h3 className="font-headline-md text-headline-md text-on-surface mb-sm">Visual Analytics &amp; Reports</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant mb-lg">Gain practical financial clarity with category spend breakdowns, Bikram Sambat period filtering, savings rate tracking, and 1-click PDF exports.</p>
-                    <ul className="space-y-sm">
+                    <div className="flex flex-col divide-y divide-outline-variant/30 dark:divide-slate-800">
+                      <div className="py-2.5 flex items-center justify-between gap-md">
+                        <span className="font-body-md text-body-sm text-on-surface">Khaja &amp; Groceries</span>
+                        <span className="font-mono-finance text-body-sm text-on-surface tabular-nums">Rs. 3,500</span>
+                      </div>
+                      <div className="py-2.5 flex items-center justify-between gap-md">
+                        <span className="font-body-md text-body-sm text-on-surface">Electricity &amp; Water (Bank)</span>
+                        <span className="font-mono-finance text-body-sm text-on-surface tabular-nums">Rs. 1,450</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                {/* Auto-Scaled Budgets Card (Progress Bars, No Donut Chart) */}
+                <article className="lg:col-span-5 bg-inverse-surface text-inverse-on-surface dark:bg-slate-900 dark:border dark:border-slate-800 rounded-2xl p-xl flex flex-col justify-between gap-lg shadow-xs">
+                  <div className="flex flex-col gap-sm">
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 text-inverse-primary border border-white/10">
+                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+                    </span>
+                    <h3 className="font-headline-md text-headline-md text-white">Auto-Scaled Budgets</h3>
+                    <p className="font-body-md text-body-md text-slate-300">
+                      Monthly category limits scale with your income and show remaining headroom in clean NPR figures.
+                    </p>
+                  </div>
+
+                  <div className="bg-black/20 dark:bg-slate-950/60 border border-white/10 rounded-xl p-md flex flex-col gap-md">
+                    <div className="flex flex-col gap-xs">
+                      <div className="flex items-center justify-between text-xs sm:text-sm">
+                        <span className="font-medium text-white">Groceries</span>
+                        <span className="font-mono-finance text-xs text-[#34d399] tabular-nums">Rs. 12,000 / 15,000</span>
+                      </div>
+                      <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                        <div className="h-full w-4/5 bg-[#34d399] rounded-full"></div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-xs">
+                      <div className="flex items-center justify-between text-xs sm:text-sm">
+                        <span className="font-medium text-white">Utilities</span>
+                        <span className="font-mono-finance text-xs text-slate-300 tabular-nums">Rs. 4,200 / 6,000</span>
+                      </div>
+                      <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                        <div className="h-full w-2/3 bg-primary-container rounded-full"></div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                {/* Clean Statements & Exports Card (Table Summary, No Bar Chart) */}
+                <article className="lg:col-span-12 bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/40 dark:border-slate-800 rounded-2xl p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center shadow-xs">
+                  <div className="lg:col-span-6 flex flex-col gap-md">
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-low dark:bg-slate-800 text-primary">
+                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                    </span>
+                    <h3 className="font-headline-md text-headline-md text-on-surface">Clean Statements &amp; Exports</h3>
+                    <p className="font-body-md text-body-md text-on-surface-variant max-w-prose">
+                      Gain practical financial clarity with structured category summaries, Bikram Sambat period filtering, savings rate tracking, and 1-click PDF exports.
+                    </p>
+                    <ul className="flex flex-col gap-sm pt-xs">
                       <li className="flex items-center gap-sm">
-                        <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Interactive Income &amp; Expense Breakdown Charts</span>
+                        <span className="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">check_circle</span>
+                        <span className="font-body-md text-body-sm text-on-surface">Structured Income &amp; Expense Ledgers</span>
                       </li>
                       <li className="flex items-center gap-sm">
-                        <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">Bikram Sambat (B.S.) Month, YTD &amp; Custom Date Filtering</span>
+                        <span className="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">check_circle</span>
+                        <span className="font-body-md text-body-sm text-on-surface">Bikram Sambat (B.S.) Month, YTD &amp; Custom Filtering</span>
                       </li>
                       <li className="flex items-center gap-sm">
-                        <span className="material-symbols-outlined text-primary text-[20px]">check</span>
-                        <span className="font-body-sm text-body-sm text-on-surface">1-Click PDF &amp; CSV statement exports</span>
+                        <span className="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">check_circle</span>
+                        <span className="font-body-md text-body-sm text-on-surface">1-Click PDF &amp; CSV Statement Exports</span>
                       </li>
                     </ul>
                   </div>
-                  <div className="md:w-1/2 relative min-h-[300px] bg-surface-container-lowest p-lg flex items-center justify-center border-l border-outline-variant/10">
-                    <div className="w-full max-w-sm h-48 flex items-end gap-2 justify-between">
-                      <div className="w-1/6 bg-surface-container hover:bg-tertiary transition-colors h-[40%] rounded-t-sm relative group cursor-pointer">
-                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-label-md text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Rs.12k</div>
-                      </div>
-                      <div className="w-1/6 bg-surface-container hover:bg-tertiary transition-colors h-[60%] rounded-t-sm relative group cursor-pointer">
-                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-label-md text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Rs.18k</div>
-                      </div>
-                      <div className="w-1/6 bg-primary h-[90%] rounded-t-sm relative group cursor-pointer shadow-md">
-                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-label-md text-[10px] px-2 py-1 rounded opacity-100 transition-opacity">Rs.27k</div>
-                      </div>
-                      <div className="w-1/6 bg-surface-container hover:bg-tertiary transition-colors h-[30%] rounded-t-sm relative group cursor-pointer">
-                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-label-md text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Rs.9k</div>
-                      </div>
-                      <div className="w-1/6 bg-error/80 h-[70%] rounded-t-sm relative group cursor-pointer">
-                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-error text-on-error font-label-md text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Rs.21k</div>
-                      </div>
+
+                  {/* Clean Period Summary Table */}
+                  <div className="lg:col-span-6 bg-surface dark:bg-slate-950 border border-outline-variant/40 dark:border-slate-800 rounded-xl p-lg flex flex-col gap-md">
+                    <div className="flex items-center justify-between pb-sm border-b border-outline-variant/30 dark:border-slate-800">
+                      <span className="font-label-md text-sm font-semibold text-on-surface">B.S. Period Summary</span>
+                      <span className="font-label-md text-xs text-on-surface-variant">FY 2082/83</span>
                     </div>
-                    <div className="absolute bottom-4 left-lg right-lg flex justify-between px-2 font-label-md text-label-md text-on-surface-variant text-[10px]">
-                      <span>Bai</span><span>Jet</span><span className="text-primary font-bold">Asar</span><span>Shr</span><span>Bha</span>
+                    <div className="flex flex-col divide-y divide-outline-variant/30 dark:divide-slate-800">
+                      <div className="py-3 grid grid-cols-3 items-center gap-md">
+                        <span className="font-label-md text-sm font-medium text-on-surface">Baisakh</span>
+                        <span className="font-mono-finance text-sm text-on-surface-variant tabular-nums text-right">Rs. 24,100</span>
+                        <span className="font-label-md text-xs font-semibold text-primary text-right">On Budget</span>
+                      </div>
+                      <div className="py-3 grid grid-cols-3 items-center gap-md">
+                        <span className="font-label-md text-sm font-medium text-on-surface">Jestha</span>
+                        <span className="font-mono-finance text-sm text-on-surface-variant tabular-nums text-right">Rs. 26,800</span>
+                        <span className="font-label-md text-xs font-semibold text-primary text-right">On Budget</span>
+                      </div>
+                      <div className="py-3 grid grid-cols-3 items-center gap-md">
+                        <span className="font-label-md text-sm font-medium text-on-surface">Asar</span>
+                        <span className="font-mono-finance text-sm font-semibold text-on-surface tabular-nums text-right">Rs. 27,400</span>
+                        <span className="font-label-md text-xs font-semibold text-primary text-right">67.8% Saved</span>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </article>
               </div>
             </div>
           </section>
