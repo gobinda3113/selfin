@@ -16,16 +16,50 @@ export default function ConfirmDialog({
   children = null,
 }) {
   const ref = useRef(null)
-  useFocusTrap(open, ref, onClose)
+  useFocusTrap(open, ref, () => {
+    if (!loading) onClose?.()
+  })
 
+  // Freeze page scroll completely while open so background content never shifts or scrolls
   useEffect(() => {
-    if (!open) return
-    const onKey = (e) => {
-      if (e.key === 'Escape' && !loading) onClose?.()
+    if (!open) return undefined
+    const html = document.documentElement
+    const body = document.body
+    const scrollY = window.scrollY || html.scrollTop || 0
+    const scrollbarWidth = window.innerWidth - html.clientWidth
+
+    const prevHtmlOverflow = html.style.overflow
+    const prevBodyOverflow = body.style.overflow
+    const prevBodyPosition = body.style.position
+    const prevBodyTop = body.style.top
+    const prevBodyLeft = body.style.left
+    const prevBodyRight = body.style.right
+    const prevBodyWidth = body.style.width
+    const prevBodyPaddingRight = body.style.paddingRight
+
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollY}px`
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.width = '100%'
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, loading, onClose])
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow
+      body.style.overflow = prevBodyOverflow
+      body.style.position = prevBodyPosition
+      body.style.top = prevBodyTop
+      body.style.left = prevBodyLeft
+      body.style.right = prevBodyRight
+      body.style.width = prevBodyWidth
+      body.style.paddingRight = prevBodyPaddingRight
+      window.scrollTo(0, scrollY)
+    }
+  }, [open])
 
   if (!open) return null
 
@@ -33,7 +67,7 @@ export default function ConfirmDialog({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 animate-fade-in"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/55 backdrop-blur-md p-4 sm:p-6 overscroll-none touch-none animate-fade-in"
       onMouseDown={(e) => {
         if (!loading && e.target === e.currentTarget) onClose?.()
       }}
@@ -44,54 +78,52 @@ export default function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-desc"
-        className="w-full max-w-md overflow-hidden rounded-3xl bg-surface-container-lowest dark:bg-[#1e293b] p-6 sm:p-7 shadow-2xl border border-outline-variant/30 dark:border-slate-700 text-on-surface dark:text-slate-100 transition-all animate-[fadeIn_0.18s_ease-out]"
+        className="relative w-full max-w-[430px] max-h-[90dvh] overflow-y-auto overscroll-contain touch-auto rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-[0_24px_64px_-12px_rgba(15,23,42,0.3)] border border-slate-200/80 dark:border-slate-700/80 text-on-surface dark:text-slate-100 transition-all animate-[fadeIn_0.16s_ease-out]"
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start gap-4 mb-4">
+        <div className="flex flex-col items-center text-center pt-1">
           <div
-            className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-xs ${
+            className={`w-16 h-16 rounded-2xl flex items-center justify-center shadow-xs ring-1 ${
               isDanger
-                ? 'bg-rose-50 dark:bg-rose-500/15'
-                : 'bg-amber-50 dark:bg-amber-500/15'
+                ? 'bg-rose-50 dark:bg-rose-500/15 ring-rose-200/75 dark:ring-rose-500/30'
+                : 'bg-amber-50 dark:bg-amber-500/15 ring-amber-200/75 dark:ring-amber-500/30'
             }`}
           >
             {isDanger ? (
-              <TrashBin3DIcon className="w-9 h-9" />
+              <TrashBin3DIcon className="w-11 h-11" />
             ) : (
-              <WarningBadge3DIcon className="w-9 h-9" />
+              <WarningBadge3DIcon className="w-11 h-11" />
             )}
           </div>
 
-          <div className="flex-1 min-w-0 pt-0.5">
-            <h3
-              id="confirm-dialog-title"
-              className="text-lg sm:text-xl font-bold text-on-surface dark:text-slate-100 tracking-tight leading-snug"
-            >
-              {title}
-            </h3>
-            <p
-              id="confirm-dialog-desc"
-              className="text-body-sm text-on-surface-variant dark:text-slate-300 mt-1 leading-relaxed"
-            >
-              {message}
-            </p>
-          </div>
+          <h3
+            id="confirm-dialog-title"
+            className="mt-4 text-xl font-bold text-on-surface dark:text-slate-100 tracking-tight leading-snug"
+          >
+            {title}
+          </h3>
+          <p
+            id="confirm-dialog-desc"
+            className="mt-2 text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed max-w-sm"
+          >
+            {message}
+          </p>
         </div>
 
-        {/* Optional preview snippet of the item being deleted */}
+        {/* Clean summary preview card of the item being deleted */}
         {children && (
-          <div className="my-4 p-3.5 rounded-2xl bg-surface-container-low/70 dark:bg-slate-800/80 border border-outline-variant/30 dark:border-slate-700/70 text-body-sm">
+          <div className="mt-5 rounded-xl bg-slate-50/90 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700/80 px-4 py-3.5 text-sm text-left">
             {children}
           </div>
         )}
 
         {/* Action Buttons */}
-        <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/20 dark:border-slate-700/60">
+        <div className="mt-6 grid grid-cols-2 gap-3">
           <button
             type="button"
             disabled={loading}
             onClick={onClose}
-            className="px-4 py-2 rounded-xl border border-outline-variant/40 hover:bg-surface-container dark:hover:bg-slate-800 text-on-surface dark:text-slate-200 text-label-md font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+            className="h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
           >
             {cancelText}
           </button>
@@ -99,10 +131,10 @@ export default function ConfirmDialog({
             type="button"
             disabled={loading}
             onClick={onConfirm}
-            className={`px-5 py-2 rounded-xl text-label-md font-semibold shadow-md transition-all inline-flex items-center gap-2 cursor-pointer disabled:opacity-50 ${
+            className={`h-11 px-4 rounded-xl text-sm font-semibold text-white shadow-sm transition-all inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
               isDanger
-                ? 'bg-error text-on-error hover:bg-error/90 hover:shadow-lg'
-                : 'bg-primary text-on-primary hover:bg-primary/90'
+                ? 'bg-rose-600 hover:bg-rose-700 active:scale-[0.99]'
+                : 'bg-primary hover:bg-primary/90 active:scale-[0.99]'
             }`}
           >
             {loading ? (
@@ -122,6 +154,16 @@ export default function ConfirmDialog({
             )}
           </button>
         </div>
+
+        <button
+          type="button"
+          disabled={loading}
+          onClick={onClose}
+          aria-label="Close dialog"
+          className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50"
+        >
+          <span aria-hidden="true" className="material-symbols-outlined text-[20px]">close</span>
+        </button>
       </div>
     </div>,
     document.body

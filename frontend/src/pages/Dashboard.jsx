@@ -7,8 +7,8 @@ import { money, moneyCompact, todayISO } from '../lib/format'
 import { formatDate } from '../lib/nepaliDate'
 import { readUserCache, writeUserCache } from '../lib/cache'
 import { DonutChart, IncomeExpenseBarChart } from '../components/Charts'
+import accountBalanceIcon from '../assets/account-balance.png'
 import {
-  SafeVaultIcon,
   IncomeCoinsIcon,
   SpentReceiptIcon,
   CategoryIcon,
@@ -102,7 +102,9 @@ export default function Dashboard() {
             <div className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
               <div className="flex justify-between items-start gap-2">
                 <span className="text-body-md text-on-surface-variant font-medium">Total Balance</span>
-                <SafeVaultIcon className="w-10 h-10 shrink-0 -mt-1" />
+                <div className="w-10 h-10 rounded-xl dark:bg-slate-100/95 dark:p-1 flex items-center justify-center shrink-0 -mt-1">
+                  <img src={accountBalanceIcon} alt="Account Balance" className="w-full h-full object-contain" />
+                </div>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight leading-tight">
