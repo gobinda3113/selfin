@@ -8,6 +8,7 @@ import Modal from '../components/ui/Modal'
 import { api } from '../lib/api'
 import logo from '../assets/logo.svg'
 import logoDark from '../assets/logo-dark.svg'
+import loginMascot from '../assets/login-mascot.png'
 
 export default function Login() {
   const { login, register, googleLogin } = useAuth()
@@ -250,42 +251,73 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-surface">
-      <header className="w-full z-10 pt-2.5 pb-1 sm:pt-4 sm:pb-2 px-4 sm:px-lg flex justify-start items-center">
-        <Link
-          to="/"
-          aria-label="Back to Home"
-          title="Back to Home"
-          className="inline-flex items-center gap-xs text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors bg-surface-container-low p-2 sm:px-3.5 sm:py-1.5 rounded-full shadow-sm hover:shadow"
-        >
-          <span className="material-symbols-outlined text-[18px] sm:text-[16px]">arrow_back</span>
-          <span className="hidden sm:inline">Back to Home</span>
-        </Link>
-      </header>
+    <div className="min-h-[100dvh] lg:h-[100dvh] w-full grid grid-cols-1 lg:grid-cols-2 bg-surface dark:bg-slate-950 lg:overflow-hidden">
+      {/* Left Showcase Panel with SelfFin Mascot */}
+      <aside className="hidden lg:flex relative flex-col justify-between p-10 xl:p-12 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#0b1120] text-white overflow-hidden select-none">
+        {/* Ambient Emerald Glow Accents */}
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#10b981]/20 blur-[110px] pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#4edea3]/15 blur-[130px] pointer-events-none" />
 
-      <main id="main-content" className="flex flex-1 items-center justify-center px-4 py-2 sm:py-3 bg-surface">
-        <div className="w-full max-w-[430px] bg-surface-container-lowest rounded-xl shadow-lg dark:border dark:border-slate-700/80 px-5 py-4 sm:px-7 sm:py-5 relative overflow-hidden flex flex-col gap-3">
-          <div className="absolute -top-xl -right-xl w-3xl h-3xl bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
-          <div className="absolute -bottom-xl -left-xl w-3xl h-3xl bg-inverse-primary/10 rounded-full blur-3xl pointer-events-none"></div>
-          
-          <div className="flex flex-col items-center gap-1 relative z-10">
+        {/* Top-Left Brand Logo */}
+        <div className="relative z-10 flex items-center justify-between">
+          <Link to="/" aria-label="SelfFin Home" className="inline-flex items-center focus:outline-none">
+            <img alt="SelfFin Logo" src={logoDark} className="h-11 w-auto object-contain" />
+          </Link>
+        </div>
+
+        {/* Center Mascot Showcase */}
+        <div className="relative z-10 flex-1 flex items-center justify-center my-4">
+          <div className="relative flex items-center justify-center">
+            <div className="absolute inset-6 rounded-full bg-[#34d399]/20 blur-3xl pointer-events-none" />
             <img
-              alt="SelfFin Logo"
-              className="w-14 h-14 sm:w-16 sm:h-16 object-contain mb-0.5 drop-shadow-sm"
-              src={theme === 'dark' ? logoDark : logo}
+              src={loginMascot}
+              alt="SelfFin Money Mascot"
+              className="relative w-full max-w-[340px] xl:max-w-[400px] h-auto object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
             />
-            <h1 className="text-[22px] sm:text-[26px] leading-tight font-semibold text-on-surface text-center tracking-tight">
-              {isLogin ? 'Welcome Back' : 'Create Account'}
+          </div>
+        </div>
+
+        {/* Bottom-Left Editorial Copy */}
+        <div className="relative z-10 flex flex-col gap-2 max-w-md">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#6ffbce]/90 tracking-wide">
+            <span className="w-2 h-2 rounded-full bg-[#34d399]" />
+            <span>Bikram Sambat (B.S.) • NPR Ledger</span>
+          </div>
+          <h2 className="text-3xl xl:text-[34px] font-bold tracking-tight leading-[1.15] text-white">
+            Your finances.
+            <br />
+            Made crystal clear.
+          </h2>
+        </div>
+      </aside>
+
+      {/* Right Clean Auth Form Column */}
+      <main id="main-content" className="flex flex-col items-center justify-center px-6 py-6 sm:px-10 bg-surface dark:bg-slate-950 overflow-y-auto lg:overflow-hidden">
+        <div className="w-full max-w-[390px] flex flex-col gap-3.5 relative">
+          {/* Mobile-only Brand Logo */}
+          <div className="lg:hidden flex justify-center mb-1">
+            <Link to="/" aria-label="SelfFin Home">
+              <img
+                alt="SelfFin Logo"
+                className="h-12 w-auto object-contain"
+                src={theme === 'dark' ? logoDark : logo}
+              />
+            </Link>
+          </div>
+
+          <div className="flex flex-col items-center lg:items-start gap-1">
+            <h1 className="text-2xl sm:text-[28px] leading-tight font-bold text-on-surface tracking-tight text-center lg:text-left">
+              {isLogin ? 'Sign in to SelfFin' : 'Create your account'}
             </h1>
-            <p className="text-[13px] sm:text-body-sm text-on-surface-variant text-center">
+            <p className="text-[13px] sm:text-body-sm text-on-surface-variant text-center lg:text-left">
               {isLogin
-                ? 'Sign in to manage your financial world.'
-                : 'Join SelfFin and track your wealth in NPR.'}
+                ? 'Manage budgets, cash flow, and reports in NPR.'
+                : 'Track expenses & smart budgets in Bikram Sambat.'}
             </p>
           </div>
 
           {/* Real Google OAuth 2.0 Button */}
-          <div className="w-full flex flex-col items-center gap-1.5 relative z-10">
+          <div className="w-full flex flex-col items-center gap-1.5">
             {googleError && (
               <div className="w-full text-left">
                 <Alert tone="danger">{googleError}</Alert>
@@ -296,7 +328,7 @@ export default function Login() {
               type="button"
               disabled={googleBusy}
               onClick={triggerRealGoogleOAuth}
-              className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 hover:border-outline rounded-lg text-on-surface font-medium text-sm shadow-sm hover:shadow transition-all active:scale-[0.99] group cursor-pointer disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 bg-surface-container-lowest dark:bg-slate-900 hover:bg-surface-container-low dark:hover:bg-slate-800 border border-outline-variant/60 hover:border-outline rounded-xl text-on-surface font-medium text-sm shadow-xs hover:shadow transition-all active:scale-[0.99] cursor-pointer disabled:opacity-50"
             >
               <svg className="w-[18px] h-[18px] flex-shrink-0" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
@@ -317,13 +349,13 @@ export default function Login() {
             <div ref={officialBtnRef} className="hidden" id="google-official-btn"></div>
           </div>
 
-          <div className="w-full flex items-center gap-3 opacity-60 relative z-10">
+          <div className="w-full flex items-center gap-3 opacity-60">
             <div className="h-[1px] flex-1 bg-outline-variant"></div>
             <span className="font-label-sm text-on-surface-variant uppercase tracking-wider text-[11px]">or with email</span>
             <div className="h-[1px] flex-1 bg-outline-variant"></div>
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="flex flex-col gap-2.5 w-full relative z-10">
+          <form onSubmit={onSubmit} noValidate className="flex flex-col gap-2.5 w-full">
             {!isLogin && (
               <div className="flex flex-col gap-1">
                 <label className="text-[11px] leading-[14px] font-semibold text-on-surface uppercase tracking-wider ml-0.5" htmlFor="name">Full Name</label>
@@ -331,7 +363,7 @@ export default function Login() {
                   <span className="material-symbols-outlined text-[18px] absolute left-3 text-on-surface-variant/50 group-focus-within:text-primary transition-colors">person</span>
                   <input
                     id="name"
-                    className="w-full bg-surface-container-low text-on-surface text-sm py-2.5 pl-10 pr-3 rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                    className="w-full bg-surface-container-lowest dark:bg-slate-900 text-on-surface text-sm py-2.5 pl-10 pr-3 rounded-xl outline-none ring-1 ring-outline-variant/50 focus:ring-2 focus:ring-primary transition-all placeholder:text-on-surface-variant/40"
                     autoComplete="name"
                     placeholder="e.g. Gobinda Adhikari"
                     value={form.name}
@@ -349,7 +381,7 @@ export default function Login() {
                 <input
                   id="email"
                   type="email"
-                  className="w-full bg-surface-container-low text-on-surface text-sm py-2.5 pl-10 pr-3 rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                  className="w-full bg-surface-container-lowest dark:bg-slate-900 text-on-surface text-sm py-2.5 pl-10 pr-3 rounded-xl outline-none ring-1 ring-outline-variant/50 focus:ring-2 focus:ring-primary transition-all placeholder:text-on-surface-variant/40"
                   autoComplete="email"
                   placeholder="you@example.com"
                   value={form.email}
@@ -366,7 +398,7 @@ export default function Login() {
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
-                  className="w-full bg-surface-container-low text-on-surface text-sm py-2.5 pl-10 pr-10 rounded-lg outline-none ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                  className="w-full bg-surface-container-lowest dark:bg-slate-900 text-on-surface text-sm py-2.5 pl-10 pr-10 rounded-xl outline-none ring-1 ring-outline-variant/50 focus:ring-2 focus:ring-primary transition-all placeholder:text-on-surface-variant/40"
                   autoComplete={isLogin ? 'current-password' : 'new-password'}
                   placeholder="••••••••"
                   value={form.password}
@@ -374,9 +406,9 @@ export default function Login() {
                   aria-invalid={!!error}
                   aria-describedby={error ? 'form-error' : undefined}
                 />
-                <button 
-                  type="button" 
-                  aria-label="Toggle password visibility" 
+                <button
+                  type="button"
+                  aria-label="Toggle password visibility"
                   className="absolute right-3 text-on-surface-variant hover:text-primary transition-colors focus:outline-none cursor-pointer"
                   onClick={() => setShowPassword(!showPassword)}
                 >
@@ -391,9 +423,9 @@ export default function Login() {
               </div>
             )}
 
-            <button 
-              type="submit" 
-              className="w-full bg-primary hover:bg-on-primary-container text-on-primary font-semibold text-sm py-2.5 rounded-lg mt-1 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-1.5 group disabled:opacity-50 cursor-pointer" 
+            <button
+              type="submit"
+              className="w-full bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-semibold text-sm py-2.5 rounded-xl mt-1 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-1.5 group disabled:opacity-50 cursor-pointer"
               disabled={busy}
             >
               {busy ? 'Please wait…' : isLogin ? 'Sign In' : 'Create Account'}
@@ -401,12 +433,12 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="text-center w-full relative z-10">
-            <p className="text-sm text-on-surface-variant">
+          <div className="flex flex-col items-center gap-2 pt-1 text-center">
+            <p className="text-xs sm:text-sm text-on-surface-variant">
               {isLogin ? "Don't have an account? " : 'Already have an account? '}
               <button
                 type="button"
-                className="font-semibold text-sm text-primary hover:opacity-80 hover:underline transition-colors ml-xs cursor-pointer"
+                className="font-semibold text-primary hover:opacity-80 hover:underline transition-colors cursor-pointer"
                 onClick={() => {
                   setMode(isLogin ? 'register' : 'login')
                   setError('')
@@ -416,6 +448,14 @@ export default function Login() {
                 {isLogin ? 'Register now' : 'Login'}
               </button>
             </p>
+            <Link
+              to="/"
+              aria-label="Back to Home"
+              className="inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant hover:text-primary transition-colors"
+            >
+              <span className="material-symbols-outlined text-[15px]">arrow_back</span>
+              <span>Back to Home</span>
+            </Link>
           </div>
         </div>
       </main>
