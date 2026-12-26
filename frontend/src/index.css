@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 :root {
-  /* Light Mode Palette */
+  /* Light Mode Palette (Soft Warm Light-Yellow Surfaces + Crisp White Cards) */
   --color-surface-container-lowest: 255 255 255;
-  --color-surface-container-low: 239 244 255;
-  --color-surface-container: 229 238 255;
-  --color-surface-container-high: 220 233 255;
-  --color-surface-container-highest: 211 228 254;
-  --color-surface: 248 249 255;
-  --color-surface-bright: 248 249 255;
-  --color-surface-dim: 203 219 245;
-  --color-surface-variant: 211 228 254;
-  --color-background: 248 249 255;
+  --color-surface-container-low: 254 252 232;
+  --color-surface-container: 254 249 216;
+  --color-surface-container-high: 254 245 198;
+  --color-surface-container-highest: 254 240 178;
+  --color-surface: 255 253 242;
+  --color-surface-bright: 255 253 242;
+  --color-surface-dim: 245 234 176;
+  --color-surface-variant: 254 243 199;
+  --color-background: 255 253 242;
 
   --color-on-surface: 11 28 48;
   --color-on-surface-variant: 60 74 66;
   --color-on-background: 11 28 48;
-  --color-on-tertiary-container: 49 57 77;
-  --color-tertiary: 86 94 116;
-  --color-outline: 108 122 113;
-  --color-outline-variant: 187 202 191;
+  --color-on-tertiary-container: 66 56 32;
+  --color-tertiary: 107 95 62;
+  --color-outline: 118 112 92;
+  --color-outline-variant: 222 212 176;
 
   --color-primary: 0 108 73;
   --color-on-primary: 255 255 255;
@@ -30,7 +30,7 @@
   --color-error-container: 255 218 214;
   --color-on-error-container: 147 0 10;
   --color-inverse-surface: 33 49 69;
-  --color-inverse-on-surface: 234 241 255;
+  --color-inverse-on-surface: 254 252 232;
 }
 
 html.dark {

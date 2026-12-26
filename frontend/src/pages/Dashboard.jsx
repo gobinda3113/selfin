@@ -15,7 +15,7 @@ import {
 } from '../components/AppIcons'
 import { EmptyState } from '../components/ui/EmptyState'
 
-const DONUT_COLORS = ['#10b981', '#059669', '#4edea3', '#3b82f6', '#f59e0b', '#9ba2bb']
+const DONUT_COLORS = ['#10b981', '#059669', '#4edea3', '#f59e0b', '#fbbf24', '#d97706']
 const EMPTY_DASHBOARD = {
   total_balance: 0,
   month_income: 0,
@@ -75,7 +75,7 @@ export default function Dashboard() {
   const catData = data.expense_by_category.slice(0, 6)
   if (data.expense_by_category.length > 6) {
     const rest = data.expense_by_category.slice(6).reduce((s, c) => s + c.value, 0)
-    catData.push({ name: 'Other', color: '#9ba2bb', value: rest })
+    catData.push({ name: 'Other', color: '#d97706', value: rest })
   }
   const totalSpent = catData.reduce((s, c) => s + c.value, 0)
   const spentPctOfIncome = data.month_income > 0 ? Math.round((data.month_expense / data.month_income) * 100) : 0
@@ -128,8 +128,8 @@ export default function Dashboard() {
                 </div>
                 <div className="flex items-center gap-xs mt-xs text-body-sm text-on-surface-variant">
                   {user?.has_fixed_income === 0 ? (
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-blue-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                       Variable Inflow (No fixed income)
                     </span>
                   ) : user?.fixed_income > 0 ? (

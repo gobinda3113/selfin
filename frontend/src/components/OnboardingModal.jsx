@@ -378,9 +378,9 @@ export default function OnboardingModal({ isOpen, onClose }) {
                 </div>
 
                 {/* Question Card: Rent / Room (0 if own home) */}
-                <div className="p-4 rounded-2xl bg-surface-container-low/70 dark:bg-slate-800/70 border border-outline-variant/30 dark:border-slate-700 flex flex-col justify-between gap-3 hover:border-blue-400/40 transition-all shadow-xs">
+                <div className="p-4 rounded-2xl bg-surface-container-low/70 dark:bg-slate-800/70 border border-outline-variant/30 dark:border-slate-700 flex flex-col justify-between gap-3 hover:border-amber-400/50 transition-all shadow-xs">
                   <div className="flex items-start gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                       <span className="material-symbols-outlined text-[18px]">home</span>
                     </div>
                     <div>

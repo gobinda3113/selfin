@@ -3,7 +3,6 @@ import { api } from '../lib/api'
 import { usePageTitle } from '../hooks/ui'
 import { money, moneyCompact, percent, todayISO, addDays } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
-import { exportTransactionsPDF } from '../lib/pdfExport'
 import { formatDate, bsMonthStartISO, bsYearStartISO, adToBs } from '../lib/nepaliDate'
 import { readUserCache, writeUserCache } from '../lib/cache'
 import { DonutChart } from '../components/Charts'
@@ -156,36 +155,10 @@ export default function Reports({ embedded = false } = {}) {
     { key: 'custom', label: 'Custom' },
   ]
 
-  const exportPdf = () => {
-    if ((!txns || txns.length === 0) && stats.autoSalary === 0) return
-    const exportList = [...(txns || [])]
-    if (stats.autoSalary > 0) {
-      const currentYm = todayISO().slice(0, 7)
-      exportList.unshift({
-        id: 'salary-auto',
-        type: 'income',
-        amount: stats.autoSalary,
-        category_name: 'Salary',
-        account_name: 'Cash / Bank',
-        description: user?.office_name ? `${user.office_name} Salary` : 'Monthly Salary',
-        transaction_date: `${currentYm}-01`,
-      })
-    }
-    exportTransactionsPDF({
-      title: 'Financial Analysis & Spend Report',
-      period: `${formatDate(range.from)} to ${formatDate(range.to)} (${preset.toUpperCase()})`,
-      transactions: exportList,
-      summary: { income: stats.totalIncome, expense: stats.totalExpense },
-      userName: user?.name || user?.email || 'SelfFin Account Holder',
-      officeName: user?.office_name || '',
-    })
-  }
-
   const isIncome = viewType === 'income'
   const activePie = isIncome ? stats.incomePie : stats.pie
   const activeTotal = isIncome ? stats.totalIncome : stats.totalExpense
   const activeColors = isIncome ? INCOME_COLORS : EXPENSE_COLORS
-  const hasExportableData = Boolean(txns && (txns.length > 0 || stats.autoSalary > 0))
 
   const content = (
     <div className="flex flex-col gap-2xl">
@@ -210,16 +183,6 @@ export default function Reports({ embedded = false } = {}) {
             </div>
           </div>
           <div className="flex items-center gap-md flex-wrap">
-            <button
-              type="button"
-              onClick={exportPdf}
-              disabled={!hasExportableData}
-              className="h-10 px-md flex items-center gap-sm bg-surface-container-lowest border border-outline-variant/30 text-body-sm font-semibold rounded-xl text-on-surface hover:bg-surface-container-high transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
-              title="Download PDF report"
-            >
-              <span className="material-symbols-outlined text-[18px] text-primary">picture_as_pdf</span>
-              Export PDF
-            </button>
             <div className="flex flex-wrap items-center gap-sm bg-surface-container rounded-xl p-xs">
               {presets.map((p) => (
                 <button

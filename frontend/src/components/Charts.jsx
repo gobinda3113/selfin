@@ -30,7 +30,7 @@ function niceCeiling(maxVal) {
 
 export function DonutChart({
   data = [],
-  colors = ['#006c49', '#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'],
+  colors = ['#006c49', '#10b981', '#f59e0b', '#fbbf24', '#ef4444', '#a855f7'],
   centerTop = 'NPR 0.00',
   centerBottom = 'Total Spent',
   emptyTitle = 'NPR 0.00',

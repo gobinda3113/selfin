@@ -4,7 +4,6 @@ import { api } from '../lib/api'
 import { usePageTitle } from '../hooks/ui'
 import { money, todayISO, addDays } from '../lib/format'
 import { useAuth } from '../context/AuthContext'
-import { exportTransactionsPDF } from '../lib/pdfExport'
 import { formatDate, bsMonthStartISO, adToBs } from '../lib/nepaliDate'
 import { readUserCache, writeUserCache } from '../lib/cache'
 import { EmptyState } from '../components/ui/EmptyState'
@@ -145,20 +144,6 @@ export default function Transactions() {
     window.open(`/api/transactions.php?${params.toString()}`, '_blank')
   }
 
-  const exportPdf = () => {
-    if (!filtered || filtered.length === 0) return
-    const inc = filtered.filter((t) => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0)
-    const exp = filtered.filter((t) => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0)
-    exportTransactionsPDF({
-      title: 'Transactions Activity Statement',
-      period: filters.from && filters.to ? `${formatDate(filters.from)} to ${formatDate(filters.to)}` : 'All Recorded Activity',
-      transactions: filtered,
-      summary: { income: inc, expense: exp },
-      userName: user?.name || user?.email || 'SelfFin Account Holder',
-      officeName: user?.office_name || '',
-    })
-  }
-
   const importCsv = async (e) => {
     const file = e.target.files?.[0]
     e.target.value = ''
@@ -259,15 +244,6 @@ export default function Transactions() {
               >
                 <span className="material-symbols-outlined text-[18px] sm:text-[20px]">download</span>
                 EXPORT CSV
-              </button>
-              <button 
-                className="h-10 px-3 sm:px-md flex items-center justify-center gap-1.5 sm:gap-sm bg-transparent text-xs sm:text-label-md font-label-md text-on-surface hover:bg-surface-variant/50 transition-colors rounded disabled:opacity-50"
-                onClick={exportPdf} 
-                disabled={filtered.length === 0}
-                title="Download PDF statement"
-              >
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px] text-primary">picture_as_pdf</span>
-                EXPORT PDF
               </button>
               <button 
                 className="h-10 px-4 sm:px-lg flex items-center justify-center gap-1.5 sm:gap-sm bg-primary text-xs sm:text-label-md font-label-md text-on-primary hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-colors shadow-sm rounded w-full sm:w-auto"
@@ -470,7 +446,7 @@ export default function Transactions() {
                              <span
                                className="inline-flex items-center gap-xs px-2 py-1 rounded text-xs font-medium text-on-surface"
                                style={{
-                                 background: (t.category_color || '#d3e4fe') + '33',
+                                 background: (t.category_color || '#fef08a') + '33',
                                  color: t.category_color && t.category_color !== '#3c4a42' ? t.category_color : undefined
                                }}
                              >

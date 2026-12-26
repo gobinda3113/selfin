@@ -180,7 +180,7 @@ export default function Landing() {
                   </span>
                   <h3 className="font-headline-md text-title-lg font-semibold text-on-surface">Review &amp; Export</h3>
                   <p className="font-body-md text-body-md text-on-surface-variant">
-                    Review clean income and expense ledgers in Bikram Sambat, check category limits, and export PDF statements.
+                    Review clean income and expense ledgers in Bikram Sambat, check category limits, and export CSV statements.
                   </p>
                 </article>
               </div>
@@ -271,7 +271,7 @@ export default function Landing() {
                     </div>
                     <h3 className="font-headline-md text-headline-md text-on-surface">Clean Statements &amp; Exports</h3>
                     <p className="font-body-md text-body-md text-on-surface-variant max-w-prose">
-                      Gain practical financial clarity with structured category summaries, Bikram Sambat period filtering, savings rate tracking, and 1-click PDF exports.
+                      Gain practical financial clarity with structured category summaries, Bikram Sambat period filtering, savings rate tracking, and 1-click CSV exports.
                     </p>
                     <ul className="flex flex-col gap-sm pt-xs">
                       <li className="flex items-center gap-sm">
@@ -284,7 +284,7 @@ export default function Landing() {
                       </li>
                       <li className="flex items-center gap-sm">
                         <span className="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">check_circle</span>
-                        <span className="font-body-md text-body-sm text-on-surface">1-Click PDF &amp; CSV Statement Exports</span>
+                        <span className="font-body-md text-body-sm text-on-surface">1-Click CSV Statement Exports</span>
                       </li>
                     </ul>
                   </div>
