@@ -47,19 +47,6 @@ switch ($_SERVER['REQUEST_METHOD']) {
       echo "\xEF\xBB\xBF";
       $out = fopen('php://output', 'w');
       fputcsv($out, ['Date', 'Type', 'Category', 'Account', 'Amount (Rs)', 'Description']);
-      $salaryInfo = get_user_current_month_salary($pdo, $uid);
-      if ($salaryInfo['salary'] > 0 && ($filterType === '' || $filterType === 'income') && $filterCat === 0 && $filterAcc === 0) {
-        $from = $_GET['from'] ?? '';
-        $to = $_GET['to'] ?? '';
-        $currentMonthStart = date('Y-m-01');
-        $today = date('Y-m-d');
-        if ((!$from || $from <= $today) && (!$to || $to >= $currentMonthStart)) {
-          $desc = !empty($salaryInfo['office_name']) ? trim($salaryInfo['office_name']) . ' Salary' : 'Monthly Salary';
-          if ($filterSearch === '' || stripos($desc, $filterSearch) !== false || stripos('Salary', $filterSearch) !== false) {
-            fputcsv($out, [$currentMonthStart, 'income', 'Salary', 'Cash / Bank', $salaryInfo['salary'], csv_safe_cell($desc)]);
-          }
-        }
-      }
       foreach ($stmt->fetchAll() as $row) {
         $row['category'] = csv_safe_cell($row['category'] ?? '');
         $row['account'] = csv_safe_cell($row['account'] ?? '');

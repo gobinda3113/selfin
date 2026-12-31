@@ -10,6 +10,7 @@ import { Alert } from '../components/ui/Alert'
 import { CategoryIcon, Lightbulb3DIcon } from '../components/AppIcons'
 import {
   calculateSuggestedBudget,
+  getIncomeTier,
   getSpendingAnalysis,
 } from '../lib/budgetRecommendations'
 
@@ -172,6 +173,7 @@ export default function Budgets() {
   useEffect(load, [load])
 
   const effectiveIncome = monthlyIncome > 0 ? monthlyIncome : (Number(user?.fixed_income) || 0)
+  const activeTier = getIncomeTier(effectiveIncome > 0 ? effectiveIncome : 50000)
 
   const budgetList = (budgets || []).map((b) => {
     const { suggestedAmount, targetPercent, benchmark } = calculateSuggestedBudget(b.category_name, effectiveIncome)
@@ -299,7 +301,7 @@ export default function Budgets() {
               <div>
                 <h3 className="font-headline-md text-on-surface font-bold tracking-tight">Category Breakdown</h3>
                 <p className="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5">
-                  Automatic budget limits auto-calculate from your monthly income across built-in categories.
+                  Auto-scaled dynamically for your income ({activeTier.label}: {activeTier.summary}). Note: spending is never blocked—warnings trigger at 80%+.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-surface-container-lowest dark:bg-slate-800/90 border border-outline-variant/30 dark:border-slate-700 shadow-xs w-full sm:w-auto shrink-0">

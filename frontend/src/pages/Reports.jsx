@@ -70,18 +70,7 @@ export default function Reports({ embedded = false } = {}) {
     const income = list.filter((t) => t.type === 'income')
     const expenses = list.filter((t) => t.type === 'expense')
 
-    // Current month auto-salary calculation:
-    // Only apply if the selected date range includes the current month!
-    const currentYm = todayISO().slice(0, 7)
-    const curMonthStart = bsMonthStartISO()
-    const isCurrentMonthIncluded = range.from <= todayISO() && range.to >= curMonthStart
-    const hasManualSalaryThisMonth = income.some(
-      (t) => t.transaction_date?.startsWith(currentYm) && /salary/i.test(`${t.description || ''} ${t.category_name || ''}`)
-    )
-    const profileSalary = user?.has_fixed_income !== 0 ? (parseFloat(user?.fixed_income) || 0) : 0
-    const autoSalary = (isCurrentMonthIncluded && !hasManualSalaryThisMonth && profileSalary > 0) ? profileSalary : 0
-
-    const totalIncome = income.reduce((s, t) => s + t.amount, 0) + autoSalary
+    const totalIncome = income.reduce((s, t) => s + t.amount, 0)
     const totalExpense = expenses.reduce((s, t) => s + t.amount, 0)
 
     // Expense breakdown
@@ -100,12 +89,8 @@ export default function Reports({ embedded = false } = {}) {
 
     // Income breakdown
     const byIncomeCat = {}
-    if (autoSalary > 0) {
-      const salaryLabel = user?.office_name ? `${user.office_name} Salary` : 'Monthly Salary'
-      byIncomeCat[salaryLabel] = autoSalary
-    }
     income.forEach((t) => {
-      const key = t.category_name || (t.description ? t.description : 'Salary & Other')
+      const key = t.category_name || (t.description ? t.description : 'Other Income')
       byIncomeCat[key] = (byIncomeCat[key] || 0) + t.amount
     })
     let incomePie = Object.entries(byIncomeCat)
@@ -116,7 +101,7 @@ export default function Reports({ embedded = false } = {}) {
       incomePie = [...incomePie.slice(0, 5), { name: 'Other Inflows', value: rest }]
     }
 
-    const incomeCount = income.length + (autoSalary > 0 ? 1 : 0)
+    const incomeCount = income.length
 
     return {
       totalIncome,
@@ -126,9 +111,8 @@ export default function Reports({ embedded = false } = {}) {
       incomePie,
       incomeCount,
       expenseCount: expenses.length,
-      autoSalary,
     }
-  }, [txns, user?.fixed_income, user?.has_fixed_income, user?.office_name, range])
+  }, [txns])
 
   const applyPreset = (key) => {
     setPreset(key)
@@ -159,7 +143,7 @@ export default function Reports({ embedded = false } = {}) {
   const activePie = isIncome ? stats.incomePie : stats.pie
   const activeTotal = isIncome ? stats.totalIncome : stats.totalExpense
   const activeColors = isIncome ? INCOME_COLORS : EXPENSE_COLORS
-  const hasExportableData = Boolean(txns && (txns.length > 0 || stats.autoSalary > 0))
+  const hasExportableData = Boolean(txns && txns.length > 0)
 
   const content = (
     <div className="flex flex-col gap-2xl">
@@ -355,7 +339,7 @@ export default function Reports({ embedded = false } = {}) {
 
               <span className="text-body-sm text-on-surface-variant font-medium">
                 {isIncome
-                  ? `Showing ${stats.incomeCount} income stream${stats.incomeCount === 1 ? '' : 's'} (including monthly salary)`
+                  ? `Showing ${stats.incomeCount} income stream${stats.incomeCount === 1 ? '' : 's'}`
                   : `Showing ${stats.expenseCount} categorized expense${stats.expenseCount === 1 ? '' : 's'}`}
               </span>
             </div>
@@ -442,7 +426,7 @@ export default function Reports({ embedded = false } = {}) {
                     <EmptyState
                       icon={isIncome ? 'account_balance_wallet' : 'leaderboard'}
                       title={isIncome ? 'Nothing to rank yet' : 'Nothing to rank yet'}
-                      hint={isIncome ? 'Add income or select a period covering your salary.' : 'Add expenses in this period to see top categories.'}
+                      hint={isIncome ? 'Add an income transaction to see income sources.' : 'Add expenses in this period to see top categories.'}
                     />
                   </div>
                 ) : (

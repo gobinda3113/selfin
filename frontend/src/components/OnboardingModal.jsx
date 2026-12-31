@@ -254,7 +254,7 @@ export default function OnboardingModal({ isOpen, onClose }) {
                       Yes, I have a fixed monthly salary
                     </p>
                     <p className="text-body-sm text-on-surface-variant dark:text-slate-400 mt-0.5">
-                      Enter your net after-tax (excluding tax) salary. It will auto-reflect in your monthly balance.
+                      Enter your net after-tax (excluding tax) salary to set a reference baseline for your monthly budget.
                     </p>
                   </div>
                 </button>

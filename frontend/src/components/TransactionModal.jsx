@@ -42,19 +42,7 @@ export default function TransactionModal({ onClose, onSaved, accounts, categorie
   const visibleCategories = categories.filter((c) => c.type === form.type)
 
   const handleTypeSelect = (t) => {
-    if (t === 'income') {
-      const salaryCat = categories.find((c) => c.type === 'income' && /salary|wage|job|payroll|earning/i.test(c.name))
-      const hasSalary = user?.has_fixed_income !== 0 && Number(user?.fixed_income) > 0
-      setForm((f) => ({
-        ...f,
-        type: 'income',
-        category_id: salaryCat?.id ? String(salaryCat.id) : '',
-        amount: hasSalary && (!f.amount || f.amount === '') ? String(user.fixed_income) : f.amount,
-        description: hasSalary && !f.description ? (user?.office_name ? `${user.office_name} Salary` : 'Monthly Salary') : f.description,
-      }))
-    } else {
-      setForm((f) => ({ ...f, type: 'expense', category_id: '' }))
-    }
+    setForm((f) => ({ ...f, type: t, category_id: '' }))
   }
 
   async function save(e) {
@@ -152,9 +140,9 @@ export default function TransactionModal({ onClose, onSaved, accounts, categorie
                   }))
                 }}
                 className="text-xs text-primary dark:text-emerald-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
-                title="Auto-fill your monthly salary"
+                title="Fill form with your saved salary"
               >
-                Auto-fill Salary (NPR {Number(user.fixed_income).toLocaleString()})
+                Fill Saved Salary (NPR {Number(user.fixed_income).toLocaleString()})
               </button>
             )}
           </div>

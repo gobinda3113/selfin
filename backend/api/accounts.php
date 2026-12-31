@@ -13,8 +13,6 @@ switch ($_SERVER['REQUEST_METHOD']) {
        WHERE a.user_id = ? GROUP BY a.id ORDER BY a.id"
     );
     $stmt->execute([$uid]);
-    $salaryInfo = get_user_current_month_salary($pdo, $uid);
-    $autoSalary = (float)$salaryInfo['salary'];
 
     $rows = array_map(function ($r) {
       $r['id'] = (int)$r['id'];
@@ -22,15 +20,6 @@ switch ($_SERVER['REQUEST_METHOD']) {
       $r['balance'] = round((float)$r['balance'], 2);
       return $r;
     }, $stmt->fetchAll());
-
-    if ($autoSalary > 0 && count($rows) > 0) {
-      $bankIdx = -1;
-      foreach ($rows as $idx => $acc) {
-        if ($acc['type'] === 'bank') { $bankIdx = $idx; break; }
-      }
-      $targetIdx = $bankIdx >= 0 ? $bankIdx : 0;
-      $rows[$targetIdx]['balance'] = round($rows[$targetIdx]['balance'] + $autoSalary, 2);
-    }
 
     json_out(['success' => true, 'accounts' => $rows]);
 

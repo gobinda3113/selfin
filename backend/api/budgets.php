@@ -19,32 +19,26 @@ switch ($_SERVER['REQUEST_METHOD']) {
       $hasCustomRange = true;
     }
 
-    // Calculate monthly income for this period (including salary)
-    $today = date('Y-m-d');
-    $salaryInfo = get_user_current_month_salary($pdo, $uid);
+    // Calculate recorded income for this period, falling back to profile baseline for suggested budget targets
+    $baseSalary = get_user_base_salary($pdo, $uid);
     if ($hasCustomRange) {
-      $isCurrentWindow = ($today >= $startDate && $today <= $endDate);
-      $autoSalary = $isCurrentWindow ? (float)$salaryInfo['salary'] : 0.0;
       $incStmt = $pdo->prepare("SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE user_id = ? AND type = 'income' AND transaction_date BETWEEN ? AND ?");
       $incStmt->execute([$uid, $startDate, $endDate]);
     } else {
-      $isCurrentMonth = ($period === date('Y-m'));
-      $autoSalary = $isCurrentMonth ? (float)$salaryInfo['salary'] : 0.0;
       $incStmt = $pdo->prepare("SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE user_id = ? AND type = 'income' AND DATE_FORMAT(transaction_date, '%Y-%m') = ?");
       $incStmt->execute([$uid, $period]);
     }
     $periodTxnIncome = (float)$incStmt->fetchColumn();
 
-    $monthlyIncome = round($periodTxnIncome + $autoSalary, 2);
-    if ($monthlyIncome <= 0 && !empty($salaryInfo['base_salary'])) {
-      $monthlyIncome = (float)$salaryInfo['base_salary'];
+    $monthlyIncome = round($periodTxnIncome, 2);
+    if ($monthlyIncome <= 0 && $baseSalary > 0) {
+      $monthlyIncome = $baseSalary;
     }
 
     $spentCondition = $hasCustomRange ? "transaction_date BETWEEN ? AND ?" : "DATE_FORMAT(transaction_date, '%Y-%m') = ?";
     $sql = "SELECT c.id AS category_id, c.name AS category_name, c.color,
               b.id AS budget_id,
               b.amount AS custom_budget_amount,
-              b.notes AS notes,
               COALESCE(spent.total, 0) AS spent
        FROM categories c
        LEFT JOIN budgets b 
@@ -82,7 +76,7 @@ switch ($_SERVER['REQUEST_METHOD']) {
       'success' => true,
       'budgets' => $rows,
       'monthly_income' => $monthlyIncome,
-      'base_salary' => (float)$salaryInfo['base_salary'],
+      'base_salary' => $baseSalary,
       'start_date' => $hasCustomRange ? $startDate : null,
       'end_date' => $hasCustomRange ? $endDate : null,
     ]);

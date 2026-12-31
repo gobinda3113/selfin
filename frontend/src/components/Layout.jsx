@@ -21,7 +21,6 @@ export default function Layout() {
   const [navOpen, setNavOpen] = useState(false)
   const [onboardingDismissed, setOnboardingDismissed] = useState(false)
   const menuRef = useRef(null)
-  const avatarUrl = user?.avatar || user?.google_avatar
   const initial = (user?.name || '?').charAt(0).toUpperCase()
   const firstName = user?.name ? user.name.trim().split(/\s+/)[0] : ''
 
@@ -134,16 +133,7 @@ export default function Layout() {
                 title={user?.name || 'Account'}
               >
                 <div className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden flex-shrink-0 border border-primary/20 shadow-sm relative">
-                  {avatarUrl ? (
-                    <img
-                      src={avatarUrl}
-                      alt="Profile"
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                      onError={(e) => { e.currentTarget.style.display = 'none' }}
-                    />
-                  ) : null}
-                  <span className={`text-on-surface text-body-sm font-bold bg-primary text-on-primary w-full h-full flex items-center justify-center ${avatarUrl ? '-z-10 absolute inset-0' : ''}`}>
+                  <span className="text-on-surface text-body-sm font-bold bg-primary text-on-primary w-full h-full flex items-center justify-center">
                     {initial}
                   </span>
                 </div>
@@ -160,16 +150,7 @@ export default function Layout() {
                 <div role="menu" className="absolute right-0 top-12 w-64 rounded-xl border border-outline/30 bg-surface-container-lowest p-3 shadow-lg text-on-surface">
                   <div className="flex items-center gap-md px-1 pb-2">
                     <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center shrink-0 relative">
-                      {avatarUrl ? (
-                        <img
-                          src={avatarUrl}
-                          alt=""
-                          className="w-full h-full object-cover"
-                          referrerPolicy="no-referrer"
-                          onError={(e) => { e.currentTarget.style.display = 'none' }}
-                        />
-                      ) : null}
-                      <span className={`font-bold text-primary ${avatarUrl ? '-z-10 absolute inset-0 flex items-center justify-center' : ''}`}>{initial}</span>
+                      <span className="font-bold text-primary">{initial}</span>
                     </div>
                     <div className="min-w-0">
                       <p className="truncate font-semibold text-on-surface">{user?.name}</p>
@@ -214,13 +195,6 @@ export default function Layout() {
           <Outlet />
         </div>
       </main>
-
-      {showOnboarding && (
-        <OnboardingModal
-          isOpen={showOnboarding}
-          onClose={() => setOnboardingDismissed(true)}
-        />
-      )}
     </div>
   )
 }

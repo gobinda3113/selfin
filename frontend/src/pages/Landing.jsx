@@ -13,7 +13,6 @@ export default function Landing() {
   usePageTitle('Welcome to SelfFin')
   const { user } = useAuth()
   const { theme } = usePreferences()
-  const avatarUrl = user?.avatar || user?.google_avatar
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
 
@@ -63,7 +62,7 @@ export default function Landing() {
                     className="flex items-center gap-2 py-1 px-1.5 md:pr-2.5 rounded-full hover:bg-surface-container-high transition-all border border-outline-variant/30 group"
                   >
                     <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/20 flex items-center justify-center bg-surface-container-high flex-shrink-0">
-                      {avatarUrl ? <img src={avatarUrl} alt="" className="w-full h-full object-cover" /> : <span className="font-bold text-primary text-sm">{(user.name||'?').charAt(0).toUpperCase()}</span>}
+                      <span className="font-bold text-primary text-sm">{(user.name||'?').charAt(0).toUpperCase()}</span>
                     </div>
                     {user?.name && (
                       <span className="hidden sm:inline-block font-semibold text-body-sm text-on-surface max-w-[120px] truncate group-hover:text-primary transition-colors">

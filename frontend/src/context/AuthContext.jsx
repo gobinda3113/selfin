@@ -61,17 +61,6 @@ export function AuthProvider({ children }) {
     return res.data
   }
 
-  const googleLogin = async ({ credential, access_token } = {}) => {
-    clearAllUserCaches()
-    const res = await api.post('/auth.php?action=google_login', {
-      action: 'google_login',
-      credential,
-      access_token,
-    })
-    if (res.data.success) setUser(res.data.user)
-    return res.data
-  }
-
   const logout = async () => {
     try {
       await api.delete('/auth.php')
@@ -90,7 +79,7 @@ export function AuthProvider({ children }) {
   }, [setUser])
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, googleLogin, logout, setUser, refresh }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, setUser, refresh }}>
       {children}
     </AuthContext.Provider>
   )

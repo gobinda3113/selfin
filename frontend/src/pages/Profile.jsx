@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
@@ -8,11 +8,6 @@ import { IncomeCoinsIcon, CategoryIcon } from '../components/AppIcons'
 export default function Profile() {
   usePageTitle('Profile')
   const { user, setUser } = useAuth()
-  const [imgError, setImgError] = useState(false)
-
-  useEffect(() => {
-    setImgError(false)
-  }, [user?.avatar, user?.google_avatar])
 
   useEffect(() => {
     let active = true
@@ -26,7 +21,6 @@ export default function Profile() {
     return () => { active = false }
   }, [setUser])
 
-  const currentAvatar = user?.avatar || user?.google_avatar
   const initial = (user?.name || '?').charAt(0).toUpperCase()
 
   const hasOffice = Boolean(user?.office_name && user.office_name.trim() !== '')
@@ -50,17 +44,7 @@ export default function Profile() {
           {/* User Header Section */}
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border-4 border-primary/15 shadow-md flex-shrink-0">
-              {currentAvatar && !imgError ? (
-                <img
-                  src={currentAvatar}
-                  alt="Your avatar"
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgError(true)}
-                />
-              ) : (
-                <span className="text-4xl font-bold text-primary">{initial}</span>
-              )}
+              <span className="text-4xl font-bold text-primary">{initial}</span>
             </div>
 
             <div className="flex flex-col gap-1 items-center sm:items-start flex-1 min-w-0 max-w-full">
@@ -71,15 +55,6 @@ export default function Profile() {
                 <span className="material-symbols-outlined text-[18px] shrink-0">mail</span>
                 <span className="break-all">{user?.email}</span>
               </p>
-
-              <div className="flex flex-wrap items-center gap-2 mt-2 justify-center sm:justify-start">
-                {user?.provider === 'google' && (
-                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-label-sm font-medium">
-                    <span className="material-symbols-outlined text-[14px]">verified</span>
-                    Google account linked
-                  </span>
-                )}
-              </div>
             </div>
           </div>
 

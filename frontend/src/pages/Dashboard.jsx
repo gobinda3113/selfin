@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
 import { usePageTitle } from '../hooks/ui'
 import { money, moneyCompact, todayISO } from '../lib/format'
-import { formatDate } from '../lib/nepaliDate'
+import { formatDate, getBsMonthRange } from '../lib/nepaliDate'
 import { readUserCache, writeUserCache } from '../lib/cache'
 import { DonutChart, IncomeExpenseBarChart } from '../components/Charts'
 import accountBalanceIcon from '../assets/account-balance.png'
@@ -29,23 +29,32 @@ export default function Dashboard() {
   usePageTitle('Dashboard')
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [rawData, setRawData] = useState(() => readUserCache(user?.id, 'dashboard'))
+  const today = todayISO()
+  const bsRange = useMemo(() => getBsMonthRange(today), [today])
+  const bsPeriod = `${bsRange.bsYear}-${String(bsRange.bsMonth).padStart(2, '0')}`
+  const cacheKey = `dashboard_bs_${bsPeriod}`
+  const [rawData, setRawData] = useState(() => readUserCache(user?.id, cacheKey))
   const [error, setError] = useState('')
 
   useEffect(() => {
-    const cached = readUserCache(user?.id, 'dashboard')
+    const cached = readUserCache(user?.id, cacheKey)
     if (cached) setRawData(cached)
-  }, [user?.id])
+  }, [user?.id, cacheKey])
 
   useEffect(() => {
     let ignore = false
+    const qs = new URLSearchParams({
+      period: bsPeriod,
+      start_date: bsRange.startDate,
+      end_date: bsRange.endDate,
+    }).toString()
     const fetchDashboard = () => {
       api
-        .get('/dashboard.php')
+        .get(`/dashboard.php?${qs}`)
         .then((res) => {
           if (!ignore) {
             setRawData(res.data)
-            writeUserCache(user?.id, 'dashboard', res.data)
+            writeUserCache(user?.id, cacheKey, res.data)
           }
         })
         .catch((err) => { if (!ignore) setError(err.message) })
@@ -56,7 +65,7 @@ export default function Dashboard() {
       ignore = true
       window.removeEventListener('selffin:refresh_data', fetchDashboard)
     }
-  }, [user?.id])
+  }, [user?.id, bsPeriod, bsRange.startDate, bsRange.endDate, cacheKey])
 
   if (error && !rawData) {
     return (
@@ -149,7 +158,7 @@ export default function Dashboard() {
 
             <div className="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/20 shadow-sm flex flex-col gap-md transition-transform duration-300 hover:-translate-y-0.5">
               <div className="flex justify-between items-start gap-2">
-                <span className="text-body-md text-on-surface-variant font-medium">Remaining Balance</span>
+                <span className="text-body-md text-on-surface-variant font-medium">Unspent Income</span>
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 -mt-1">
                   <span className="material-symbols-outlined text-[24px]">account_balance_wallet</span>
                 </div>
@@ -159,7 +168,7 @@ export default function Dashboard() {
                   <span className="text-headline-sm text-on-surface-variant font-semibold">NPR</span> {(data.month_income - data.month_expense).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </div>
                 <div className="flex items-center gap-xs mt-xs text-body-sm text-on-surface-variant">
-                  <span>{(data.month_income - data.month_expense) < 0 ? 'Monthly deficit so far' : 'Unspent balance this month'}</span>
+                  <span>{(data.month_income - data.month_expense) < 0 ? 'Monthly deficit so far' : "Remaining from this month's income"}</span>
                 </div>
               </div>
             </div>
